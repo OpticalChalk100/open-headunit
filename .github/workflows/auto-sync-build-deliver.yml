@@ -135,16 +135,32 @@ jobs:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_IDS: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          if [ -n "$BOT_TOKEN" ] && [ -n "$CHAT_IDS" ]; then
-            IFS=',' read -ra TARGETS <<< "$CHAT_IDS"
-            for cid in "${TARGETS[@]}"; do
-              cid_trimmed="$(echo "$cid" | xargs)"
-              [ -z "$cid_trimmed" ] && continue
-              curl -fsS -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendDocument" \
-                -F "chat_id=${cid_trimmed}" \
-                -F "document=@${{ env.apk_path }}" \
-                -F "caption=✅ Open Headunit updated & built (${{ env.apk_name }} | ${{ env.short_sha }}). Tap to update/install!"
-            done
-          else
+          if [ -z "$BOT_TOKEN" ] || [ -z "$CHAT_IDS" ]; then
             echo "TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set; skipping Telegram delivery."
+            exit 0
           fi
+          if [ ! -f "${{ env.apk_path }}" ]; then
+            echo "APK file not found at ${{ env.apk_path }}"
+            exit 1
+          fi
+          failed=0
+          # Normalize separators (commas, newlines, spaces) and support URLs like https://t.me/<channel>
+          normalized_ids="$(printf '%s' "$CHAT_IDS" | tr ',\n\r' ' ')"
+          for raw_id in $normalized_ids; do
+            cid="$(printf '%s' "$raw_id" | sed -E 's#^https?://t\.me/#@#; s#^t\.me/#@#; s#/$##')"
+            [ -z "$cid" ] && continue
+            echo "Sending APK to Telegram target..."
+            resp_file="$(mktemp)"
+            curl_rc=0
+            http_code="$(curl -sS --max-time 180 -o "$resp_file" -w "%{http_code}" \
+              -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendDocument" \
+              -F "chat_id=${cid}" \
+              -F "document=@${{ env.apk_path }}" \
+              -F "caption=✅ Open Headunit updated & built (${{ env.apk_name }} | ${{ env.short_sha }}). Tap to update/install!")" || curl_rc=$?
+            echo "HTTP ${http_code:-curl_error_${curl_rc}}: $(cat "$resp_file")"
+            if [ "$curl_rc" -ne 0 ] || [ "${http_code:-0}" != "200" ] || ! grep -q '"ok":true' "$resp_file"; then
+              failed=1
+            fi
+            rm -f "$resp_file"
+          done
+          exit "$failed"
