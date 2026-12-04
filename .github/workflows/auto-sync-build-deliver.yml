@@ -85,7 +85,7 @@ jobs:
         run: |
           if [ -n "$DEBUG_KEYSTORE_B64" ]; then
             mkdir -p ~/.android
-            echo "$DEBUG_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+            printf '%s' "$DEBUG_KEYSTORE_B64" | tr -d '\r\n ' | base64 -d > ~/.android/debug.keystore
             echo "Restored fixed debug keystore from secret."
           else
             echo "No DEBUG_KEYSTORE_B64 secret set; Gradle will generate a runner debug keystore."
@@ -115,28 +115,36 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="custom-${{ env.short_sha }}"
+          TAG="latest"
           if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
             gh release upload "$TAG" "${{ env.apk_path }}" --repo "${{ github.repository }}" --clobber
+            gh release edit "$TAG" --repo "${{ github.repository }}" \
+              --title "Open Headunit Clean-Exit (Latest: ${{ env.short_sha }})" \
+              --notes "Automated build from commit ${{ env.short_sha }} with clean-exit patch (stops AapService + removes notification on close/swipe)."
           else
             gh release create "$TAG" "${{ env.apk_path }}" \
               --repo "${{ github.repository }}" \
               --target "${{ github.ref_name }}" \
-              --title "Open Headunit Clean-Exit (${{ env.short_sha }})" \
-              --notes "Automated build with clean-exit patch (stops AapService + removes notification on close/swipe)."
+              --title "Open Headunit Clean-Exit (Latest: ${{ env.short_sha }})" \
+              --notes "Automated build from commit ${{ env.short_sha }} with clean-exit patch (stops AapService + removes notification on close/swipe)."
           fi
 
       - name: Send APK to Telegram (if configured)
         if: steps.sync.outputs.should_build == 'true'
         env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHAT_IDS: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          if [ -n "$BOT_TOKEN" ] && [ -n "$CHAT_ID" ]; then
-            curl -fsS -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendDocument" \
-              -F "chat_id=${CHAT_ID}" \
-              -F "document=@${{ env.apk_path }}" \
-              -F "caption=✅ Open Headunit updated & built (${{ env.apk_name }} | ${{ env.short_sha }}). Tap to install!"
+          if [ -n "$BOT_TOKEN" ] && [ -n "$CHAT_IDS" ]; then
+            IFS=',' read -ra TARGETS <<< "$CHAT_IDS"
+            for cid in "${TARGETS[@]}"; do
+              cid_trimmed="$(echo "$cid" | xargs)"
+              [ -z "$cid_trimmed" ] && continue
+              curl -fsS -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendDocument" \
+                -F "chat_id=${cid_trimmed}" \
+                -F "document=@${{ env.apk_path }}" \
+                -F "caption=✅ Open Headunit updated & built (${{ env.apk_name }} | ${{ env.short_sha }}). Tap to update/install!"
+            done
           else
             echo "TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set; skipping Telegram delivery."
           fi
