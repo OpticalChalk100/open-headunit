@@ -1,0 +1,139 @@
+name: Auto-Sync, Patch Build & Deliver APK
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * *" # Daily check at 06:00 UTC (11:30 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync-and-build:
+    name: Sync Upstream, Build Patched APK & Deliver
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check & merge upstream updates
+        id: sync
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/andreknieriem/open-headunit.git || true
+          git fetch upstream main
+          NEW_COMMITS=$(git rev-list --count HEAD..upstream/main)
+          echo "new_commits=$NEW_COMMITS" >> "$GITHUB_OUTPUT"
+
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$NEW_COMMITS" -eq 0 ]; then
+            echo "No new upstream commits. Skipping scheduled build."
+            echo "should_build=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "$NEW_COMMITS" -gt 0 ]; then
+            echo "Found $NEW_COMMITS new upstream commit(s). Attempting clean merge..."
+            if ! git merge --no-edit upstream/main; then
+              git merge --abort || true
+              echo "conflict=true" >> "$GITHUB_OUTPUT"
+              echo "should_build=false" >> "$GITHUB_OUTPUT"
+              if [ -n "${{ secrets.TELEGRAM_BOT_TOKEN }}" ] && [ -n "${{ secrets.TELEGRAM_CHAT_ID }}" ]; then
+                curl -sS -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" \
+                  -d "chat_id=${{ secrets.TELEGRAM_CHAT_ID }}" \
+                  -d "text=⚠️ Open Headunit upstream updated ($NEW_COMMITS new commits), but auto-merge hit a conflict. Ask Antigravity to rebase & resolve it." >/dev/null || true
+              fi
+              exit 1
+            fi
+            git push origin main
+          fi
+          echo "should_build=true" >> "$GITHUB_OUTPUT"
+
+      - name: Set up JDK 17
+        if: steps.sync.outputs.should_build == 'true'
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Android SDK
+        if: steps.sync.outputs.should_build == 'true'
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+
+      - name: Install required SDK packages
+        if: steps.sync.outputs.should_build == 'true'
+        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Restore fixed debug keystore (if configured)
+        if: steps.sync.outputs.should_build == 'true'
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            mkdir -p ~/.android
+            echo "$DEBUG_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+            echo "Restored fixed debug keystore from secret."
+          else
+            echo "No DEBUG_KEYSTORE_B64 secret set; Gradle will generate a runner debug keystore."
+          fi
+
+      - name: Build patched APK
+        if: steps.sync.outputs.should_build == 'true'
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :app:assembleGithubDebug --no-daemon --stacktrace
+          APK=$(ls -1 app/build/outputs/apk/github/debug/*.apk | head -n 1)
+          echo "apk_path=$APK" >> "$GITHUB_ENV"
+          echo "apk_name=$(basename "$APK")" >> "$GITHUB_ENV"
+          echo "short_sha=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+
+      - name: Upload APK workflow artifact
+        if: steps.sync.outputs.should_build == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: open-headunit-clean-exit-apk
+          path: ${{ env.apk_path }}
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: steps.sync.outputs.should_build == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="custom-${{ env.short_sha }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${{ env.apk_path }}" --clobber
+          else
+            gh release create "$TAG" "${{ env.apk_path }}" \
+              --title "Open Headunit Clean-Exit (${{ env.short_sha }})" \
+              --notes "Automated build with clean-exit patch (stops AapService + removes notification on close/swipe)."
+          fi
+
+      - name: Send APK to Telegram (if configured)
+        if: steps.sync.outputs.should_build == 'true'
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -n "$BOT_TOKEN" ] && [ -n "$CHAT_ID" ]; then
+            curl -fsS -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendDocument" \
+              -F "chat_id=${CHAT_ID}" \
+              -F "document=@${{ env.apk_path }}" \
+              -F "caption=✅ Open Headunit updated & built (${{ env.apk_name }} | ${{ env.short_sha }}). Tap to install!"
+          else
+            echo "TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set; skipping Telegram delivery."
+          fi

@@ -3661,13 +3661,8 @@ class AapService : Service() {
     }
 
     override fun onTaskRemoved(rootIntent: Intent?) {
-        AppLog.i("AapService: onTaskRemoved — attempting restart")
-        try {
-            val restartIntent = Intent(this, AapService::class.java)
-            ContextCompat.startForegroundService(this, restartIntent)
-        } catch (e: Exception) {
-            AppLog.e("AapService: failed to restart after task removal: ${e.message}")
-        }
+        AppLog.i("AapService: onTaskRemoved — stopping service cleanly")
+        performCleanShutdown(broadcastFinish = false)
         super.onTaskRemoved(rootIntent)
     }
 
@@ -3895,6 +3890,48 @@ class AapService : Service() {
         ConnectByNameGate.Refusal.NOT_PAIRED -> getString(R.string.automation_connect_not_paired)
     }
 
+    private fun performCleanShutdown(broadcastFinish: Boolean) {
+        destroyIsUserStop = true
+        if (broadcastFinish) {
+            sendBroadcast(Intent("com.andrerinas.openheadunit.ACTION_FINISH_ACTIVITIES").apply {
+                setPackage(packageName)
+            })
+        }
+        stopForegroundForShutdown()
+        val teardownDone = if (
+            ServiceStopWaitPolicy.waitsForWirelessTeardown(
+                sessionConnected = commManager.isConnected,
+                wirelessLauncherActive = wifiLauncherManager.isActive,
+            )
+        ) CompletableDeferred<Unit>() else null
+        exitTeardownDone = teardownDone
+        if (commManager.isConnected) commManager.disconnect(sendByeBye = true)
+        exitTeardownState = commManager.connectionState.value as? CommManager.ConnectionState.Disconnected
+        selfLauncherManager.stop(wasConnected = false)
+        if (teardownDone == null) {
+            stopSelf()
+        } else {
+            serviceScope.launch {
+                val gaveItBack = withTimeoutOrNull(ServiceStopWaitPolicy.TEARDOWN_TIMEOUT_MS) {
+                    teardownDone.await()
+                } != null
+                if (!gaveItBack) {
+                    AppLog.w(
+                        "AapService: the wireless teardown did not finish in " +
+                            "${ServiceStopWaitPolicy.TEARDOWN_TIMEOUT_MS}ms, so the service stops " +
+                            "anyway. A network left up here is what the next bring-up meets as a " +
+                            "busy create."
+                    )
+                }
+                if (exitTeardownDone === teardownDone) {
+                    exitTeardownDone = null
+                    exitTeardownState = null
+                }
+                stopSelf()
+            }
+        }
+    }
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         try {
             startForegroundWithCurrentTypes()
@@ -3913,49 +3950,7 @@ class AapService : Service() {
         // Handle stop before re-posting the notification to avoid a flash
         if (intent?.action == ACTION_STOP_SERVICE) {
             AppLog.i("Stop action received. Broadcasting finish request to activities.")
-            destroyIsUserStop = true
-            sendBroadcast(Intent("com.andrerinas.openheadunit.ACTION_FINISH_ACTIVITIES").apply {
-                setPackage(packageName)
-            })
-            stopForegroundForShutdown()
-            // Asked before the disconnect, and the latch made before it too. The teardown that
-            // gives the network back runs on serviceScope and suspends on the disconnect, and
-            // onDestroy cancels that scope: a stopSelf() taken here killed it at the await and left
-            // the group up for the next bring-up to meet as a busy create.
-            val teardownDone = if (
-                ServiceStopWaitPolicy.waitsForWirelessTeardown(
-                    sessionConnected = commManager.isConnected,
-                    wirelessLauncherActive = wifiLauncherManager.isActive,
-                )
-            ) CompletableDeferred<Unit>() else null
-            exitTeardownDone = teardownDone
-            if (commManager.isConnected) commManager.disconnect(sendByeBye = true)
-            // Collection uses queued Main dispatch. Bind the waiter to the state just
-            // published so an older queued terminal notification cannot finish this Stop.
-            exitTeardownState = commManager.connectionState.value as? CommManager.ConnectionState.Disconnected
-            selfLauncherManager.stop(wasConnected = false)
-            if (teardownDone == null) {
-                stopSelf()
-            } else {
-                serviceScope.launch {
-                    val gaveItBack = withTimeoutOrNull(ServiceStopWaitPolicy.TEARDOWN_TIMEOUT_MS) {
-                        teardownDone.await()
-                    } != null
-                    if (!gaveItBack) {
-                        AppLog.w(
-                            "AapService: the wireless teardown did not finish in " +
-                                "${ServiceStopWaitPolicy.TEARDOWN_TIMEOUT_MS}ms, so the service stops " +
-                                "anyway. A network left up here is what the next bring-up meets as a " +
-                                "busy create."
-                        )
-                    }
-                    if (exitTeardownDone === teardownDone) {
-                        exitTeardownDone = null
-                        exitTeardownState = null
-                    }
-                    stopSelf()
-                }
-            }
+            performCleanShutdown(broadcastFinish = true)
             return START_NOT_STICKY
         }
 
@@ -4042,7 +4037,7 @@ class AapService : Service() {
                     usbLauncherManager.stopForUser()
                     commManager.disconnect()
                     ConnectionStageTracker.clear()
-                    return START_STICKY
+                    return START_NOT_STICKY
                 }
                 AppLog.i("AapService: the status pill's X stopped the wireless bring-up. It stays " +
                     "down until the WiFi button or a wireless setting asks for it.")
@@ -4068,7 +4063,7 @@ class AapService : Service() {
             ACTION_NATIVE_AA_POKE        -> {
                 val byCommand = intent?.getBooleanExtra(EXTRA_BY_COMMAND, false) == true
                 val mac = if (byCommand) commandPokeTarget(intent) else intent?.getStringExtra(EXTRA_MAC)
-                if (byCommand && mac == null) return START_STICKY
+                if (byCommand && mac == null) return START_NOT_STICKY
                 if (mac != null) {
                     AppLog.i("AapService: Received manual Native-AA poke request for $mac")
                     // [FIX] Reset exit flags so the subsequent connection is accepted
@@ -4200,7 +4195,7 @@ class AapService : Service() {
             ACTION_NATIVE_AA_SWITCH_DEVICE -> {
                 if (ExternalBtTransportPolicy.usesExternalModule(NativeAaHandshakeManager.transportRoute(this))) {
                     AppLog.w("AapService: ignoring Android Bluetooth driver switch on the external-module route")
-                    return START_STICKY
+                    return START_NOT_STICKY
                 }
                 val targetMac = intent?.getStringExtra(EXTRA_MAC)
                 AppLog.i("AapService: ACTION_NATIVE_AA_SWITCH_DEVICE received (targetMac=$targetMac)")
@@ -4402,7 +4397,7 @@ class AapService : Service() {
                 }
             }
         }
-        return START_STICKY
+        return START_NOT_STICKY
     }
 
     /**

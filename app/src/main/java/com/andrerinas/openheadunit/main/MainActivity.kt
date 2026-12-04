@@ -256,7 +256,15 @@ class MainActivity : BaseActivity() {
                     // back press at the root of the app should not finish the launcher.
                     return
                 } else if (System.currentTimeMillis() - lastBackPressTime < 2000) {
-                    finish()
+                    serviceStartPending = false
+                    window.decorView.removeCallbacks(deferredServiceStart)
+                    if (AapService.instance != null) {
+                        val exitIntent = Intent(this@MainActivity, AapService::class.java).apply {
+                            action = AapService.ACTION_STOP_SERVICE
+                        }
+                        ContextCompat.startForegroundService(this@MainActivity, exitIntent)
+                    }
+                    finishAffinity()
                 } else {
                     lastBackPressTime = System.currentTimeMillis()
                     ToastUtils.showToast(this@MainActivity, R.string.press_back_again_to_exit, Toast.LENGTH_SHORT, force = true)
@@ -1673,7 +1681,9 @@ class MainActivity : BaseActivity() {
     override fun onDestroy() {
         super.onDestroy()
         window.decorView.removeCallbacks(deferredServiceStart)
-        runDeferredServiceStart()
+        if (!isFinishing) {
+            runDeferredServiceStart()
+        }
         ActivityState.release(this, findViewById(R.id.auto_connect_loading_custom_image))
         if (isFinishReceiverRegistered) {
             unregisterReceiver(finishReceiver)
