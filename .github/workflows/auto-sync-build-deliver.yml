@@ -111,14 +111,17 @@ jobs:
 
       - name: Publish GitHub Release
         if: steps.sync.outputs.should_build == 'true'
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="custom-${{ env.short_sha }}"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "${{ env.apk_path }}" --clobber
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${{ env.apk_path }}" --repo "${{ github.repository }}" --clobber
           else
             gh release create "$TAG" "${{ env.apk_path }}" \
+              --repo "${{ github.repository }}" \
+              --target "${{ github.ref_name }}" \
               --title "Open Headunit Clean-Exit (${{ env.short_sha }})" \
               --notes "Automated build with clean-exit patch (stops AapService + removes notification on close/swipe)."
           fi
