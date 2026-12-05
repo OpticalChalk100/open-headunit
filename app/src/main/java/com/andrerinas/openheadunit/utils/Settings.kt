@@ -209,6 +209,11 @@ class Settings(private val context: Context) {
             prefs.edit().putInt("aa-exit-action", action.value).apply()
         }
 
+    /** Exit and the projection Stop end the service instead of only the session. Off by default. */
+    var exitStopsEverything: Boolean
+        get() = prefs.getBoolean("exit-stops-everything", false)
+        set(value) { prefs.edit().putBoolean("exit-stops-everything", value).apply() }
+
     enum class ExitAction(val value: Int) {
         OEM_LAUNCHER(0),
         APP_HOME(1),
@@ -1312,6 +1317,16 @@ class Settings(private val context: Context) {
     var vehicleType: Int
         get() = VehicleTypePolicy.sanitised(prefs.getInt("vehicle-type", VehicleTypePolicy.CAR))
         set(value) { prefs.edit().putInt("vehicle-type", value).apply() }
+
+    /**
+     * The car's own Bluetooth devices - its stereo, not the phone. While one is connected the unit
+     * announces a car whatever [vehicleType] says, so one unit can serve a car and a two-wheeler.
+     * Empty leaves the pick alone. Read after unlock only, so no device-protected mirror.
+     * See CarLinkPolicy.
+     */
+    var carBluetoothDeviceMacs: Set<String>
+        get() = prefs.getStringSet("vehicle-car-bt-macs", null) ?: emptySet()
+        set(value) { prefs.edit().putStringSet("vehicle-car-bt-macs", value).apply() }
 
     var headUnitMake: String
         get() = prefs.getString("head-unit-make", "Google")!!

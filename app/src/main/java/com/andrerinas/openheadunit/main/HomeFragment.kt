@@ -1736,7 +1736,7 @@ class HomeFragment : Fragment() {
             connectivityManager.activeNetwork
         } else null
 
-        val path = SelfLauncherManager.installedPath(requireContext())
+        val path = SelfLauncherManager.installedPath(requireContext(), log = false)
         val offline = activeNetwork == null
 
         val needsDummyVpn = SelfLaunchRoutePolicy.needsDummyVpn(path, offline, VpnControl.isVpnAvailable())
@@ -1749,7 +1749,7 @@ class HomeFragment : Fragment() {
             } else {
                 AppLog.i("VPN permission already granted. Self Mode will prepare it after launch admission.")
             }
-        } else if (offline) {
+        } else if (offline && path != null) {
             if (path == SelfLaunchPath.HEADUNIT_SERVER) {
                 AppLog.i("HomeFragment: Device is offline; Android Auto 17.4+ connects over 127.0.0.1:5277, so no dummy VPN.")
             } else {
@@ -1960,10 +1960,13 @@ class HomeFragment : Fragment() {
 
     private fun exitApp() {
         val appSettings = App.provide(requireContext()).settings
-        val keepServiceAlive = appSettings.autoStartOnBoot ||
-            appSettings.autoStartOnScreenOn ||
-            (appSettings.effectiveAutoStartOnUsb && appSettings.reopenOnReconnection)
-        if (keepServiceAlive) {
+        val exitAction = ExitActionPolicy.homeExit(
+            appSettings.exitStopsEverything,
+            appSettings.autoStartOnBoot,
+            appSettings.autoStartOnScreenOn,
+            appSettings.effectiveAutoStartOnUsb && appSettings.reopenOnReconnection,
+        )
+        if (exitAction == ExitActionPolicy.Action.DISCONNECT) {
             val disconnectIntent = Intent(requireContext(), AapService::class.java).apply {
                 action = AapService.ACTION_DISCONNECT
             }

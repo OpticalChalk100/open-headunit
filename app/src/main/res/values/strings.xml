@@ -829,6 +829,9 @@
     <string name="pref_aa_exit_action_title">Android Auto Exit Action</string>
     <string name="pref_aa_exit_action_summary">Action when tapping Exit inside the Android Auto app drawer.</string>
     <string name="pref_aa_exit_action_help">Chooses what happens when you tap Exit in Android Auto. Return to OEM Launcher shows this unit\'s own home screen. Return to App Home shows this app\'s home screen. With these two, the phone stays connected. Disconnect Session ends the session. When this app is the car launcher, Return to OEM Launcher acts as Return to App Home.</string>
+    <string name="exit_stops_everything">Exit stops everything</string>
+    <string name="exit_stops_everything_summary">Exit and Stop end the app service, not only the session.</string>
+    <string name="exit_stops_everything_help">When on, Exit on the home screen and Stop in the projection exit dialog stop the app service. Auto-start can start it again later. When off, Exit only ends the session if an auto-start setting is on. The Disconnect button always only ends the session.</string>
     <string name="aa_exit_action_oem_launcher">Return to OEM Launcher (Minimize)</string>
     <string name="aa_exit_action_app_home">Return to App Home</string>
     <string name="aa_exit_action_disconnect">Disconnect Session</string>
@@ -853,7 +856,7 @@
     <string name="media_key_routing_always">Always</string>
     <string name="media_key_routing_auto">Automatic</string>
     <string name="media_key_routing_never">Never</string>
-    <string name="media_key_routing_help">Always: Next, previous and play/pause are always sent to Android Auto. Use this unless one press skips two tracks.\n\nAutomatic: Stops sending them while this headunit has a Bluetooth media connection to the phone, because that connection already performs the action. Choose this if one press skips two tracks and your phone is paired to this headunit.\n\nNever: Never sends them, leaving the buttons to Bluetooth. Choose this if one press skips two tracks and your phone is paired to the car\'s own system rather than to this headunit — Automatic cannot detect that connection.</string>
+    <string name="media_key_routing_help">Always: Next, previous and play/pause are always sent to Android Auto. Use this unless one press skips two tracks. In Self Mode they are left to the player running on this headunit instead, so they work whatever is on screen.\n\nAutomatic: Stops sending them while this headunit has a Bluetooth media connection to the phone, because that connection already performs the action. Choose this if one press skips two tracks and your phone is paired to this headunit.\n\nNever: Never sends them, leaving the buttons to Bluetooth. Choose this if one press skips two tracks and your phone is paired to the car\'s own system rather than to this headunit — Automatic cannot detect that connection.</string>
     <string name="media_key_routing_hint_common">Only the media buttons are affected. Rotary controllers, D-pad, Back and Enter always reach Android Auto.</string>
     <string name="volume_keys_to_phone">Send Volume Buttons To The Phone</string>
     <string name="volume_keys_to_phone_summary">Volume buttons change the phone\'s volume, not this unit\'s.</string>
@@ -1429,6 +1432,10 @@
     <string name="vehicle_type_truck">Truck</string>
     <string name="vehicle_type_motorcycle">Motorcycle</string>
     <string name="vehicle_type_forced_by_microphone">Head unit microphone is off, so the phone uses its own. Android Auto will see a motorcycle.</string>
+    <string name="vehicle_car_bt_label">Car\'s Bluetooth</string>
+    <string name="vehicle_car_bt_pick">Select the car\'s own Bluetooth (its stereo, not the phone)</string>
+    <string name="vehicle_car_bt_note">While the car\'s Bluetooth is connected, Android Auto sees a car, whatever the type above says. Without it the type above is used, so one unit can serve a car and a two-wheeler. If the car connects after a session has started, the session starts again as a car.</string>
+    <string name="vehicle_car_bt_unavailable">Turn Bluetooth on and allow it for this app to choose a device.</string>
     <string name="vehicle_id_description">Internal identifier only. Changing this will cause your phone to treat this as a different vehicle, resetting your Android Auto preferences for this car.</string>
     <string name="vehicle_id_help">Android Auto uses this ID, with the make, model and year, to know this car again. A new ID makes the phone treat this unit as a new car and reset its Android Auto settings for it. Truck and Motorcycle add their own ending to the ID, so each type counts as a different car.</string>
     <string name="head_unit_make_label">Make</string>
