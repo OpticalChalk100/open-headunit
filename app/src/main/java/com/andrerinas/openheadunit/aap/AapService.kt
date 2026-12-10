@@ -2,6 +2,10 @@ package com.andrerinas.openheadunit.aap
 
 import com.andrerinas.openheadunit.connection.wifi.scan.WifiScanControl
 import com.andrerinas.openheadunit.connection.SettingsRestartRecovery
+import com.andrerinas.openheadunit.connection.bluetooth.CallControl
+import com.andrerinas.openheadunit.connection.bluetooth.HandsFreeHoldPolicy
+import java.util.concurrent.atomic.AtomicReference
+import com.andrerinas.openheadunit.connection.bluetooth.PeerRecord
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Notification
@@ -179,6 +183,13 @@ class AapService : Service() {
 
     // SupervisorJob prevents a child coroutine failure from cancelling the whole scope
     val serviceScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+
+    // Set in onCreate, so nothing outlives the service. sessionPhoneAddress is the Native AA peer.
+    private var callControl: CallControl? = null
+    private var sessionPhoneAddress: String? = null
+    private val handoffPeer = AtomicReference<PeerRecord?>(null)
+    private var holdSerial = HandsFreeHoldPolicy.NO_SESSION
+    private var holdStartedAt = HandsFreeHoldPolicy.NO_SESSION // When the last session reached SSL; never reset.
 
     private var uiModeManager: UiModeManager? = null
     private var carModeState = CarModeSessionPolicy.State()
@@ -1351,6 +1362,11 @@ class AapService : Service() {
         super.onCreate()
         AppLog.i("AapService creating...")
         instance = this
+        callControl = CallControl(
+            this, serviceScope, App.provide(this).settings,
+            isSessionLive = { commManager.isConnected },
+            isSelfMode = { selfLauncherManager.isActive }
+        ).also { it.repairStale() }
         // A dark screen is not evidence that the car is on.
         if (ScreenPower.isInteractive(this) != false) AccPowerState.noteOn()
 
@@ -1617,6 +1633,8 @@ class AapService : Service() {
                     is CommManager.ConnectionState.Connecting -> {
                         // Nothing is announced until this attempt's own service discovery.
                         CarLink.onSessionEnded()
+                        // A new attempt means the old session is over; Disconnected may be skipped.
+                        endHandsFreeHold("the session ended")
                         emitSessionState(SessionStateIntent.STATE_CONNECTING)
                     }
                     is CommManager.ConnectionState.Connected -> {
@@ -1638,7 +1656,8 @@ class AapService : Service() {
                         sessionEndedByHand = false // A mark from a disconnect that found no session.
                         unprojectedEndsInARow = ProjectionRaiseDeadlinePolicy.endsInARowAfter(
                             unprojectedEndsInARow, projected = false, userRequested = commManager.attemptUserRequested)
-                        armProjectionRaiseDeadline(launchAapProjectionActivity())
+                        raiseProjectionOrRunScreenless()
+                        beginHandsFreeHold()
                     }
                     is CommManager.ConnectionState.TransportStarted -> {
                         if (commManager.isProjectionVideoFocusSuppressed) {
@@ -1665,6 +1684,7 @@ class AapService : Service() {
                             setPackage(packageName)
                         })
                         maybeAutoResumePlaybackOnReconnect()
+                        beginHandsFreeHold() // The flow is conflated; begin is idempotent.
                     }
                     is CommManager.ConnectionState.Error -> {
                         // The flow is conflated and a synchronous disconnect() follows the emit, so
@@ -1672,6 +1692,8 @@ class AapService : Service() {
                     }
                     is CommManager.ConnectionState.Disconnected -> {
                         CarLink.onSessionEnded()
+                        // Before any wireless re-arm can poke the phone.
+                        endHandsFreeHold("the session ended", disconnectReachedSsl = state.reachedSsl)
                         selfLauncherManager.onConnectionEnded(state)
                         if (hasEverConnected || state.hadPhysicalConnection) {
                             hasEverConnected = true
@@ -1769,6 +1791,49 @@ class AapService : Service() {
     fun projectionQrSnapshot(): ProjectionQrSnapshot? =
         (wifiLauncherManager.active as? WifiLauncherNative)?.handshakeManager?.projectionQrSnapshot()
 
+    /** The handshake hands the phone over just before its session forms; the hold reads it at SSL. */
+    fun noteHandoffPeer(address: String) {
+        handoffPeer.set(PeerRecord(address, SystemClock.elapsedRealtime()))
+    }
+
+    // Compare-and-set loop: AtomicReference.updateAndGet needs API 24.
+    private fun updateHandoffPeer(change: (PeerRecord?) -> PeerRecord?) {
+        while (true) {
+            val current = handoffPeer.get()
+            if (handoffPeer.compareAndSet(current, change(current))) return
+        }
+    }
+
+    private fun beginHandsFreeHold() {
+        val serial = commManager.connectedSerial
+        // The collector can miss a whole Connected, Disconnected, Connected: a new serial is a new phone.
+        if (HandsFreeHoldPolicy.isNewSession(holdSerial, serial)) {
+            callControl?.end("the session ended")
+            val nativeWireless = commManager.isWirelessSession && wifiLauncherManager.active is WifiLauncherNative
+            val now = SystemClock.elapsedRealtime()
+            var taken: PeerRecord?
+            while (true) {
+                taken = handoffPeer.get()
+                if (handoffPeer.compareAndSet(taken, HandsFreeHoldPolicy.recordAfterTake(taken, nativeWireless))) break
+            }
+            sessionPhoneAddress = HandsFreeHoldPolicy.peerForSession(taken, now, nativeWireless)
+            if (nativeWireless && sessionPhoneAddress == null) {
+                AppLog.i("AapService: no Bluetooth handshake came before this session, or it was over 90 s old, so the phone is not known from it.")
+            }
+            holdSerial = serial
+            holdStartedAt = now
+        }
+        callControl?.begin(sessionPhoneAddress)
+    }
+
+    // A new attempt keeps the record: the handoff comes before it. Only a Disconnected passes disconnectReachedSsl.
+    private fun endHandsFreeHold(reason: String, disconnectReachedSsl: Boolean? = null) {
+        sessionPhoneAddress = null
+        if (disconnectReachedSsl != null) updateHandoffPeer { HandsFreeHoldPolicy.recordAfterDisconnect(it, disconnectReachedSsl, holdStartedAt) }
+        holdSerial = HandsFreeHoldPolicy.NO_SESSION
+        callControl?.end(reason)
+    }
+
     private fun onConnected() {
         usbLauncherManager.setSwitchingToProjection(false)
         updateNotification()
@@ -1847,6 +1912,8 @@ class AapService : Service() {
             return false
         }
 
+        screenlessSession = false
+
         val intent = AapProjectionActivity.intent(this).apply {
             putExtra(AapProjectionActivity.EXTRA_FOCUS, true)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
@@ -1884,6 +1951,24 @@ class AapService : Service() {
                 } else AppLog.w("AapService: No overlay permission, not raising the projection")
         }
         return true
+    }
+
+    /**
+     * At the end of the handshake: raise the projection, or run the session without it. The
+     * projection screen starts the message loop once its surface is ready. A no_ui session has no
+     * screen coming, so it would sit after the handshake until the phone gave up: start the loop
+     * here. The main picture gets no focus until the screen is raised; audio, navigation data and
+     * a second display run meanwhile.
+     */
+    private fun raiseProjectionOrRunScreenless() {
+        val sessionOnly = suppressNextProjectionRaise
+        val raised = launchAapProjectionActivity()
+        armProjectionRaiseDeadline(raised)
+        screenlessSession = ScreenlessSessionPolicy.startsWithoutScreen(sessionOnly, raised)
+        if (screenlessSession) {
+            AppLog.i("AapService: no_ui session, starting the message loop without the projection screen")
+            serviceScope.launch { commManager.startReading() }
+        }
     }
 
     /**
@@ -3742,6 +3827,9 @@ class AapService : Service() {
         if (Build.VERSION.SDK_INT >= 26) keyLearnTrack?.stop()
         keyLearnTrack = null
         closeRetainedHct()
+        endHandsFreeHold("the app stopped")
+        callControl?.shutdown()
+        callControl = null
         AppLog.i("AapService destroying... (wakeLock held=${bootWakeLock?.isHeld == true})")
         FloatingButtonManager.removeOverlay(this)
         stopForegroundForShutdown()
@@ -4921,6 +5009,14 @@ class AapService : Service() {
         /** Screen-off duration (ms) above which SCREEN_ON is treated as a hibernate wake.
          *  60 seconds filters out normal screen timeouts while catching any hibernate/quick boot. */
         private const val HIBERNATE_WAKE_THRESHOLD_MS = 60_000L
+
+        /**
+         * True while the live session was asked for with no_ui and nothing has raised the projection
+         * since. The phone's own video setup asks for the screen through [ProjectionActivityRequest];
+         * while this is set that request is not followed, or the session would raise itself after all.
+         */
+        @Volatile var screenlessSession = false
+            private set
 
         /** Ask for the session without raising the projection. See [suppressNextProjectionRaise]. */
         const val EXTRA_NO_UI = "no_ui"
