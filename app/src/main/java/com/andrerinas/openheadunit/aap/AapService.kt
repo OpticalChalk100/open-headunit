@@ -1420,6 +1420,14 @@ class AapService : Service() {
         // Handle immediate WiFi auto-start check (e.g. if already connected on boot/wake)
         WifiAutoStartReceiver.checkAndStart(this)
 
+        // Pre-warm the head unit's own GPS so a fresh fix is ready before Android Auto queries LOCATION.
+        if (settings.useGpsForNavigation) {
+            try {
+                startService(GpsLocationService.intent(this))
+            } catch (_: Exception) {
+            }
+        }
+
         // Create the session early so it exists for the keymap and for early button presses.
         // From API 26 the platform sends media keys to the app that played last, so an early
         // setActive routes nothing there.

@@ -147,7 +147,7 @@ jobs:
           # Normalize separators (commas, newlines, spaces) and support URLs like https://t.me/<channel>
           normalized_ids="$(printf '%s' "$CHAT_IDS" | tr ',\n\r' ' ')"
           for raw_id in $normalized_ids; do
-            cid="$(printf '%s' "$raw_id" | sed -E 's#^https?://t\.me/#@#; s#^t\.me/#@#; s#/$##')"
+            cid="$(printf '%s' "$raw_id" | sed -E 's/[?#].*$//; s#/$##; s#^https?://t\.me/c/([0-9]+)(/.*)?$#-100\1#; s#^t\.me/c/([0-9]+)(/.*)?$#-100\1#; s#^https?://t\.me/s/#@#; s#^t\.me/s/#@#; s#^https?://t\.me/#@#; s#^t\.me/#@#; s#/.*$##')"
             [ -z "$cid" ] && continue
             echo "Sending APK to Telegram target..."
             resp_file="$(mktemp)"
