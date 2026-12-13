@@ -124,7 +124,7 @@ class GpsLocation constructor(private val context: Context): LocationListener {
                     LocationManager.GPS_PROVIDER, UPDATE_INTERVAL_MS, 0f, this
                 )
             }
-            if (fusedAvailable) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && fusedAvailable) {
                 try {
                     locationManager.requestLocationUpdates(
                         LocationManager.FUSED_PROVIDER, UPDATE_INTERVAL_MS, 0f, fusedListener
@@ -138,7 +138,7 @@ class GpsLocation constructor(private val context: Context): LocationListener {
             subscribedAtMs = SystemClock.elapsedRealtime()
 
             val lastGps = if (gpsEnabled) locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER) else null
-            val lastFused = if (fusedAvailable) {
+            val lastFused = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && fusedAvailable) {
                 try {
                     locationManager.getLastKnownLocation(LocationManager.FUSED_PROVIDER)
                         ?.takeIf { it.hasAccuracy() && it.accuracy <= FUSED_MAX_ACCURACY_METERS }
