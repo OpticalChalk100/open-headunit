@@ -227,6 +227,7 @@ class GpsLocation constructor(private val context: Context): LocationListener {
         AppLog.i(provider)
     }
 
+    @SuppressLint("MissingPermission")
     fun stop() {
         AppLog.i("Remove location updates")
         requested = false
