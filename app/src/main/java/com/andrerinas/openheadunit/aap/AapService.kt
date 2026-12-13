@@ -67,6 +67,7 @@ import com.andrerinas.openheadunit.connection.wifi.UserExitHotspotPolicy
 import com.andrerinas.openheadunit.main.MainActivity
 import com.andrerinas.openheadunit.R
 import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.zbt.ZbtDaemonReachability
+import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.suding.SudingProbe
 import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.zjsocket.ZjSocketProbe
 import com.andrerinas.openheadunit.utils.AppLog
 import com.andrerinas.openheadunit.utils.AppPermissions
@@ -234,7 +235,10 @@ class AapService : Service() {
             },
             displaySize = { resources.displayMetrics.widthPixels to resources.displayMetrics.heightPixels },
             densityDpi = { resources.displayMetrics.densityDpi },
-        ).also { watchCarModeSource(it.state) }
+        ).also {
+            watchCarModeSource(it.state)
+            commManager.boxKeys = it
+        }
     }
 
     /** Brings the box screen up the way the AA raise does: directly, over other apps, or by notification. */
@@ -3837,7 +3841,10 @@ class AapService : Service() {
         deviceHackManager = null
         com.andrerinas.openheadunit.connection.bluetooth.xyauto.XyAutoMediaSession.close(this)
         if (Build.VERSION.SDK_INT >= 26) WifiScanControl.end(this)
-        if (carPlayBoxLazy.isInitialized()) carPlayBoxLazy.value.stop("service ending")
+        if (carPlayBoxLazy.isInitialized()) {
+            carPlayBoxLazy.value.stop("service ending")
+            if (commManager.boxKeys === carPlayBoxLazy.value) commManager.boxKeys = null
+        }
         if (carPlayNativeLazy.isInitialized()) carPlayNativeLazy.value?.stop("service ending")
         if (carPlayWirelessLazy.isInitialized()) carPlayWirelessLazy.value?.stopAll()
         ConnectionArbiter.actions = null
@@ -4295,6 +4302,7 @@ class AapService : Service() {
                         AppLog.i("AapService: WiFi button: the vendor daemon refused ${age}s ago; asking it again.")
                         ZbtDaemonReachability.forget()
                         ZjSocketProbe.forgetNegative()
+                        SudingProbe.forgetNegative()
                     }
                     val action = ModuleRearmPolicy.action(
                         nativeLauncherStarted = native != null && wifiLauncherManager.activeIsStarted,
