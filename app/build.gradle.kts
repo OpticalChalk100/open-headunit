@@ -136,10 +136,10 @@ android {
 
     signingConfigs {
         getByName("debug") {
-            // storeFile = file("../keystore.jkc")
-            // storePassword = property("HEADUNIT_KEYSTORE_PASSWORD") as String
-            // keyAlias = property("HEADUNIT_KEYSTORE_ALIAS") as String
-            // keyPassword = property("HEADUNIT_KEYSTORE_PASSWORD") as String
+            storeFile = file("../keystore.jkc")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
         }
         create("release") {
             val defaultStoreFile = when {
@@ -194,7 +194,7 @@ android {
         }
 
         getByName("debug") {
-            // debugging setup
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
