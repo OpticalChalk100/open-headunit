@@ -121,6 +121,7 @@ object SettingsBackupManager {
         "device-specific-head-unit-model" to ValueType.STRING,
         "device-specific-pause-projection-on-reverse" to ValueType.BOOLEAN,
         "device-specific-lynk-co-wifi-ipcp" to ValueType.BOOLEAN,
+        "device-specific-topway-audio-handback" to ValueType.BOOLEAN,
         "wifi-scan-enabled" to ValueType.BOOLEAN,
         "wifi-scan-fyt-auto-start" to ValueType.BOOLEAN,
         "allow-devices" to ValueType.STRING_SET,
@@ -206,6 +207,7 @@ object SettingsBackupManager {
         "auto-connect-last-session" to ValueType.BOOLEAN,
         "auto-connect-single-usb" to ValueType.BOOLEAN,
         "enable-audio-sink" to ValueType.BOOLEAN,
+        "maps-audio-only" to ValueType.BOOLEAN,
         "static-audio-focus" to ValueType.BOOLEAN,
         // Enum-backed, but INT is safe: Settings.playbackFocusMode reads it through
         // PlaybackFocusPolicy.Mode.fromInt, which falls back to AUTO for anything out of range.
@@ -369,6 +371,7 @@ object SettingsBackupManager {
         "software-video-decoder",
         "enable-rotary",
         "enable-audio-sink",
+        "maps-audio-only",
         "use-head-unit-microphone",
         "static-audio-focus",
         "playback-focus-mode",
@@ -397,6 +400,7 @@ object SettingsBackupManager {
         "device-specific-head-unit-model",
         "device-specific-pause-projection-on-reverse",
         "device-specific-lynk-co-wifi-ipcp",
+        "device-specific-topway-audio-handback",
         "wifi-scan-enabled",
         "wifi-scan-fyt-auto-start"
     )
