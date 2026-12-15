@@ -8,12 +8,14 @@ import android.location.LocationManager
 import androidx.core.content.PermissionChecker
 
 /**
- * Process-wide, single source of truth for the device's most recent live location.
+ * Process-wide, single source of truth for the device's most recent live GPS location.
  *
- * It aggregates two sources, whichever is available:
- *  - the head unit's own GPS (fed from [GpsLocation.onLocationChanged]); and
- *  - the phone-forwarded GPS delivered during projection via LocationUpdateIntent
- *    (fed from AapBroadcastReceiver).
+ * GPS only. NETWORK_PROVIDER and PASSIVE_PROVIDER are deliberately excluded: on a unit
+ * whose phone is acting as a WiFi hotspot, those providers return the phone's location
+ * (e.g. a Poco connected previously) rather than this unit's own GPS fix, and there is no
+ * way to tell which phone a network fix came from. Keeping GPS-only means the location
+ * shown and forwarded is always this head unit's real satellite fix, never a cached fix
+ * from a previously connected phone.
  *
  * Kept as a plain object (not tied to AppComponent) so it can be consulted from
  * short-lived receivers and from the locked-boot automation gate without touching
@@ -27,27 +29,32 @@ object LocationHolder {
     @Volatile
     private var lastFix: Location? = null
 
-    /** Feed a fresh fix from either GPS source. Keeps the newest by timestamp. */
+    /** Feed a fresh GPS fix. Keeps the newest by timestamp. Non-GPS providers are ignored. */
     fun update(location: Location?) {
         if (location == null) return
         if (location.latitude == 0.0 && location.longitude == 0.0) return
+        if (location.provider != LocationManager.GPS_PROVIDER) return
         val previous = lastFix
         if (previous == null || location.time >= previous.time) {
             lastFix = location
         }
     }
 
+    /** Drops any cached fix so a previously connected phone's location cannot leak into the next session. */
+    fun clear() {
+        lastFix = null
+    }
+
     /**
-     * The freshest known fix within [maxAgeMs], or null if none / too stale.
-     * When [context] is provided, also consults the OS last-known GPS fix.
+     * The freshest GPS fix within [maxAgeMs], or null if none / too stale.
+     * GPS only - never falls back to network or passive providers, so this can never
+     * return another phone's location.
      */
     fun currentLocation(context: Context? = null, maxAgeMs: Long = MAX_AGE_MS): Location? {
-        val candidates = mutableListOf<Location>()
-        lastFix?.let { candidates.add(it) }
-        if (context != null) {
-            bestEffortDeviceFix(context)?.let { candidates.add(it) }
-        }
-        val newest = candidates.maxByOrNull { it.time } ?: return null
+        val newest = listOfNotNull(
+            lastFix,
+            context?.let { bestEffortFix(it, listOf(LocationManager.GPS_PROVIDER)) }
+        ).maxByOrNull { it.time } ?: return null
         val age = System.currentTimeMillis() - newest.time
         return if (age in 0..maxAgeMs) newest else newest.takeIf { maxAgeMs <= 0 }
     }
@@ -71,16 +78,16 @@ object LocationHolder {
     }
 
     /**
-     * The best available fix for geofence containment tests, IGNORING age. A parked
-     * head unit may not get a fresh fix for a long time, but its last known position
-     * is still exactly where it is, so for "am I inside this area?" the newest known
-     * fix (fed or OS last-known) is the right answer regardless of how old it is.
+     * The freshest GPS fix for geofence containment tests, IGNORING age. GPS only - a parked
+     * head unit's last known satellite position is still where it is, and a network fix from a
+     * previously connected phone must never be used here.
      */
     fun geofenceFix(context: Context): Location? {
-        val candidates = mutableListOf<Location>()
-        lastFix?.let { candidates.add(it) }
-        bestEffortDeviceFix(context)?.let { candidates.add(it) }
-        return candidates.maxByOrNull { it.time }
+        val newest = listOfNotNull(
+            lastFix,
+            bestEffortFix(context, listOf(LocationManager.GPS_PROVIDER))
+        ).maxByOrNull { it.time } ?: return null
+        return newest
     }
 
     /**
@@ -88,6 +95,7 @@ object LocationHolder {
      * by the automation gate before any connection exists. Returns null if no
      * permission / provider / cached fix is available.
      */
+    @SuppressLint("MissingPermission")
     fun bestEffortDeviceFix(context: Context): Location? = bestEffortFix(
         context,
         listOf(
