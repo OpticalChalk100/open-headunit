@@ -183,7 +183,7 @@ internal class VideoLane(
         private const val MIN_VIDEO_BUFFER_BYTES = 64 * 1024
 
         private fun looperWorker(name: String): Worker {
-            val handlerThread = HandlerThread(name, Process.THREAD_PRIORITY_DISPLAY)
+            val handlerThread = HandlerThread(name, Process.THREAD_PRIORITY_URGENT_DISPLAY)
             handlerThread.start()
             // Handler(looper) blocks until the Looper is ready, so no sleep is needed.
             val handler = Handler(handlerThread.looper)

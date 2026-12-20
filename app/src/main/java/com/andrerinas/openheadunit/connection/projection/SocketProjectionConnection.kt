@@ -320,6 +320,6 @@ class SocketProjectionConnection(
 
     companion object {
         private const val DEF_BUFFER_LENGTH = 131080
-        private const val LOW_LATENCY_SOCKET_BUFFER_BYTES = 256 * 1024
+        private const val LOW_LATENCY_SOCKET_BUFFER_BYTES = 512 * 1024
     }
 }

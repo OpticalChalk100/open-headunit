@@ -554,7 +554,7 @@ class Settings(private val context: Context) {
 
     var viewMode: ViewMode
         get() {
-            val value = prefs.getInt("view-mode", 1)
+            val value = prefs.getInt("view-mode", 0)
             return ViewMode.fromInt(value)!!
         }
         set(viewMode) {
@@ -1318,7 +1318,7 @@ class Settings(private val context: Context) {
      * [com.andrerinas.openheadunit.decoder.video.DecoderConfigLadder].
      */
     var debugVideoLowLatency: Boolean
-        get() = prefs.getBoolean("debug-video-low-latency", false)
+        get() = prefs.getBoolean("debug-video-low-latency", true)
         set(value) { prefs.edit().putBoolean("debug-video-low-latency", value).apply() }
 
     /**

@@ -2243,7 +2243,7 @@ class VideoDecoder(
                     VideoRenderedFeedbackApi23.install(candidate, timing)
                 clearFrameQueue()
                 val newOutputThread = Thread {
-                    setThreadPriority(android.os.Process.THREAD_PRIORITY_DISPLAY)
+                    setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY)
                     LegacyOptimizer.setHighPriority()
                     outputThreadLoop()
                 }.apply { name = "VideoDecoder-Output" }
@@ -2254,7 +2254,7 @@ class VideoDecoder(
                 // prior stop() left and exit at birth - after which every frame queues into a feed
                 // queue nobody drains.
                 val newFeedThread = Thread {
-                    setThreadPriority(android.os.Process.THREAD_PRIORITY_DISPLAY)
+                    setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY)
                     feedThreadLoop()
                 }.apply { name = "VideoDecoder-Feed" }
                 feedThread = newFeedThread
