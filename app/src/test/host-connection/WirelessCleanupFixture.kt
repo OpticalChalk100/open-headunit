@@ -36,6 +36,7 @@ object android { object os { val SystemClock = cleanup.SystemClock } }
 object AppLog { fun i(s: String) {}; fun w(s: String) {} }
 object ConnectionStageTracker { var ends=0; fun endAttempt() { ends++ }; fun notePhoneLeft(t: Long) {} }
 object GpsLocationService { fun intent(s: Service) = Unit }
+object LocationHolder { fun clear() {} }
 object DummyVpnPolicy { enum class Reason { SESSION_ENDED } }
 object ConnectionArbiter { fun sessionEnded(wirelessAlreadyRearmed: Boolean, userExit: Boolean) {} }
 object SessionEndGroupPolicy {
