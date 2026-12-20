@@ -12,5 +12,6 @@ open class Context {
     var stops=0
     fun sendBroadcast(i:Intent){broadcasts.add(i.action)}
     fun stopService(i:Intent):Boolean{stops++;return true}
+    fun startService(i:Intent):Boolean{stops++;return true}
     fun getSystemService(n:String):Any=if(n==AUDIO_SERVICE) android.media.AudioManager() else android.app.ActivityManager()
 }

@@ -77,6 +77,7 @@ for marker, declaration, source in [
     ("APPLY", "fun applyAudioSettings()", comm),
     ("ADVANCE", "private inline fun withLiveTransport(", comm),
     ("DISCONNECT", "fun disconnect(", comm),
+    ("SCHEDULE_KILL", "private fun scheduleKillOnDisconnectExit(", comm),
     ("CANCEL_SETTINGS", "fun cancelPendingSettingsRestart()", comm),
     ("END_CAUSE", "enum class EndCause", comm),
     ("DISCONNECTED_STATE", "class Disconnected(", comm),

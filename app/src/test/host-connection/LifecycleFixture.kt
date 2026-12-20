@@ -28,7 +28,8 @@ private sealed class ConnectionState {
     object HandshakeComplete : ConnectionState()
     object TransportStarted : ConnectionState()
     class Error(val message: String) : ConnectionState() { override fun toString() = "Error(message=$message)" }
-    // PRODUCTION DISCONNECTED_STATE
+    // PRODUCTION DISCONNECT
+    // PRODUCTION SCHEDULE_KILLED_STATE
 
 }
 private object DummyVpnPolicy { enum class Reason { SELF_MODE_SESSION_LIVE } }
@@ -66,6 +67,8 @@ private class ConnectionFixture(val settings: Settings = Settings()) {
     private var usbSaveOwner: ConnectionState.Disconnected? = null
     private fun dropOwedScans() {}
     private var disconnectRequested = false
+    private val killHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    @Volatile private var pendingKillRunnable: Runnable? = null
     private var physicalConnectionReached = true
     private var outgoingEndpoint: Pair<String, Int>? = null
     private val isLoopbackSession = false
@@ -87,6 +90,13 @@ private class ConnectionFixture(val settings: Settings = Settings()) {
     private var onAudioFocusStateChanged: ((Boolean) -> Unit)? = null
     private var onUpdateUiConfigReplyReceived: (() -> Unit)? = null
     val disconnected get() = _connectionState.value is ConnectionState.Disconnected
+    val isConnected: Boolean
+        get() = _connectionState.value.let {
+            it is ConnectionState.Connected ||
+                it is ConnectionState.StartingTransport ||
+                it is ConnectionState.HandshakeComplete ||
+                it is ConnectionState.TransportStarted
+        }
     val audio get() = checkNotNull(_transport).aapAudio
     val isProjectionVideoFocusSuppressed get() = checkNotNull(_transport).isProjectionVideoFocusSuppressed
     fun quitCallback() = checkNotNull(_transport?.onQuit)
@@ -104,6 +114,7 @@ private class ConnectionFixture(val settings: Settings = Settings()) {
     // PRODUCTION ADVANCE
     // PRODUCTION APPLY
     // PRODUCTION DISCONNECT
+    // PRODUCTION SCHEDULE_KILL
     // PRODUCTION CANCEL_SETTINGS
     // PRODUCTION REACHED_SSL
     // PRODUCTION QUIT
