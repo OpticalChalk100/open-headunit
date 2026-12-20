@@ -33,7 +33,7 @@ data class DeviceHackDefinition(
     val preferenceKey: String,
     val checkingResId: Int,
     val unavailableResId: Int,
-    val isAvailable: () -> Boolean,
+    val isAvailable: (Context) -> Boolean,
     val scope: DeviceHackScope,
     val create: (Context, ProjectionVideoControl) -> DeviceHack
 )
@@ -59,7 +59,7 @@ object DeviceProfiles {
                 preferenceKey = "device-specific-pause-projection-on-reverse",
                 checkingResId = R.string.device_specific_mcu_checking,
                 unavailableResId = R.string.device_specific_mcu_unavailable,
-                isAvailable = AdayoMcuGearSource::canAccessMcu,
+                isAvailable = { AdayoMcuGearSource.canAccessMcu() },
                 scope = DeviceHackScope.PROJECTION_SESSION,
                 create = { _, video -> AdayoReverseCameraHack(video) }
             ))
@@ -83,24 +83,39 @@ object DeviceProfiles {
             ))
         ),
         DeviceProfile(
-            "topway",
-            R.string.device_specific_model_topway,
+            "tengshi_mainui",
+            R.string.device_specific_model_tengshi,
             listOf(DeviceHackDefinition(
-                id = TopwayAudioHandbackHack.ID,
-                titleResId = R.string.device_specific_topway_audio_handback,
-                descriptionResId = R.string.device_specific_topway_audio_handback_summary,
-                helpResId = R.string.device_specific_topway_audio_handback_help,
-                preferenceKey = "device-specific-topway-audio-handback",
+                id = TengshiAudioHandbackHack.ID,
+                titleResId = R.string.device_specific_tengshi_sound,
+                descriptionResId = R.string.device_specific_tengshi_sound_summary,
+                helpResId = R.string.device_specific_tengshi_sound_help,
+                preferenceKey = "device-specific-tengshi-audio-handback",
                 checkingResId = R.string.device_specific_mcu_checking,
                 unavailableResId = R.string.device_specific_mcu_unavailable,
                 // Nothing to probe: without MainUI the request is never sent.
                 isAvailable = { true },
                 // The projection screen can resume before the session starts, so not PROJECTION_SESSION.
                 scope = DeviceHackScope.SERVICE,
-                create = { _, _ -> TopwayAudioHandbackHack() }
+                create = { _, _ -> TengshiAudioHandbackHack() }
+            ), DeviceHackDefinition(
+                id = TengshiReverseCameraHack.ID,
+                titleResId = R.string.device_specific_pause_projection_reverse,
+                descriptionResId = R.string.device_specific_pause_projection_reverse_summary,
+                helpResId = R.string.device_specific_pause_projection_reverse_tengshi_help,
+                preferenceKey = "device-specific-tengshi-pause-projection-on-reverse",
+                checkingResId = R.string.device_specific_mainui_checking,
+                unavailableResId = R.string.device_specific_mainui_unavailable,
+                isAvailable = { TengshiMainUiReverseSource.canReach(it) },
+                scope = DeviceHackScope.SERVICE,
+                create = { context, video -> TengshiReverseCameraHack(video, TengshiMainUiReverseSource(context)) }
             ))
         )
     )
+
+    /** Whether [id] is on for the selected model. A key left on under another model reads false. */
+    fun isHackOn(settings: DeviceSpecificHeadUnitSettings, id: String): Boolean =
+        selected(settings).hacks.any { it.id == id && settings.isEnabled(it) }
 
     fun selected(settings: DeviceSpecificHeadUnitSettings): DeviceProfile =
         all.firstOrNull { it.id == settings.modelKey } ?: all.first()

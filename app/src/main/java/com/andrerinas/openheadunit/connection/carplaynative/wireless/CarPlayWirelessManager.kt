@@ -64,19 +64,24 @@ class CarPlayWirelessManager(
     private val options: () -> com.andrerinas.openheadunit.connection.carplaynative.CarPlayNativeOptions = {
         com.andrerinas.openheadunit.connection.carplaynative.CarPlayNativeOptions()
     },
+    private val link: () -> LinkConfig = { LinkConfig(CarPlayWirelessLink.DEFAULT, "", "") },
+    private val nativeWifiDirectActive: () -> Boolean = { false },
 ) : Closeable {
+
+    /** The link the user chose, read at each [start]. */
+    class LinkConfig(val link: CarPlayWirelessLink, val ssid: String, val password: String)
 
     private val appContext = context.applicationContext
     private val storage = AirPlayStorage(
-        File(
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) appContext.noBackupFilesDir else appContext.filesDir,
-            "carplay/airplay",
-        ),
+        File(CarPlayIdentityFile.privateDir(appContext), "carplay/airplay"),
     )
     private val product = CarPlayNativeProduct("Open Headunit", "OpenHeadunit1,1", "Open Headunit", BuildConfig.VERSION_NAME, "1.0")
     private val base64: (String) -> ByteArray = { android.util.Base64.decode(it, android.util.Base64.DEFAULT) }
 
     private val running = AtomicBoolean(false)
+
+    /** Advanced by [stopAll]. A [start] that a stop overtook during its waits builds nothing, so no listener is orphaned. */
+    private val generation = java.util.concurrent.atomic.AtomicInteger()
     private val sessionLock = Any()
 
     private val phaseFlow = MutableStateFlow<Phase>(Phase.Idle)
@@ -106,6 +111,7 @@ class CarPlayWirelessManager(
     private var multicastLock: WifiManager.MulticastLock? = null
     private var p2pManager: WifiP2pManager? = null
     private var p2pChannel: WifiP2pManager.Channel? = null
+    @Volatile private var ownsP2pGroup: Boolean = false
     @Volatile private var hotspotSsid: String? = null
     @Volatile private var hotspotPassphrase: String? = null
     private var activeIap2Runner: WirelessIap2Runner? = null
@@ -115,6 +121,11 @@ class CarPlayWirelessManager(
     @Volatile private var holdUntilMs: Long = 0L
     @Volatile private var targetPhoneMac: String? = null
     @Volatile private var targetPhoneUntilMs: Long = 0L
+    @Volatile private var activeConfig: LinkConfig = LinkConfig(CarPlayWirelessLink.DEFAULT, "", "")
+
+    /** Set by a user exit, cleared by the next [start]: a WiFi join must not bring back what the user closed. */
+    @Volatile var stoppedByUser: Boolean = false
+        private set
 
     private fun isDeferred(): Boolean =
         com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.DriverPlatformPolicy.shouldDeferCarPlay(
@@ -153,7 +164,7 @@ class CarPlayWirelessManager(
         if (!running.get()) {
             if (!start()) return false
         } else {
-            ensureWifiDirectApReady()
+            if (activeConfig.link == CarPlayWirelessLink.WIFI_DIRECT) ensureWifiDirectApReady()
             nudgeReconnect()
         }
         val adapter = BluetoothAdapter.getDefaultAdapter() ?: return true
@@ -183,11 +194,22 @@ class CarPlayWirelessManager(
             running.set(false)
             return false
         }
-        startLocalHotspotIfSupported()
-        val wifi = waitForWifiNetwork()
+        stoppedByUser = false
+        val startedAt = generation.get()
+        val config = link()
+        activeConfig = config
+        val wifi = if (config.link == CarPlayWirelessLink.WIFI_DIRECT) {
+            startLocalHotspotIfSupported()
+            waitForWifiNetwork().also { if (it == null) stopLocalHotspot() }
+        } else {
+            waitForNamedNetwork(config)
+        }
+        if (generation.get() != startedAt) {
+            AppLog.i("CarPlayWireless: start overtaken by a stop; this one builds nothing")
+            return false
+        }
         if (wifi == null) {
-            AppLog.w("CarPlayWireless: not started (no active Wi-Fi/AP IPv4 address)")
-            stopLocalHotspot()
+            AppLog.w("CarPlayWireless: not started (no active Wi-Fi/AP IPv4 address, link ${config.link})")
             running.set(false)
             return false
         }
@@ -297,11 +319,13 @@ class CarPlayWirelessManager(
             // Fully disconnect on user exit: close AirPlay, Bluetooth iAP2, mDNS, and the P2P AP
             // so the iPhone does not auto-reconnect 2 seconds later and can rejoin normal Wi-Fi.
             // Tapping "Start Wireless CarPlay" on the Home screen calls start() again cleanly.
+            stoppedByUser = true
             close()
         }
     }
 
     fun stopAll() {
+        generation.incrementAndGet()
         running.set(false)
         stopSession("wireless manager stopped")
         activeIap2Runner?.stop()
@@ -344,7 +368,12 @@ class CarPlayWirelessManager(
             return
         }
         recordKnownPhone(appContext, device.address)
-        val wifi = resolveWifiNetwork()
+        val config = activeConfig
+        var wifi = CarPlayWirelessLinkPolicy.networkFor(config.link, ::resolveWifiNetwork) { currentNamedNetwork(config) }
+        if (wifi == null && config.link == CarPlayWirelessLink.WIFI_DIRECT) {
+            ensureWifiDirectApReady()
+            wifi = resolveWifiNetwork()
+        }
         if (wifi == null) {
             AppLog.w("CarPlayWireless: BT iAP2 from ${device.address} dropped (no active Wi-Fi)")
             runCatching { stream.close() }
@@ -422,13 +451,14 @@ class CarPlayWirelessManager(
     )
 
     /**
-     * Re-creates the Wi-Fi Direct AP if the P2P group was torn down externally (for example when
-     * the Settings screen stopped the wireless stack) while [CarPlayWirelessManager] stayed armed.
+     * Re-creates (or re-reads) the Wi-Fi Direct AP if the P2P group was torn down or recreated
+     * externally (for example by Native AA or when the Settings screen stopped the wireless stack)
+     * while [CarPlayWirelessManager] stayed armed.
      */
     private fun ensureWifiDirectApReady() {
-        val current = resolveWifiNetwork()
-        if (current != null && !current.passphrase.isNullOrEmpty()) return
-        AppLog.i("CarPlayWireless: Wi-Fi Direct AP missing (current ssid='${current?.ssid ?: "none"}', wpa=${current?.passphrase != null}); recreating group before dialing")
+        if (resolveWifiNetwork() != null) return
+        if (refreshExistingP2pGroup() && resolveWifiNetwork() != null) return
+        AppLog.i("CarPlayWireless: Wi-Fi Direct AP missing (ssid='${hotspotSsid ?: "none"}', wpa=${!hotspotPassphrase.isNullOrEmpty()}); ensuring P2P group before dialing")
         hotspotSsid = null
         hotspotPassphrase = null
         startLocalHotspotIfSupported()
@@ -436,13 +466,59 @@ class CarPlayWirelessManager(
     }
 
     @SuppressLint("MissingPermission")
+    private fun ensureP2pHandle(): Pair<WifiP2pManager, WifiP2pManager.Channel>? {
+        val existingMgr = p2pManager
+        val existingCh = p2pChannel
+        if (existingMgr != null && existingCh != null) return existingMgr to existingCh
+        val mgr = appContext.getSystemService(Context.WIFI_P2P_SERVICE) as? WifiP2pManager ?: return null
+        val ch = mgr.initialize(appContext, Looper.getMainLooper(), null) ?: return null
+        p2pManager = mgr
+        p2pChannel = ch
+        return mgr to ch
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun refreshExistingP2pGroup(): Boolean {
+        val (mgr, ch) = ensureP2pHandle() ?: return false
+        val latch = java.util.concurrent.CountDownLatch(1)
+        var found = false
+        try {
+            mgr.requestGroupInfo(ch) { group ->
+                if (group != null && !group.networkName.isNullOrEmpty() && !group.passphrase.isNullOrEmpty()) {
+                    hotspotSsid = group.networkName
+                    hotspotPassphrase = group.passphrase
+                    found = true
+                    AppLog.i("CarPlayWireless: refreshed Wi-Fi Direct AP (ssid='${hotspotSsid}', hasPass=true)")
+                }
+                latch.countDown()
+            }
+            latch.await(1500, java.util.concurrent.TimeUnit.MILLISECONDS)
+        } catch (_: Exception) {
+            return false
+        }
+        return found
+    }
+
+    @SuppressLint("MissingPermission")
     private fun startLocalHotspotIfSupported() {
         hotspotSsid = null
         hotspotPassphrase = null
-        val mgr = appContext.getSystemService(Context.WIFI_P2P_SERVICE) as? WifiP2pManager ?: return
-        val ch = mgr.initialize(appContext, Looper.getMainLooper(), null) ?: return
-        p2pManager = mgr
-        p2pChannel = ch
+        val (mgr, ch) = ensureP2pHandle() ?: return
+
+        // When Native AA is already managing Wi-Fi Direct, wait for its group instead of calling
+        // createGroup() concurrently (which causes BUSY + removeGroup() thrashing between the two).
+        if (nativeWifiDirectActive()) {
+            AppLog.i("CarPlayWireless: Native AA manages Wi-Fi Direct; waiting for shared P2P group")
+            repeat(20) {
+                if (!running.get()) return
+                if (refreshExistingP2pGroup()) {
+                    ownsP2pGroup = false
+                    return
+                }
+                try { Thread.sleep(300) } catch (_: InterruptedException) { return }
+            }
+            AppLog.i("CarPlayWireless: shared Wi-Fi Direct group not ready after wait; creating group directly")
+        }
 
         val latch = java.util.concurrent.CountDownLatch(1)
         fun readGroup() {
@@ -458,12 +534,14 @@ class CarPlayWirelessManager(
         try {
             // Check if a P2P group already exists, otherwise create a fresh Group Owner AP.
             mgr.requestGroupInfo(ch) { existing ->
-                if (existing != null && !existing.networkName.isNullOrEmpty()) {
+                if (existing != null && !existing.networkName.isNullOrEmpty() && !existing.passphrase.isNullOrEmpty()) {
                     hotspotSsid = existing.networkName
                     hotspotPassphrase = existing.passphrase
+                    ownsP2pGroup = false
                     AppLog.i("CarPlayWireless: reusing Wi-Fi Direct AP (ssid='${hotspotSsid}')")
                     latch.countDown()
                 } else {
+                    ownsP2pGroup = true
                     mgr.createGroup(
                         ch,
                         object : WifiP2pManager.ActionListener {
@@ -486,6 +564,7 @@ class CarPlayWirelessManager(
                             }
 
                             override fun onFailure(reason: Int) {
+                                ownsP2pGroup = false
                                 AppLog.w("CarPlayWireless: Wi-Fi Direct createGroup failed (reason=$reason); checking existing group")
                                 readGroup()
                             }
@@ -495,6 +574,7 @@ class CarPlayWirelessManager(
             }
             latch.await(5, java.util.concurrent.TimeUnit.SECONDS)
         } catch (e: Exception) {
+            ownsP2pGroup = false
             AppLog.w("CarPlayWireless: Wi-Fi Direct unavailable (${e.javaClass.simpleName}: ${e.message})")
         }
     }
@@ -502,9 +582,11 @@ class CarPlayWirelessManager(
     private fun stopLocalHotspot() {
         val mgr = p2pManager
         val ch = p2pChannel
+        val owned = ownsP2pGroup
         p2pManager = null
         p2pChannel = null
-        if (mgr != null && ch != null) {
+        ownsP2pGroup = false
+        if (mgr != null && ch != null && CarPlayWirelessLinkPolicy.shouldRemoveP2pGroupOnStop(owned, nativeWifiDirectActive())) {
             runCatching { mgr.removeGroup(ch, null) }
         }
         hotspotSsid = null
@@ -519,48 +601,74 @@ class CarPlayWirelessManager(
         return null
     }
 
+    /** Waits for the named network as [waitForWifiNetwork] does; any refusal but a missing address ends it at once. */
+    private fun waitForNamedNetwork(config: LinkConfig): WifiNetworkInfo? {
+        var refusal = CarPlayWirelessLinkPolicy.Refusal.NO_ADDRESS
+        repeat(15) {
+            when (val pick = resolveNamedNetwork(config)) {
+                is CarPlayWirelessLinkPolicy.Pick.Use -> return namedNetworkInfo(pick)
+                is CarPlayWirelessLinkPolicy.Pick.Refuse -> {
+                    refusal = pick.refusal
+                    if (refusal != CarPlayWirelessLinkPolicy.Refusal.NO_ADDRESS) {
+                        AppLog.w(refusal.line)
+                        return null
+                    }
+                }
+            }
+            try { Thread.sleep(300) } catch (_: InterruptedException) { return null }
+        }
+        AppLog.w(refusal.line)
+        return null
+    }
+
+    /** The named network as it is now, for an iAP2 connect after start; a refusal is logged and drops the connect. */
+    private fun currentNamedNetwork(config: LinkConfig): WifiNetworkInfo? =
+        when (val pick = resolveNamedNetwork(config)) {
+            is CarPlayWirelessLinkPolicy.Pick.Use -> namedNetworkInfo(pick)
+            is CarPlayWirelessLinkPolicy.Pick.Refuse -> { AppLog.w(pick.refusal.line); null }
+        }
+
     @Suppress("DEPRECATION")
+    private fun resolveNamedNetwork(config: LinkConfig): CarPlayWirelessLinkPolicy.Pick {
+        val interfaces = runCatching { NetworkInterface.getNetworkInterfaces()?.toList() }.getOrNull().orEmpty()
+            .filter { runCatching { it.isUp && !it.isLoopback }.getOrDefault(false) }
+            .mapNotNull { iface ->
+                iface.inetAddresses.toList().filterIsInstance<Inet4Address>().firstOrNull { !it.isLoopbackAddress }?.hostAddress
+                    ?.let { CarPlayWirelessLinkPolicy.Interface(iface.name, it) }
+            }
+        val wifiManager = appContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
+        val info = runCatching { wifiManager?.connectionInfo }.getOrNull()
+        val stationSsid = CarPlayWirelessLinkPolicy.stationSsid(info?.ssid)
+        val stationIpv4 = info?.let { CarPlayWirelessLinkPolicy.ipv4Text(it.ipAddress) }
+        return CarPlayWirelessLinkPolicy.pick(config.ssid, config.password, stationSsid, stationIpv4, interfaces)
+    }
+
+    /** Only the IPv4 address goes out: the iPhone dials it on a shared network, where a scope-less link-local IPv6 is ambiguous. */
+    @Suppress("DEPRECATION")
+    private fun namedNetworkInfo(pick: CarPlayWirelessLinkPolicy.Pick.Use): WifiNetworkInfo {
+        val ipv4 = InetAddress.getByName(pick.ipv4) as Inet4Address
+        val channel = if (pick.station) {
+            val info = runCatching { (appContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager)?.connectionInfo }.getOrNull()
+            channelOf(Build.VERSION.SDK_INT) { info?.frequency }
+        } else 0
+        AppLog.i("CarPlayWireless: named network '${pick.ssid}' on ${pick.interfaceName} (${pick.ipv4}, ch=$channel)")
+        return WifiNetworkInfo(ipv4, listOf(pick.ipv4), pick.ssid, pick.passphrase, channel)
+    }
+
     private fun resolveWifiNetwork(): WifiNetworkInfo? {
         val ifaces = runCatching { NetworkInterface.getNetworkInterfaces()?.toList() }.getOrNull() ?: return null
-        val apSsid = hotspotSsid
-        val apPass = hotspotPassphrase
-        val candidates = ifaces.filter { iface ->
-            runCatching { iface.isUp && !iface.isLoopback && !iface.isVirtual }.getOrDefault(false)
-        }.sortedByDescending { iface ->
-            val name = iface.name.lowercase(Locale.ROOT)
-            when {
-                !apSsid.isNullOrEmpty() && name.startsWith("p2p") -> 5
-                name.startsWith("ap") || name.startsWith("swlan") -> 4
-                name.startsWith("wlan") -> 3
-                name.startsWith("p2p") -> 2
-                else -> 1
+        val interfaces = ifaces
+            .filter { runCatching { it.isUp && !it.isLoopback && !it.isVirtual }.getOrDefault(false) }
+            .mapNotNull { iface ->
+                iface.inetAddresses.toList()
+                    .filterIsInstance<Inet4Address>()
+                    .firstOrNull { !it.isLoopbackAddress }
+                    ?.hostAddress
+                    ?.let { CarPlayWirelessLinkPolicy.Interface(iface.name, it) }
             }
-        }
-        for (iface in candidates) {
-            val addrs = iface.inetAddresses.toList()
-            val v4 = addrs.filterIsInstance<Inet4Address>().firstOrNull { !it.isLoopbackAddress } ?: continue
-            val v6 = addrs.filterIsInstance<Inet6Address>()
-                .filter { !it.isLoopbackAddress && !it.isMulticastAddress }
-                .mapNotNull { it.hostAddress?.substringBefore('%') }
-            val allAddrs = buildList {
-                v4.hostAddress?.let(::add)
-                addAll(v6)
-            }
-            if (!apSsid.isNullOrEmpty() && iface.name.lowercase(Locale.ROOT).startsWith("p2p")) {
-                val ipv4Only = listOfNotNull(v4.hostAddress)
-                return WifiNetworkInfo(v4, ipv4Only, apSsid, passphrase = apPass, channel = 36)
-            }
-            val wifiManager = appContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
-            val info = runCatching { wifiManager?.connectionInfo }.getOrNull()
-            val rawSsid = info?.ssid?.trim('"').orEmpty()
-            val ssid = if (rawSsid.isNotEmpty() && rawSsid != "<unknown ssid>") rawSsid else "OpenHeadunit"
-            if (rawSsid.isEmpty() || rawSsid == "<unknown ssid>") {
-                AppLog.w("CarPlayWireless: Wi-Fi SSID unavailable (got '$rawSsid'); grant Location permission for exact SSID")
-            }
-            val channel = frequencyToChannel(info?.frequency ?: 5180)
-            return WifiNetworkInfo(v4, allAddrs, ssid, passphrase = null, channel = channel)
-        }
-        return null
+        val pick = CarPlayWirelessLinkPolicy.pickWifiDirect(hotspotSsid, hotspotPassphrase, interfaces) ?: return null
+        val ipv4 = InetAddress.getByName(pick.ipv4) as Inet4Address
+        return WifiNetworkInfo(ipv4, listOf(pick.ipv4), pick.ssid, passphrase = pick.passphrase, channel = 36)
     }
 
     @SuppressLint("MissingPermission", "HardwareIds")
@@ -916,6 +1024,10 @@ class CarPlayWirelessManager(
         }
 
         fun hex(bytes: ByteArray): String = bytes.joinToString("") { "%02x".format(Locale.US, it.toInt() and 0xff) }
+
+        /** `WifiInfo.getFrequency` is API 21; below it the channel is unknown and goes out as 0. */
+        fun channelOf(sdk: Int, frequencyMhz: () -> Int?): Int =
+            if (sdk >= Build.VERSION_CODES.LOLLIPOP) frequencyToChannel(frequencyMhz() ?: 5180) else 0
 
         fun frequencyToChannel(freqMhz: Int): Int = when {
             freqMhz in 2412..2472 -> (freqMhz - 2407) / 5

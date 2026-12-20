@@ -59,23 +59,23 @@ class DeviceProfilesTest {
 
         val hack = profile.hacks.single()
         assertEquals("lynk_co.wifi_ipcp_service", hack.id)
-        assertTrue(hack.isAvailable())
+        assertTrue(hack.isAvailable(mock()))
         settings.setEnabled(hack, true)
         val spec = DeviceProfiles.enabledHacks(mock(), settings).single()
         assertEquals(DeviceHackScope.SERVICE, spec.scope)
         assertTrue(store["device-specific-lynk-co-wifi-ipcp"] as Boolean)
     }
 
-    // #1431: some MainUI builds start HOME on the request, so it needs the profile and its switch.
+    // #1379: the request moves some units off car Bluetooth, so it needs the profile and its switch.
     @Test
-    fun `Topway speaker request is off by default and follows its switch before any projection`() {
+    fun `Tengshi speaker request is off by default and follows its switch before any projection`() {
         val store = mutableMapOf<String, Any>()
         val settings = settings(store)
-        settings.modelKey = "topway"
+        settings.modelKey = "tengshi_mainui"
         assertTrue(DeviceProfiles.enabledHacks(mock(), settings).isEmpty())
         assertFalse(TsMainUiAudioChannel.handbackEnabled)
 
-        settings.setEnabled(DeviceProfiles.selected(settings).hacks.single(), true)
+        settings.setEnabled(DeviceProfiles.selected(settings).hacks.single { it.id == TengshiAudioHandbackHack.ID }, true)
         val manager = DeviceHackManager(mock())
         try {
             manager.reconcile(DeviceProfiles.enabledHacks(mock(), settings), projectionActive = false)
@@ -86,6 +86,32 @@ class DeviceProfilesTest {
         } finally {
             manager.stop()
         }
+    }
+
+    @Test
+    fun `Tengshi reverse hold is off by default and runs at service scope`() {
+        val store = mutableMapOf<String, Any>()
+        val settings = settings(store)
+        settings.modelKey = "tengshi_mainui"
+        val hack = DeviceProfiles.selected(settings).hacks.single { it.id == TengshiReverseCameraHack.ID }
+        assertTrue(DeviceProfiles.enabledHacks(mock(), settings).isEmpty())
+        settings.setEnabled(hack, true)
+        assertEquals(DeviceHackScope.SERVICE, DeviceProfiles.enabledHacks(mock(), settings).single().scope)
+        assertTrue(store["device-specific-tengshi-pause-projection-on-reverse"] as Boolean)
+    }
+
+    @Test
+    fun `Tengshi hold counts only while its model is selected`() {
+        val store = mutableMapOf<String, Any>(
+            "device-specific-head-unit-model" to "tengshi_mainui",
+            "device-specific-tengshi-pause-projection-on-reverse" to true
+        )
+        val settings = settings(store)
+        assertTrue(DeviceProfiles.isHackOn(settings, TengshiReverseCameraHack.ID))
+        settings.modelKey = "none"
+        assertFalse(DeviceProfiles.isHackOn(settings, TengshiReverseCameraHack.ID))
+        settings.modelKey = "adayo_haval"
+        assertFalse(DeviceProfiles.isHackOn(settings, TengshiReverseCameraHack.ID))
     }
 
     @Test

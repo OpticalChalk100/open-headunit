@@ -881,11 +881,21 @@
     <string name="share_hotspot_qr_error">Nie udało się pobrać danych aktywnego hotspota Wi-Fi. Upewnij się, że hotspot jest włączony, a lokalizacja aktywna.</string>
     <string name="carplay_box_title">Box CarPlay (eksperymentalne)</string>
     <string name="carplay_box_plug_phone">Podłącz iPhone\'a do boxa CarPlay</string>
+    <string name="carplay_box_bt_name">Albo sparuj telefon przez Bluetooth z %1$s</string>
     <string name="carplay_box_description">Otwiera podłączony box CarPlay. Pozostaw tę aplikację otwartą. Nie testowano z iPhonem.</string>
     <string name="carplay_native_header">Natywny CarPlay (eksperymentalne)</string>
     <string name="carplay_native_title">Natywny CarPlay przez USB</string>
     <string name="carplay_native_description">Eksperymentalne. iOS 17 i Twoja własna tożsamość Apple. Zajmuje miejsce VPN.</string>
     <string name="carplay_native_unavailable_api">Wymaga Androida 5.0 lub nowszego</string>
+    <string name="carplay_native_unavailable_floor">Wymaga Androida 4.2 lub nowszego</string>
+    <string name="carplay_wireless_link">Bezprzewodowa sieć CarPlay</string>
+    <string name="carplay_wireless_link_help">WiFi Direct: stacja tworzy własną sieć dla iPhone\'a. To ustawienie domyślne.\n\nSieć z nazwą: iPhone łączy się z siecią WiFi, z którą stacja jest już połączona. Może to być hotspot samej stacji lub wspólny router. Użyj tej opcji, gdy WiFi Direct nie działa w tej stacji. Sieć musi mieć hasło. Hotspot osobisty (Personal Hotspot) iPhone\'a nie działa.</string>
+    <string name="carplay_wireless_link_wifi_direct">WiFi Direct</string>
+    <string name="carplay_wireless_link_named">Sieć z nazwą</string>
+    <string name="carplay_network_ssid">Nazwa sieci</string>
+    <string name="carplay_network_ssid_message">Nazwa hotspotu lub sieci WiFi, z którą połączona jest stacja. Zostaw puste, aby użyć sieci, z którą stacja jest obecnie połączona.</string>
+    <string name="carplay_network_password">Hasło sieci</string>
+    <string name="carplay_network_password_message">Hasło tej sieci. Stacja wysyła je do iPhone\'a przez Bluetooth. Nie jest częścią eksportu ustawień.</string>
     <string name="carplay_native_unavailable_tunnel">Ta wersja nie ma tunelu VPN dla CarPlay</string>
     <string name="carplay_native_unavailable_signer">Najpierw zaimportuj własną tożsamość Apple</string>
     <string name="carplay_native_consent_denied">Odmówiono zgody VPN. Natywny CarPlay pozostaje wyłączony.</string>
@@ -905,6 +915,11 @@
     <string name="carplay_native_import_corrupt">Plik jest uszkodzony lub ucięty</string>
     <string name="carplay_native_import_wrong_format">Pliki muszą zawierać certyfikat PKCS#7 i nieszyfrowany klucz PKCS#8 (P-256 lub RSA) w formacie DER lub PEM</string>
     <string name="carplay_native_import_no_picker">Ta stacja nie ma selektora plików</string>
+    <string name="carplay_native_import_local_title">Wybierz certyfikat i klucz</string>
+    <string name="carplay_native_import_local_confirm">Importuj</string>
+    <string name="carplay_native_import_local_none_selected">Wybierz co najmniej jeden plik</string>
+    <string name="carplay_native_import_other_picker">Inna aplikacja plików</string>
+    <string name="carplay_native_import_local_empty">Nie znaleziono plików certyfikatu ani klucza (.pem, .crt, .cer, .key, .der, .p7b, .pk8) w folderach Pobrane, Dokumenty ani folderze aplikacji.\n\nSkopiuj pliki do:\n%1$s\n\ni spróbuj ponownie.</string>
 
     <!-- Brightness, quick settings, key back, backup, wireless helper QR -->
     <string name="current_brightness_reading">Aktualna jasność: %d / 255</string>
@@ -1113,6 +1128,14 @@
     <string name="onb_gps_phone">Połączony telefon</string>
     <string name="onb_do_it_later">Zrób to później</string>
     <string name="onb_display_dpi_label">Rozmiar Android Auto</string>
+    <string name="onb_carplay_dpi_label">Rozmiar w Apple CarPlay</string>
+    <string name="onb_both_dpi_label">Rozmiar wyświetlania (DPI)</string>
+    <string name="carplay_dpi_help">Wyższe DPI powiększa ikony i tekst w CarPlay; niższe DPI je zmniejsza, dzięki czemu na ekranie mieści się więcej treści. Automatycznie wybiera zalecaną wartość dla rozmiaru ekranu. Zacznie działać przy następnym połączeniu z CarPlay.</string>
+    <string name="carplay_dpi_summary_auto">Automatycznie (%1$d DPI · %2$d×%3$d)</string>
+    <string name="carplay_dpi_summary_manual">%1$d DPI (%2$d×%3$d)</string>
+    <string name="carplay_dpi_row_auto_format">Automatycznie (%1$d DPI)</string>
+    <string name="carplay_dpi_row_value_format">%1$d DPI</string>
+    <string name="dpi_row_both_format">Android Auto: %1$s\nApple CarPlay: %2$s</string>
     <string name="onb_dpi_small">Mały</string>
     <string name="onb_dpi_medium">Średni</string>
     <string name="onb_dpi_large">Duży</string>
@@ -1351,6 +1374,7 @@
     <string name="hotspot_band_5ghz">Tylko 5 GHz</string>
     <string name="hotspot_band_24ghz">Tylko 2,4 GHz</string>
     <string name="hotspot_band_hint">Automatycznie prosi o 5 GHz i w razie potrzeby przełącza na 2,4 GHz. Pasmo 2,4 GHz działa niezawodnie do 720p, więc 5 GHz wybieraj tylko przy wyższej rozdzielczości.</string>
+    <string name="hotspot_band_source_hint">Tylko 5 GHz używa hotspotu tej stacji, bo Android nie pozwala aplikacji wybrać pasma hotspotu, który sama uruchamia. Ustaw ten hotspot na 5 GHz w ustawieniach stacji i wpisz poniżej jego nazwę i hasło.</string>
     <string name="wifi_direct_band">Pasmo WiFi Direct</string>
     <string name="wifi_direct_band_auto">Automatycznie</string>
     <string name="wifi_direct_band_5ghz">Tylko 5 GHz</string>
@@ -1368,7 +1392,8 @@
     <string name="connection_issue_banner_local_hotspot">Ta stacja nie mogła uruchomić własnego hotspotu, więc telefon nie miał sieci do połączenia. Dotknij, aby włączyć opcję „Użyj hotspotu systemowego”.</string>
     <string name="use_system_hotspot">Użyj hotspotu systemowego</string>
     <string name="use_system_hotspot_summary">Wył.: aplikacja uruchamia własny hotspot i nie wymaga konfiguracji.</string>
-    <string name="use_system_hotspot_help">Wył.: w Androidzie 8 i nowszym aplikacja uruchamia własny lokalny hotspot i nie trzeba nic konfigurować. Wiersze nazwy, hasła, interfejsu, pasma i kanału nic wtedy nie robią, więc są ukryte. Twoje wartości pozostają zapisane. Wł.: aplikacja używa hotspotu tej stacji jak dawniej, a nazwę, hasło i interfejs możesz ustawić ręcznie.</string>
+    <string name="use_system_hotspot_help">Wył.: w Androidzie 8 i nowszym aplikacja uruchamia własny lokalny hotspot i nie trzeba nic konfigurować. Wiersze nazwy, hasła, interfejsu i kanału nic wtedy nie robią, więc są ukryte. Twoje wartości pozostają zapisane. Wł.: aplikacja używa hotspotu tej stacji jak dawniej, a nazwę, hasło i interfejs możesz ustawić ręcznie.</string>
+    <string name="connection_issue_banner_wifi_direct_restarts_unit">Android na tym urządzeniu uruchomił się ponownie, gdy telefon był w jego sieci WiFi Direct. Dotknij, aby użyć jego hotspotu.</string>
     <string name="connection_issue_banner_wifi_direct_refused">To urządzenie nie mogło utworzyć sieci WiFi Direct dla telefonu. Spróbuj odłączyć je od innej sieci WiFi lub dotknij, aby użyć jego hotspotu.</string>
     <string name="connection_issue_banner_wifi_direct_cycled">Inna aplikacja wciąż wyłącza WiFi Direct, zwykle jest to fabrycznie zainstalowana aplikacja do projekcji, taka jak ZLink lub CarLife. Wyłącz ją lub dotknij, aby użyć hotspotu.</string>
     <string name="connection_issue_banner_hotspot_config">To urządzenie nie udostępnia aplikacji nazwy i hasła hotspotu. Dotknij, aby wprowadzić je ręcznie.</string>
@@ -1449,6 +1474,13 @@
     <string name="audio_stream_settings">Strumienie dźwięku</string>
     <string name="audio_stream_settings_description">Wybierz strumień systemowy, na którym odtwarzany jest każdy kanał Android Auto.</string>
     <string name="audio_stream_settings_info">Android Auto wysyła dźwięk trzema kanałami: Multimedia, Wskazówki i Dźwięki systemowe. Każdy trafia do radia samochodowego określonym strumieniem systemowym, a wybrany strumień decyduje, którym przyciskiem głośności jest sterowany i — w wielu radiach — czy wzmacniacz w ogóle się dla niego włączy. Użyj przycisku głośnika, aby przed zapisaniem usłyszeć ton testowy na danym strumieniu.</string>
+    <string name="audio_routing">Kierowanie dźwięku</string>
+    <string name="audio_routing_summary">Jak dźwięk z Android Auto i CarPlay jest oznaczany dla systemu.</string>
+    <string name="audio_routing_auto">Automatycznie</string>
+    <string name="audio_routing_streams">Strumienie Androida</string>
+    <string name="audio_routing_car">Zastosowania audio samochodu (Android Automotive)</string>
+    <string name="audio_routing_help">Automatycznie: zastosowania audio samochodu w samochodzie z Android Automotive, strumienie Androida na każdej innej stacji.\n\nStrumienie Androida: każdy kanał gra jak dotąd na strumieniu wybranym poniżej. Wybierz to, jeśli z zastosowaniami audio samochodu znika dźwięk.\n\nZastosowania audio samochodu: oznacza dźwięk tak jak wbudowane aplikacje samochodu, więc wskazówki używają głośności nawigacji i ściszają muzykę zamiast ją wstrzymywać. Wybierz to, jeśli Twoja stacja kieruje dźwięk w ten sposób, ale nie zostaje wykryta.</string>
+    <string name="audio_routing_car_hint">Zastosowania audio samochodu są aktywne, więc wybór strumieni poniżej nie ma zastosowania.</string>
     <string name="audio_channel_media">Multimedia</string>
     <string name="audio_channel_media_description">Odtwarzanie z aplikacji: muzyka, podcasty, radio i audiobooki. Jedyny kanał wysyłany w stereo (48 kHz).</string>
     <string name="audio_channel_media_summary">Odtwarzanie z aplikacji: muzyka, podcasty, radio, audiobooki. Stereo, 48 kHz.</string>
@@ -1481,7 +1513,7 @@
     <string name="audio_stream_unavailable_format">Strumień %1$d (brak na tym urządzeniu)</string>
     <string name="audio_stream_vendor_info">To radio samochodowe ma strumienie wyjściowe, których nie ma w standardowym Androidzie; poniżej widnieją pod nazwami nadanymi przez jego własny system. Często to właśnie do nich jest faktycznie podłączony wzmacniacz samochodu, więc wypróbuj je przyciskiem głośnika, jeśli któryś kanał milczy.</string>
     <string name="onb_audio_title">Dźwięk</string>
-    <string name="onb_audio_help">Sprawdźmy, czy Android Auto dobrze brzmi w tym radiu. Zanim zaczniesz, zwiększ głośność radia.</string>
+    <string name="onb_audio_help">Sprawdźmy, czy Android Auto dobrze brzmi w tej stacji. Zanim zaczniesz, zwiększ głośność radia.</string>
     <string name="onb_audio_output_title">Wyjście</string>
     <string name="onb_audio_aaudio_help">Używa AAudio, żeby dźwięk reagował szybciej. Jeśli trzeszczy, wyłącz tę opcję.</string>
     <string name="onb_audio_output_test">Odtwórz ton testowy</string>
@@ -1589,6 +1621,7 @@
     <string name="device_specific_model_adayo_haval">Adayo (Haval)</string>
     <string name="device_specific_pause_projection_reverse">Wstrzymuj projekcję Android Auto na biegu wstecznym</string>
     <string name="device_specific_pause_projection_reverse_summary">Wstrzymuje Android Auto na biegu wstecznym.</string>
+    <string name="device_specific_pause_projection_reverse_tengshi_help">Android Auto pozostaje za obrazem kamery cofania, dopóki auto jedzie na biegu wstecznym, a potem wraca. Poprawka wymaga usługi MainUI stacji.</string>
     <string name="device_specific_pause_projection_reverse_help">Gdy auto jedzie na biegu wstecznym, aplikacja zwalnia fokus wideo Android Auto, aby mogła się pokazać kamera cofania. Po zakończeniu cofania projekcja wraca. Aplikacja odczytuje bieg z MCU stacji, więc poprawka działa tylko tam, gdzie aplikacja ma dostęp do MCU.</string>
     <string name="pref_enable_floating_button_title">Pływający przycisk launchera</string>
     <string name="pref_enable_floating_button_summary">Pokazuje przycisk powrotu do Open Headunit.</string>
@@ -2027,13 +2060,15 @@
     <string name="hide_exit_button_summary">Poproś Android Auto o ukrycie strzałki powrotu do auta na pasku stanu.</string>
     <string name="hide_exit_button_help">Prosi Android Auto o niepokazywanie przycisku strzałki powrotu do auta na górze paska (GAL 5.0+). Zacznie działać przy następnym połączeniu.</string>
     <string name="device_specific_model_lynk_co">Lynk &amp; Co</string>
-    <string name="device_specific_model_topway">Topway</string>
+    <string name="device_specific_model_tengshi">TS / Tengshi (com.ts.MainUI)</string>
+    <string name="device_specific_mainui_checking">Sprawdzanie dostępu do MainUI…</string>
+    <string name="device_specific_mainui_unavailable">Brak dostępu do MainUI. Funkcja kamery cofania jest wyłączona na tym urządzeniu.</string>
     <string name="device_specific_lynk_co_wifi">Napraw Wi-Fi dla tej jednostki</string>
     <string name="device_specific_lynk_co_wifi_summary">Pozwala aplikacji korzystać z wbudowanego Wi-Fi jednostki.</string>
     <string name="device_specific_lynk_co_wifi_help">Przetestowano tylko na Lynk &amp; Co 09.</string>
-    <string name="device_specific_topway_audio_handback">Przejmij głośniki od ekranu Topway</string>
-    <string name="device_specific_topway_audio_handback_summary">Przy powrocie prosi o głośniki. Wyłącz, gdy Android Auto skacze do ekranu start.</string>
-    <string name="device_specific_topway_audio_handback_help">W jednostkach Topway fabryczny ekran samochodu zatrzymuje głośniki po zamknięciu. Gdy opcja jest włączona, Open Headunit prosi jednostkę o ich zwrot za każdym razem, gdy Android Auto przechodzi na pierwszy plan. Niektóre wersje firmware\'u otwierają przy tej prośbie także ekran główny, więc Android Auto stale opuszcza ekran. Włącz tylko wtedy, gdy dźwięk po fabrycznym ekranie zostaje w samochodzie.</string>
+    <string name="device_specific_tengshi_sound">Napraw brak dźwięku Android Auto</string>
+    <string name="device_specific_tengshi_sound_summary">Przełącza dźwięk stacji z radia na Android Auto.</string>
+    <string name="device_specific_tengshi_sound_help">Włącz, jeśli Android Auto łączy się, ale nie słychać dźwięku, albo jeśli radio nadal gra. Przy każdym otwarciu Android Auto aplikacja Open Headunit przełącza dźwięk stacji na Androida. Pozostaw wyłączone, jeśli słuchasz przez własny Bluetooth samochodu.</string>
     <string name="carplay_native_wireless_listening">Bezprzewodowo: nasłuchiwanie</string>
     <string name="carplay_native_wireless_connected">Bezprzewodowo: połączono</string>
     <string name="carplay_native_wireless_bt_mac_hint">Bezprzewodowo: Android ukrywa adres MAC Bluetooth — wpisz adres Bluetooth w Ustawieniach</string>

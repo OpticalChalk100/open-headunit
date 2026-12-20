@@ -880,11 +880,21 @@
     <string name="share_hotspot_qr_error">Nepodařilo se načíst přihlašovací údaje k aktivnímu hotspotu Wi-Fi. Ujistěte se, že je hotspot zapnutý a jsou povoleny služby určování polohy.</string>
     <string name="carplay_box_title">Box CarPlay (experimentální)</string>
     <string name="carplay_box_plug_phone">Připojte iPhone k boxu CarPlay</string>
+    <string name="carplay_box_bt_name">Nebo spárujte telefon přes Bluetooth s %1$s</string>
     <string name="carplay_box_description">Otevře připojený box CarPlay. Nechte aplikaci otevřenou. Nevyzkoušeno s iPhonem.</string>
     <string name="carplay_native_header">Nativní CarPlay (experimentální)</string>
     <string name="carplay_native_title">Nativní CarPlay přes USB</string>
     <string name="carplay_native_description">Experimentální. iOS 17 a vaše vlastní identita Apple. Zabírá místo pro VPN.</string>
     <string name="carplay_native_unavailable_api">Vyžaduje Android 5.0 nebo novější</string>
+    <string name="carplay_native_unavailable_floor">Vyžaduje Android 4.2 nebo novější</string>
+    <string name="carplay_wireless_link">Bezdrátová síť CarPlay</string>
+    <string name="carplay_wireless_link_help">WiFi Direct: autorádio vytvoří vlastní síť pro iPhone. Toto je výchozí volba.\n\nPojmenovaná síť: iPhone se připojí k síti WiFi, ve které už autorádio je. Může to být hotspot autorádia nebo sdílený router. Použijte ji, když WiFi Direct v tomto autorádiu nefunguje. Síť musí mít heslo. Osobní hotspot (Personal Hotspot) iPhonu nefunguje.</string>
+    <string name="carplay_wireless_link_wifi_direct">WiFi Direct</string>
+    <string name="carplay_wireless_link_named">Pojmenovaná síť</string>
+    <string name="carplay_network_ssid">Název sítě</string>
+    <string name="carplay_network_ssid_message">Název hotspotu nebo sítě WiFi, ve které je autorádio. Když pole necháte prázdné, použije se síť, ke které je autorádio připojená.</string>
+    <string name="carplay_network_password">Heslo sítě</string>
+    <string name="carplay_network_password_message">Heslo této sítě. Autorádio ho pošle do iPhonu přes Bluetooth. Není součástí exportu nastavení.</string>
     <string name="carplay_native_unavailable_tunnel">Tato verze nemá tunel VPN pro CarPlay</string>
     <string name="carplay_native_unavailable_signer">Nejprve naimportujte vlastní identitu Apple</string>
     <string name="carplay_native_consent_denied">Oprávnění VPN bylo zamítnuto. Nativní CarPlay zůstává vypnutý.</string>
@@ -904,6 +914,11 @@
     <string name="carplay_native_import_corrupt">Soubor je poškozený nebo useknutý</string>
     <string name="carplay_native_import_wrong_format">Soubory musí obsahovat certifikát PKCS#7 a nešifrovaný klíč PKCS#8 typu P-256 nebo RSA ve formátu DER nebo PEM</string>
     <string name="carplay_native_import_no_picker">Autorádio nemá výběr souborů</string>
+    <string name="carplay_native_import_local_title">Vybrat certifikát a klíč</string>
+    <string name="carplay_native_import_local_confirm">Importovat</string>
+    <string name="carplay_native_import_local_none_selected">Vyberte alespoň jeden soubor</string>
+    <string name="carplay_native_import_other_picker">Jiná aplikace souborů</string>
+    <string name="carplay_native_import_local_empty">Ve složce Stažené, Dokumenty ani ve složce aplikace nebyly nalezeny žádné soubory certifikátu či klíče (.pem, .crt, .cer, .key, .der, .p7b, .pk8).\n\nZkopírujte soubory do:\n%1$s\n\na zkuste to znovu.</string>
 
     <!-- Brightness, quick settings, key back, backup, wireless helper QR -->
     <string name="current_brightness_reading">Aktuální jas: %d / 255</string>
@@ -1112,6 +1127,14 @@
     <string name="onb_gps_phone">Připojený telefon</string>
     <string name="onb_do_it_later">Udělat později</string>
     <string name="onb_display_dpi_label">Velikost Android Auto</string>
+    <string name="onb_carplay_dpi_label">Velikost v Apple CarPlay</string>
+    <string name="onb_both_dpi_label">Velikost zobrazení (DPI)</string>
+    <string name="carplay_dpi_help">Vyšší DPI zvětší ikony a text v CarPlay; nižší DPI je zmenší, takže se na obrazovku vejde více obsahu. Automaticky vybere doporučenou hodnotu pro velikost vašeho displeje. Projeví se při příštím připojení CarPlay.</string>
+    <string name="carplay_dpi_summary_auto">Automaticky (%1$d DPI · %2$d×%3$d)</string>
+    <string name="carplay_dpi_summary_manual">%1$d DPI (%2$d×%3$d)</string>
+    <string name="carplay_dpi_row_auto_format">Automaticky (%1$d DPI)</string>
+    <string name="carplay_dpi_row_value_format">%1$d DPI</string>
+    <string name="dpi_row_both_format">Android Auto: %1$s\nApple CarPlay: %2$s</string>
     <string name="onb_dpi_small">Malá</string>
     <string name="onb_dpi_medium">Střední</string>
     <string name="onb_dpi_large">Velká</string>
@@ -1350,6 +1373,7 @@
     <string name="hotspot_band_5ghz">Pouze 5 GHz</string>
     <string name="hotspot_band_24ghz">Pouze 2,4 GHz</string>
     <string name="hotspot_band_hint">Automaticky požaduje 5 GHz a v případě potřeby přejde na 2,4 GHz. Pásmo 2,4 GHz je spolehlivé do 720p, 5 GHz proto volte jen pro vyšší rozlišení.</string>
+    <string name="hotspot_band_source_hint">Volba Jen 5 GHz používá vlastní hotspot autorádia, protože Android nedovolí aplikaci vybrat pásmo hotspotu, který sama spustí. Nastavte tento hotspot v nastavení autorádia na 5 GHz a níže zadejte jeho název a heslo.</string>
     <string name="wifi_direct_band">Pásmo Wi-Fi Direct</string>
     <string name="wifi_direct_band_auto">Automaticky</string>
     <string name="wifi_direct_band_5ghz">Pouze 5 GHz</string>
@@ -1367,7 +1391,8 @@
     <string name="connection_issue_banner_local_hotspot">Toto autorádio nemohlo spustit vlastní hotspot, takže telefon neměl k čemu se připojit. Klepnutím zapnete možnost „Použít systémový hotspot“.</string>
     <string name="use_system_hotspot">Použít systémový hotspot</string>
     <string name="use_system_hotspot_summary">Vypnuto: aplikace spustí vlastní hotspot a nepotřebuje žádné nastavení.</string>
-    <string name="use_system_hotspot_help">Vypnuto: v Androidu 8 a novějším aplikace spustí vlastní místní hotspot a nic se nemusí nastavovat. Řádky názvu, hesla, rozhraní, pásma a kanálu pak nic nedělají, proto jsou skryté. Vaše hodnoty zůstanou uložené. Zapnuto: aplikace používá hotspot autorádia jako dřív a název, heslo a rozhraní můžete nastavit ručně.</string>
+    <string name="use_system_hotspot_help">Vypnuto: v Androidu 8 a novějším aplikace spustí vlastní místní hotspot a nic se nemusí nastavovat. Řádky názvu, hesla, rozhraní a kanálu pak nic nedělají, proto jsou skryté. Vaše hodnoty zůstanou uložené. Zapnuto: aplikace používá hotspot autorádia jako dřív a název, heslo a rozhraní můžete nastavit ručně.</string>
+    <string name="connection_issue_banner_wifi_direct_restarts_unit">Android na této jednotce se restartoval, zatímco byl váš telefon v její síti Wi-Fi Direct. Klepnutím použijte její hotspot.</string>
     <string name="connection_issue_banner_wifi_direct_refused">Tato jednotka nemohla vytvořit síť Wi-Fi Direct pro váš telefon. Zkuste ji odpojit od jiné sítě Wi-Fi, nebo klepnutím použijte její hotspot.</string>
     <string name="connection_issue_banner_wifi_direct_cycled">Jiná aplikace stále vypíná Wi-Fi Direct, obvykle jde o předinstalovanou aplikaci pro zrcadlení jako ZLink nebo CarLife. Zakažte ji, nebo klepnutím použijte hotspot.</string>
     <string name="connection_issue_banner_hotspot_config">Tato jednotka neposkytne aplikaci název a heslo hotspotu. Klepnutím je zadejte ručně.</string>
@@ -1448,6 +1473,13 @@
     <string name="audio_stream_settings">Zvukové streamy</string>
     <string name="audio_stream_settings_description">Vyberte systémový stream, na kterém hraje každý kanál Android Auto.</string>
     <string name="audio_stream_settings_info">Android Auto posílá zvuk třemi kanály: Média, Navigace a Systémové zvuky. Každý se do autorádia dostane určitým systémovým streamem a zvolený stream určuje, kterým tlačítkem hlasitosti se řídí a u řady autorádií i to, zda se pro něj vůbec zapne zesilovač. Tlačítkem reproduktoru si před uložením přehrajte na streamu zkušební tón.</string>
+    <string name="audio_routing">Směrování zvuku</string>
+    <string name="audio_routing_summary">Jak je zvuk z Android Auto a CarPlay označen pro systém.</string>
+    <string name="audio_routing_auto">Automaticky</string>
+    <string name="audio_routing_streams">Streamy Androidu</string>
+    <string name="audio_routing_car">Využití zvuku v autě (Android Automotive)</string>
+    <string name="audio_routing_help">Automaticky: Využití zvuku v autě v autě s Android Automotive, streamy Androidu na jakémkoli jiném autorádiu.\n\nStreamy Androidu: Každý kanál hraje jako dosud na streamu zvoleném níže. Zvolte, pokud s využitím zvuku v autě chybí zvuk.\n\nVyužití zvuku v autě: Označuje zvuk stejně jako vestavěné aplikace auta, takže pokyny používají hlasitost navigace a hudbu ztiší, místo aby ji pozastavily. Zvolte, pokud vaše autorádio směruje zvuk takto, ale není rozpoznáno.</string>
+    <string name="audio_routing_car_hint">Využití zvuku v autě je aktivní, takže volby streamů níže neplatí.</string>
     <string name="audio_channel_media">Média</string>
     <string name="audio_channel_media_description">Přehrávání aplikací: hudba, podcasty, rádio a audioknihy. Jediný kanál posílaný stereo (48 kHz).</string>
     <string name="audio_channel_media_summary">Přehrávání z aplikací: hudba, podcasty, rádio, audioknihy. Stereo, 48 kHz.</string>
@@ -1958,6 +1990,7 @@
     <string name="wifi_scan_summary_wifi_off">Při použití hotspotu musí být běžné Wi-Fi vypnuté</string>
     <string name="wifi_scan_title">Pozastavit automatické vyhledávání Wi-Fi (Shizuku)</string>
     <string name="wifi_scan_wifi_settings">Otevřít nastavení Wi-Fi</string>
+    <string name="device_specific_pause_projection_reverse_tengshi_help">Android Auto zůstane za zadní kamerou, dokud vozidlo couvá, a pak se vrátí. Oprava vyžaduje službu MainUI autorádia.</string>
     <string name="device_specific_pause_projection_reverse_help">Dokud vozidlo couvá, aplikace uvolní video fokus Android Auto, aby se mohla zobrazit zadní kamera. Po skončení couvání se projekce vrátí. Aplikace čte zařazený rychlostní stupeň z MCU jednotky, takže oprava funguje jen tam, kde se aplikace k MCU dostane.</string>
 
     <!-- Bluetooth relay (ESP32) -->
@@ -2026,13 +2059,15 @@
     <string name="hide_exit_button_summary">Požádat Android Auto o skrytí šipky návratu do auta ve stavovém řádku.</string>
     <string name="hide_exit_button_help">Požádá Android Auto, aby nezobrazovalo tlačítko se šipkou návratu do auta v horní části lišty (GAL 5.0+). Platí od příštího připojení.</string>
     <string name="device_specific_model_lynk_co">Lynk &amp; Co</string>
-    <string name="device_specific_model_topway">Topway</string>
+    <string name="device_specific_model_tengshi">TS / Tengshi (com.ts.MainUI)</string>
+    <string name="device_specific_mainui_checking">Kontrola přístupu k MainUI…</string>
+    <string name="device_specific_mainui_unavailable">Přístup k MainUI není k dispozici. Funkce zadní kamery je na tomto zařízení vypnutá.</string>
     <string name="device_specific_lynk_co_wifi">Opravit Wi-Fi pro tuto jednotku</string>
     <string name="device_specific_lynk_co_wifi_summary">Umožní aplikaci pracovat s interní Wi-Fi této jednotky.</string>
     <string name="device_specific_lynk_co_wifi_help">Testováno pouze na Lynk &amp; Co 09.</string>
-    <string name="device_specific_topway_audio_handback">Převzít reproduktory od obrazovky Topway</string>
-    <string name="device_specific_topway_audio_handback_summary">Při návratu požádá o reproduktory. Vypněte, když Android Auto skočí domů.</string>
-    <string name="device_specific_topway_audio_handback_help">U jednotek Topway si původní obrazovka vozu ponechá reproduktory i po zavření. Když je volba zapnutá, Open Headunit požádá jednotku o jejich vrácení pokaždé, když se Android Auto zobrazí v popředí. Některé verze firmwaru při tomto požadavku otevřou i domovskou obrazovku, takže Android Auto stále opouští obrazovku. Zapněte jen tehdy, když zvuk po původní obrazovce zůstává ve voze.</string>
+    <string name="device_specific_tengshi_sound">Opravit chybějící zvuk Android Auto</string>
+    <string name="device_specific_tengshi_sound_summary">Přepne zvuk jednotky z rádia na Android Auto.</string>
+    <string name="device_specific_tengshi_sound_help">Zapněte, pokud se Android Auto připojí, ale neslyšíte žádný zvuk, nebo pokud dál hraje rádio. Při každém otevření Android Auto přepne Open Headunit zvuk jednotky na Android. Nechte vypnuté, pokud posloucháte přes vlastní Bluetooth vozu.</string>
     <string name="carplay_native_wireless_listening">Bezdrátově: naslouchá</string>
     <string name="carplay_native_wireless_connected">Bezdrátově: připojeno</string>
     <string name="carplay_native_wireless_bt_mac_hint">Bezdrátově: Android skrývá Bluetooth MAC — zadejte adresu Bluetooth v nastavení</string>

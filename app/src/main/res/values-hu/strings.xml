@@ -920,11 +920,21 @@
     <string name="share_hotspot_qr_error">Nem sikerült lekérni az aktív Wi-Fi hotspot adatait. Ellenőrizze, hogy a hotspot be van kapcsolva, és a helymeghatározás engedélyezett.</string>
     <string name="carplay_box_title">CarPlay-doboz (kísérleti)</string>
     <string name="carplay_box_plug_phone">Csatlakoztasd az iPhone-t a CarPlay-dobozhoz</string>
+    <string name="carplay_box_bt_name">Vagy párosítsd a telefonodat Bluetoothon keresztül ezzel: %1$s</string>
     <string name="carplay_box_description">Megnyitja a csatlakoztatott CarPlay-dobozt. Tartsa nyitva ezt az alkalmazást. iPhone-nal nem tesztelték.</string>
     <string name="carplay_native_header">Natív CarPlay (kísérleti)</string>
     <string name="carplay_native_title">Natív CarPlay USB-n keresztül</string>
     <string name="carplay_native_description">Kísérleti. iOS 17 és saját Apple-azonosító. Elfoglalja a VPN helyét.</string>
     <string name="carplay_native_unavailable_api">Android 5.0 vagy újabb szükséges</string>
+    <string name="carplay_native_unavailable_floor">Android 4.2 vagy újabb szükséges</string>
+    <string name="carplay_wireless_link">Vezeték nélküli CarPlay-hálózat</string>
+    <string name="carplay_wireless_link_help">WiFi Direct: a fejegység saját hálózatot hoz létre az iPhone számára. Ez az alapértelmezett.\n\nNévvel megadott hálózat: az iPhone olyan WiFi-hálózathoz csatlakozik, amelyen a fejegység már rajta van. Ez lehet a fejegység saját hotspotja vagy egy közös router. Használd, ha a WiFi Direct nem működik ezen a fejegységen. A hálózatnak jelszóval kell rendelkeznie. Az iPhone saját Personal Hotspotja nem működik.</string>
+    <string name="carplay_wireless_link_wifi_direct">WiFi Direct</string>
+    <string name="carplay_wireless_link_named">Névvel megadott hálózat</string>
+    <string name="carplay_network_ssid">Hálózat neve</string>
+    <string name="carplay_network_ssid_message">A hotspot vagy WiFi-hálózat neve, amelyen a fejegység van. Hagyd üresen, hogy a fejegység jelenlegi hálózatát használja.</string>
+    <string name="carplay_network_password">Hálózati jelszó</string>
+    <string name="carplay_network_password_message">Az adott hálózat jelszava. A fejegység Bluetoothon küldi el az iPhone-nak. Nem része a beállítások exportjának.</string>
     <string name="carplay_native_unavailable_tunnel">Ez a verzió nem tartalmaz VPN-alagutat a CarPlayhez</string>
     <string name="carplay_native_unavailable_signer">Előbb importálni kell a saját Apple-azonosítót</string>
     <string name="carplay_native_consent_denied">VPN-engedély megtagadva. A natív CarPlay kikapcsolva marad.</string>
@@ -944,6 +954,11 @@
     <string name="carplay_native_import_corrupt">A fájl sérült vagy csonka</string>
     <string name="carplay_native_import_wrong_format">A fájloknak PKCS#7 tanúsítványt és titkosítatlan PKCS#8 kulcsot (P-256 vagy RSA) kell tartalmazniuk DER vagy PEM formátumban</string>
     <string name="carplay_native_import_no_picker">Ezen az egységen nincs fájlválasztó</string>
+    <string name="carplay_native_import_local_title">Tanúsítvány és kulcs kiválasztása</string>
+    <string name="carplay_native_import_local_confirm">Importálás</string>
+    <string name="carplay_native_import_local_none_selected">Válassz legalább egy fájlt</string>
+    <string name="carplay_native_import_other_picker">Másik fájlkezelő</string>
+    <string name="carplay_native_import_local_empty">Nem található tanúsítvány- vagy kulcsfájl (.pem, .crt, .cer, .key, .der, .p7b, .pk8) a Letöltések, Dokumentumok vagy az alkalmazás mappájában.\n\nMásold a fájlokat ide:\n%1$s\n\nés próbáld újra.</string>
     <!-- Native USB Driver -->
     <string name="use_libusb">Natív USB-illesztőprogram használata</string>
     <string name="use_libusb_description">Libusb használata a kommunikációhoz. Kapcsolja ki az Android szabványos USB API-jának használatához.</string>
@@ -1109,6 +1124,14 @@
     <string name="onb_gps_phone">Csatlakoztatott telefon</string>
     <string name="onb_do_it_later">Később</string>
     <string name="onb_display_dpi_label">Android Auto méret</string>
+    <string name="onb_carplay_dpi_label">Apple CarPlay mérete</string>
+    <string name="onb_both_dpi_label">Kijelző mérete (DPI)</string>
+    <string name="carplay_dpi_help">A magasabb DPI nagyobbá teszi a CarPlay ikonjait és szövegeit; az alacsonyabb DPI kisebbé, így több tartalom fér el a képernyőn. Az Automatikus a kijelző méretéhez ajánlott értéket választja. A következő CarPlay-kapcsolatnál lép életbe.</string>
+    <string name="carplay_dpi_summary_auto">Automatikus (%1$d DPI · %2$d×%3$d)</string>
+    <string name="carplay_dpi_summary_manual">%1$d DPI (%2$d×%3$d)</string>
+    <string name="carplay_dpi_row_auto_format">Automatikus (%1$d DPI)</string>
+    <string name="carplay_dpi_row_value_format">%1$d DPI</string>
+    <string name="dpi_row_both_format">Android Auto: %1$s\nApple CarPlay: %2$s</string>
     <string name="onb_dpi_small">Kicsi</string>
     <string name="onb_dpi_medium">Közepes</string>
     <string name="onb_dpi_large">Nagy</string>
@@ -1346,6 +1369,7 @@
     <string name="hotspot_band_5ghz">Csak 5 GHz</string>
     <string name="hotspot_band_24ghz">Csak 2,4 GHz</string>
     <string name="hotspot_band_hint">Az Automatikus 5 GHz-et kér, és szükség esetén visszavált 2,4 GHz-re. A 2,4 GHz 720p-ig megbízható, ezért 5 GHz-et csak ennél nagyobb felbontásnál válasszon.</string>
+    <string name="hotspot_band_source_hint">A Csak 5 GHz az egység saját hotspotját használja, mert az Android nem engedi, hogy egy alkalmazás megválassza az általa indított hotspot sávját. Állítsa ezt a hotspotot 5 GHz-re az egység beállításaiban, és adja meg lent a nevét és a jelszavát.</string>
     <string name="wifi_direct_band">Wi-Fi Direct sáv</string>
     <string name="wifi_direct_band_auto">Automatikus</string>
     <string name="wifi_direct_band_5ghz">Csak 5 GHz</string>
@@ -1363,7 +1387,8 @@
     <string name="connection_issue_banner_local_hotspot">Az egység nem tudta elindítani a saját hotspotját, ezért a telefonnak nem volt hálózata, amelyhez csatlakozhatott volna. Érintse meg a „Rendszer-hotspot használata” bekapcsolásához.</string>
     <string name="use_system_hotspot">Rendszer-hotspot használata</string>
     <string name="use_system_hotspot_summary">Ki: az alkalmazás saját hotspotot indít, és nem igényel beállítást.</string>
-    <string name="use_system_hotspot_help">Ki: Android 8 és újabb rendszeren az alkalmazás saját helyi hotspotot indít, és semmit sem kell beállítani. A név, a jelszó, a felület, a sáv és a csatorna sora ekkor hatástalan, ezért rejtett. Az értékei megmaradnak. Be: az alkalmazás az egység saját hotspotját használja, mint korábban, a nevet, a jelszót és a felületet pedig kézzel állíthatja be.</string>
+    <string name="use_system_hotspot_help">Ki: Android 8 és újabb rendszeren az alkalmazás saját helyi hotspotot indít, és semmit sem kell beállítani. A név, a jelszó, a felület és a csatorna sora ekkor hatástalan, ezért rejtett. Az értékei megmaradnak. Be: az alkalmazás az egység saját hotspotját használja, mint korábban, a nevet, a jelszót és a felületet pedig kézzel állíthatja be.</string>
+    <string name="connection_issue_banner_wifi_direct_restarts_unit">Az egységen az Android újraindult, miközben a telefon a Wi-Fi Direct hálózatán volt. Érintse meg a hotspotja használatához.</string>
     <string name="connection_issue_banner_wifi_direct_refused">Az egység nem tudta létrehozni a Wi-Fi Direct hálózatot a telefon számára. Próbálja leválasztani más Wi-Fi-hálózatokról, vagy érintse meg a hotspotja használatához.</string>
     <string name="connection_issue_banner_wifi_direct_cycled">Egy másik alkalmazás folyamatosan kikapcsolja a Wi-Fi Directet, általában egy előre telepített vetítőalkalmazás, például a ZLink vagy a CarLife. Tiltsa le, vagy érintse meg a hotspot használatához.</string>
     <string name="connection_issue_banner_hotspot_config">Az egység nem osztja meg a hotspot nevét és jelszavát az alkalmazással. Érintse meg a kézi megadásukhoz.</string>
@@ -1444,6 +1469,13 @@
     <string name="audio_stream_settings">Hangfolyamok</string>
     <string name="audio_stream_settings_description">Válassza ki, melyik rendszerfolyamon szóljon az egyes Android Auto-csatornák hangja.</string>
     <string name="audio_stream_settings_info">Az Android Auto három csatornán küldi a hangot: Média, Útmutatás és Rendszerhangok. Mindegyik egy rendszerfolyamon jut el a fejegységhez, és a választott folyam dönti el, melyik hangerőgombra reagál, illetve sok fejegységnél azt is, hogy az erősítő egyáltalán bekapcsol-e hozzá. A hangszóró gombbal mentés előtt meghallgathat egy tesztjelet az adott folyamon.</string>
+    <string name="audio_routing">Hangútválasztás</string>
+    <string name="audio_routing_summary">Hogyan jelöli meg a rendszer az Android Auto és a CarPlay hangját.</string>
+    <string name="audio_routing_auto">Automatikus</string>
+    <string name="audio_routing_streams">Android-hangfolyamok</string>
+    <string name="audio_routing_car">Autós hanghasználat (Android Automotive)</string>
+    <string name="audio_routing_help">Automatikus: autós hanghasználat Android Automotive rendszerű autóban, Android-hangfolyamok minden más fejegységen.\n\nAndroid-hangfolyamok: minden csatorna a lent kiválasztott hangfolyamon szól, mint eddig. Válassza ezt, ha az autós hanghasználattal eltűnik a hang.\n\nAutós hanghasználat: úgy jelöli meg a hangot, mint az autó beépített alkalmazásai, így az útmutatás a navigáció hangerejét használja, és a zenét szünet helyett lehalkítja. Válassza ezt, ha a fejegysége így irányítja a hangot, de nem ismeri fel az alkalmazás.</string>
+    <string name="audio_routing_car_hint">Az autós hanghasználat aktív, ezért a lenti hangfolyam-beállítások nem érvényesek.</string>
     <string name="audio_channel_media">Média</string>
     <string name="audio_channel_media_description">Alkalmazások hanglejátszása: zene, podcastok, rádió és hangoskönyvek. Az egyetlen sztereóban (48 kHz) küldött csatorna.</string>
     <string name="audio_channel_media_summary">Alkalmazások lejátszása: zene, podcastok, rádió, hangoskönyvek. Sztereó, 48 kHz.</string>
@@ -1954,6 +1986,7 @@
     <string name="wifi_scan_summary_wifi_off">Hotspot használatakor a hagyományos Wi-Fi-nek kikapcsolva kell lennie</string>
     <string name="wifi_scan_title">Automatikus Wi-Fi-keresés szüneteltetése (Shizuku)</string>
     <string name="wifi_scan_wifi_settings">Wi-Fi beállítások megnyitása</string>
+    <string name="device_specific_pause_projection_reverse_tengshi_help">Az Android Auto a tolatókamera mögött marad, amíg a jármű hátramenetben van, utána visszatér. A javításhoz a fejegység MainUI szolgáltatása kell.</string>
     <string name="device_specific_pause_projection_reverse_help">Amíg a jármű hátramenetben van, az alkalmazás felszabadítja az Android Auto videófókuszát, hogy a tolatókamera megjelenhessen. Amikor a hátramenet véget ér, a vetítés visszatér. Az alkalmazás az egység MCU-jából olvassa a sebességfokozatot, ezért a javítás csak ott működik, ahol az alkalmazás eléri az MCU-t.</string>
 
     <!-- Bluetooth relay (ESP32) -->
@@ -2022,13 +2055,15 @@
     <string name="hide_exit_button_summary">Az Android Auto megkérése a vissza az autóhoz nyíl elrejtésére.</string>
     <string name="hide_exit_button_help">Megkéri az Android Autót, hogy ne jelenítse meg a sáv tetején lévő vissza az autóhoz nyíl gombot (GAL 5.0+). A következő csatlakozástól érvényes.</string>
     <string name="device_specific_model_lynk_co">Lynk &amp; Co</string>
-    <string name="device_specific_model_topway">Topway</string>
+    <string name="device_specific_model_tengshi">TS / Tengshi (com.ts.MainUI)</string>
+    <string name="device_specific_mainui_checking">MainUI-hozzáférés ellenőrzése…</string>
+    <string name="device_specific_mainui_unavailable">A MainUI-hozzáférés nem érhető el. A tolatókamera funkció le van tiltva ezen az eszközön.</string>
     <string name="device_specific_lynk_co_wifi">Wi-Fi javítása ehhez a fejegységhez</string>
     <string name="device_specific_lynk_co_wifi_summary">Lehetővé teszi, hogy az alkalmazás a fejegység belső Wi-Fi-jét használja.</string>
     <string name="device_specific_lynk_co_wifi_help">Csak Lynk &amp; Co 09 modellen tesztelve.</string>
-    <string name="device_specific_topway_audio_handback">Hangszórók visszavétele a Topway képernyőtől</string>
-    <string name="device_specific_topway_audio_handback_summary">Visszatéréskor elkéri a hangszórókat. Kapcsold ki, ha az Android Auto kilép.</string>
-    <string name="device_specific_topway_audio_handback_help">Topway egységeken a gyári autós képernyő a bezárása után is megtartja a hangszórókat. Bekapcsolva az Open Headunit minden alkalommal kéri az egységet a visszaadásukra, amikor az Android Auto előtérbe kerül. Egyes firmware-verziók ennél a kérésnél a kezdőképernyőt is megnyitják, így az Android Auto folyton elhagyja a képernyőt. Csak akkor kapcsold be, ha a hang a gyári képernyő után az autón marad.</string>
+    <string name="device_specific_tengshi_sound">Hiányzó Android Auto-hang javítása</string>
+    <string name="device_specific_tengshi_sound_summary">Az egység hangját a rádióról az Android Autóra kapcsolja.</string>
+    <string name="device_specific_tengshi_sound_help">Kapcsolja be, ha az Android Auto csatlakozik, de nincs hang, vagy ha a rádió tovább szól. Az Android Auto minden megnyitásakor az Open Headunit az egység hangját az Androidra kapcsolja. Hagyja kikapcsolva, ha az autó saját Bluetooth-kapcsolatán hallgatja a hangot.</string>
     <string name="carplay_native_wireless_listening">Vezeték nélküli: figyelés</string>
     <string name="carplay_native_wireless_connected">Vezeték nélküli: csatlakoztatva</string>
     <string name="carplay_native_wireless_bt_mac_hint">Vezeték nélküli: az Android elrejti a Bluetooth MAC-et — add meg a Bluetooth-címet a Beállításokban</string>

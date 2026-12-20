@@ -880,11 +880,21 @@
     <string name="share_hotspot_qr_error">تعذر استرداد بيانات اعتماد نقطة اتصال Wi-Fi النشطة. يرجى التأكد من تشغيل نقطة الاتصال وتمكين الموقع.</string>
     <string name="carplay_box_title">صندوق CarPlay (تجريبي)</string>
     <string name="carplay_box_plug_phone">وصّل iPhone بصندوق CarPlay</string>
+    <string name="carplay_box_bt_name">أو اقرن هاتفك عبر Bluetooth بـ %1$s</string>
     <string name="carplay_box_description">يفتح صندوق CarPlay الموصول. أبقِ هذا التطبيق مفتوحًا. لم يُختبر مع iPhone.</string>
     <string name="carplay_native_header">CarPlay الأصلي (تجريبي)</string>
     <string name="carplay_native_title">CarPlay الأصلي عبر USB</string>
     <string name="carplay_native_description">تجريبي. يتطلب iOS 17 وهوية Apple الخاصة بك. يستخدم خانة VPN.</string>
     <string name="carplay_native_unavailable_api">يتطلب Android 5.0 أو إصدارًا أحدث</string>
+    <string name="carplay_native_unavailable_floor">يتطلب Android 4.2 أو إصدارًا أحدث</string>
+    <string name="carplay_wireless_link">شبكة CarPlay اللاسلكية</string>
+    <string name="carplay_wireless_link_help">WiFi Direct: تنشئ الوحدة الرئيسية شبكتها الخاصة لجهاز iPhone. هذا هو الخيار الافتراضي.\n\nشبكة مسماة: يتصل iPhone بشبكة WiFi متصلة بها الوحدة الرئيسية بالفعل، سواء كانت نقطة الاتصال الخاصة بالوحدة أو جهاز توجيه مشتركًا. استخدمها عندما لا يعمل WiFi Direct على هذه الوحدة. يجب أن تكون للشبكة كلمة مرور. لا تعمل نقطة الاتصال الشخصية (Personal Hotspot) في iPhone.</string>
+    <string name="carplay_wireless_link_wifi_direct">WiFi Direct</string>
+    <string name="carplay_wireless_link_named">شبكة مسماة</string>
+    <string name="carplay_network_ssid">اسم الشبكة</string>
+    <string name="carplay_network_ssid_message">اسم نقطة الاتصال أو شبكة WiFi المتصلة بها الوحدة الرئيسية. اتركه فارغًا لاستخدام الشبكة المتصلة بها الوحدة حاليًا.</string>
+    <string name="carplay_network_password">كلمة مرور الشبكة</string>
+    <string name="carplay_network_password_message">كلمة مرور تلك الشبكة. ترسلها الوحدة الرئيسية إلى iPhone عبر Bluetooth. وهي ليست جزءًا من تصدير الإعدادات.</string>
     <string name="carplay_native_unavailable_tunnel">لا يحتوي هذا الإصدار على نفق VPN لـ CarPlay</string>
     <string name="carplay_native_unavailable_signer">استورد هوية Apple الخاصة بك أولاً</string>
     <string name="carplay_native_consent_denied">تم رفض إذن VPN. يبقى CarPlay الأصلي متوقفًا.</string>
@@ -904,6 +914,11 @@
     <string name="carplay_native_import_corrupt">الملف تالف أو مقطوع</string>
     <string name="carplay_native_import_wrong_format">يتطلب الملفان شهادة PKCS#7 ومفتاح PKCS#8 غير مشفّر من نوع P-256 أو RSA بصيغة DER أو PEM</string>
     <string name="carplay_native_import_no_picker">لا يحتوي هذا الجهاز على أداة اختيار الملفات</string>
+    <string name="carplay_native_import_local_title">اختر الشهادة والمفتاح</string>
+    <string name="carplay_native_import_local_confirm">استيراد</string>
+    <string name="carplay_native_import_local_none_selected">اختر ملفاً واحداً على الأقل</string>
+    <string name="carplay_native_import_other_picker">تطبيق ملفات آخر</string>
+    <string name="carplay_native_import_local_empty">لم يتم العثور على ملفات شهادة أو مفتاح (.pem, .crt, .cer, .key, .der, .p7b, .pk8) في التنزيلات أو المستندات أو مجلد التطبيق.\n\nانسخ ملفاتك إلى:\n%1$s\n\nثم أعد المحاولة.</string>
 
     <!-- Brightness, quick settings, key back, backup, wireless helper QR -->
     <string name="current_brightness_reading">السطوع الحالي: %d / 255</string>
@@ -1116,6 +1131,14 @@
     <string name="onb_gps_phone">الهاتف المتصل</string>
     <string name="onb_do_it_later">القيام بذلك لاحقًا</string>
     <string name="onb_display_dpi_label">حجم Android Auto</string>
+    <string name="onb_carplay_dpi_label">حجم Apple CarPlay</string>
+    <string name="onb_both_dpi_label">حجم العرض (DPI)</string>
+    <string name="carplay_dpi_help">قيمة DPI الأعلى تجعل أيقونات ونصوص CarPlay أكبر؛ والقيمة الأقل تجعلها أصغر ليتسع محتوى أكثر على الشاشة. الوضع التلقائي يختار القيمة الموصى بها لحجم شاشتك. يُطبَّق عند اتصال CarPlay التالي.</string>
+    <string name="carplay_dpi_summary_auto">تلقائي (%1$d DPI · %2$d×%3$d)</string>
+    <string name="carplay_dpi_summary_manual">%1$d DPI (%2$d×%3$d)</string>
+    <string name="carplay_dpi_row_auto_format">تلقائي (%1$d DPI)</string>
+    <string name="carplay_dpi_row_value_format">%1$d DPI</string>
+    <string name="dpi_row_both_format">Android Auto: %1$s\nApple CarPlay: %2$s</string>
     <string name="onb_dpi_small">صغير</string>
     <string name="onb_dpi_medium">متوسط</string>
     <string name="onb_dpi_large">كبير</string>
@@ -1350,6 +1373,7 @@
     <string name="hotspot_band_5ghz">5 غيغاهرتز فقط</string>
     <string name="hotspot_band_24ghz">2.4 غيغاهرتز فقط</string>
     <string name="hotspot_band_hint">في الوضع التلقائي يطلب التطبيق نطاق 5 غيغاهرتز ثم يعود إلى 2.4 غيغاهرتز إذا لزم الأمر. يعمل نطاق 2.4 غيغاهرتز بثبات حتى دقة 720p، لذا اختر 5 غيغاهرتز فقط لدقة أعلى.</string>
+    <string name="hotspot_band_source_hint">يستخدم خيار 5 غيغاهرتز فقط نقطة اتصال هذه الوحدة، لأن Android لا يسمح لأي تطبيق باختيار نطاق نقطة الاتصال التي يشغّلها بنفسه. اضبط نقطة الاتصال على 5 غيغاهرتز في إعدادات الوحدة، وأدخل اسمها وكلمة مرورها أدناه.</string>
     <string name="wifi_direct_band">نطاق WiFi Direct</string>
     <string name="wifi_direct_band_auto">تلقائي</string>
     <string name="wifi_direct_band_5ghz">5 غيغاهرتز فقط</string>
@@ -1367,7 +1391,8 @@
     <string name="connection_issue_banner_local_hotspot">تعذّر على هذه الوحدة تشغيل نقطة اتصالها الخاصة، لذا لم تكن هناك شبكة ليتصل بها هاتفك. انقر لتفعيل «استخدام نقطة اتصال النظام».</string>
     <string name="use_system_hotspot">استخدام نقطة اتصال النظام</string>
     <string name="use_system_hotspot_summary">متوقف: يشغّل التطبيق نقطة اتصاله الخاصة ولا يحتاج إلى أي إعداد.</string>
-    <string name="use_system_hotspot_help">متوقف: في Android 8 والإصدارات الأحدث، يشغّل التطبيق نقطة اتصال محلية خاصة به ولا يلزم أي إعداد. لذلك لا تعمل صفوف الاسم وكلمة المرور والواجهة والنطاق والقناة، وتكون مخفية. تبقى قيمك محفوظة. مفعَّل: يستخدم التطبيق نقطة اتصال هذه الوحدة كما كان من قبل، ويمكنك ضبط الاسم وكلمة المرور والواجهة يدويًا.</string>
+    <string name="use_system_hotspot_help">متوقف: في Android 8 والإصدارات الأحدث، يشغّل التطبيق نقطة اتصال محلية خاصة به ولا يلزم أي إعداد. لذلك لا تعمل صفوف الاسم وكلمة المرور والواجهة والقناة، وتكون مخفية. تبقى قيمك محفوظة. مفعَّل: يستخدم التطبيق نقطة اتصال هذه الوحدة كما كان من قبل، ويمكنك ضبط الاسم وكلمة المرور والواجهة يدويًا.</string>
+    <string name="connection_issue_banner_wifi_direct_restarts_unit">أُعيد تشغيل Android على هذه الوحدة بينما كان هاتفك على شبكة WiFi Direct الخاصة بها. انقر لاستخدام نقطة اتصالها بدلاً من ذلك.</string>
     <string name="connection_issue_banner_wifi_direct_refused">تعذر على هذه الوحدة إنشاء شبكة WiFi Direct لهاتفك. جرّب فصلها عن شبكة WiFi أخرى، أو انقر لاستخدام نقطة اتصالها بدلاً من ذلك.</string>
     <string name="connection_issue_banner_wifi_direct_cycled">يستمر تطبيق آخر في إيقاف تشغيل WiFi Direct، وعادة ما يكون تطبيق عرض مثبّتًا مسبقًا مثل ZLink أو CarLife. عطّله، أو انقر لاستخدام نقطة الاتصال بدلاً من ذلك.</string>
     <string name="connection_issue_banner_hotspot_config">لن تشارك هذه الوحدة اسم نقطة اتصالها وكلمة مرورها مع التطبيق. انقر لإدخالهما يدويًا.</string>
@@ -1448,6 +1473,13 @@
     <string name="audio_stream_settings">تدفقات الصوت</string>
     <string name="audio_stream_settings_description">اختر تدفق النظام الذي تُشغَّل عليه كل قناة من قنوات Android Auto.</string>
     <string name="audio_stream_settings_info">يرسل Android Auto الصوت عبر ثلاث قنوات: الوسائط، والإرشادات، وأصوات النظام. تصل كل قناة إلى وحدة الرأس عبر تدفق نظام، والتدفق الذي تختاره يحدد مفتاح مستوى الصوت الذي تتبعه، وفي كثير من الوحدات ما إذا كان مكبر الصوت سيعمل لها أصلًا. استخدم زر السماعة لسماع نغمة اختبار على التدفق قبل الحفظ.</string>
+    <string name="audio_routing">توجيه الصوت</string>
+    <string name="audio_routing_summary">كيف يُصنَّف صوت Android Auto وCarPlay للنظام.</string>
+    <string name="audio_routing_auto">تلقائي</string>
+    <string name="audio_routing_streams">تدفقات Android</string>
+    <string name="audio_routing_car">استخدامات صوت السيارة (Android Automotive)</string>
+    <string name="audio_routing_help">تلقائي: استخدامات صوت السيارة في سيارة Android Automotive، وتدفقات Android في أي وحدة رئيسية أخرى.\n\nتدفقات Android: تُشغَّل كل قناة على التدفق المختار أدناه كما في السابق. اختر هذا إذا اختفى الصوت مع استخدامات صوت السيارة.\n\nاستخدامات صوت السيارة: يصنّف الصوت كما تفعل تطبيقات السيارة المدمجة، فتستخدم الإرشادات مستوى صوت التنقل وتخفض الموسيقى بدل إيقافها مؤقتًا. اختر هذا إذا كانت وحدتك الرئيسية توجّه الصوت بهذه الطريقة ولكن لم يتم اكتشافها.</string>
+    <string name="audio_routing_car_hint">استخدامات صوت السيارة مفعّلة، لذا لا تنطبق خيارات التدفق أدناه.</string>
     <string name="audio_channel_media">الوسائط</string>
     <string name="audio_channel_media_description">تشغيل التطبيقات: الموسيقى والبودكاست والراديو والكتب الصوتية. القناة الوحيدة المرسلة بالاستريو (48 كيلوهرتز).</string>
     <string name="audio_channel_media_summary">تشغيل التطبيقات: موسيقى وبودكاست وراديو وكتب صوتية. استريو، 48 كيلوهرتز.</string>
@@ -1959,6 +1991,7 @@
     <string name="wifi_scan_summary_wifi_off">يجب إيقاف Wi-Fi العادي عند استخدام نقطة الاتصال</string>
     <string name="wifi_scan_title">إيقاف البحث التلقائي عن Wi-Fi مؤقتًا (Shizuku)</string>
     <string name="wifi_scan_wifi_settings">فتح إعدادات Wi-Fi</string>
+    <string name="device_specific_pause_projection_reverse_tengshi_help">يبقى Android Auto خلف الكاميرا الخلفية أثناء وجود السيارة في وضع الرجوع للخلف ويعود بعدها. يحتاج هذا الإصلاح إلى خدمة MainUI في الوحدة.</string>
     <string name="device_specific_pause_projection_reverse_help">عندما تكون السيارة في وضع الرجوع للخلف، يحرر التطبيق تركيز الفيديو في Android Auto لتظهر كاميرا الرجوع. وعند انتهاء الرجوع تعود الشاشة المعروضة. يقرأ التطبيق ناقل الحركة من MCU الوحدة، لذا لا يعمل الإصلاح إلا حيث يصل التطبيق إلى MCU.</string>
 
     <!-- Bluetooth relay (ESP32) -->
@@ -2027,13 +2060,15 @@
     <string name="hide_exit_button_summary">اطلب من Android Auto إخفاء سهم العودة إلى السيارة في شريط الحالة.</string>
     <string name="hide_exit_button_help">يطلب من Android Auto عدم إظهار زر سهم العودة إلى السيارة في أعلى الشريط (GAL 5.0+). يطبّق عند الاتصال التالي.</string>
     <string name="device_specific_model_lynk_co">Lynk &amp; Co</string>
-    <string name="device_specific_model_topway">Topway</string>
+    <string name="device_specific_model_tengshi">TS / Tengshi (com.ts.MainUI)</string>
+    <string name="device_specific_mainui_checking">جارٍ التحقق من الوصول إلى MainUI…</string>
+    <string name="device_specific_mainui_unavailable">الوصول إلى MainUI غير متاح. وظيفة كاميرا الرجوع معطلة على هذا الجهاز.</string>
     <string name="device_specific_lynk_co_wifi">إصلاح Wi-Fi لهذه الوحدة الرئيسية</string>
     <string name="device_specific_lynk_co_wifi_summary">يتيح لهذا التطبيق العمل مع شبكة Wi-Fi الداخلية للوحدة.</string>
     <string name="device_specific_lynk_co_wifi_help">تم اختباره على Lynk &amp; Co 09 فقط.</string>
-    <string name="device_specific_topway_audio_handback">استعادة السماعات من شاشة Topway</string>
-    <string name="device_specific_topway_audio_handback_summary">يطلب السماعات من الجهاز عند العودة. أوقفه إذا عاد Android Auto للرئيسية.</string>
-    <string name="device_specific_topway_audio_handback_help">في أجهزة Topway، تبقي الشاشة الأصلية للسيارة السماعات بعد إغلاقها. عند التشغيل، يطلب Open Headunit من الجهاز إعادتها في كل مرة يظهر فيها Android Auto. بعض إصدارات البرنامج الثابت تفتح الشاشة الرئيسية عند هذا الطلب، فيغادر Android Auto الشاشة باستمرار. شغّل هذا الخيار فقط إذا بقي الصوت في السيارة بعد الشاشة الأصلية.</string>
+    <string name="device_specific_tengshi_sound">إصلاح غياب صوت Android Auto</string>
+    <string name="device_specific_tengshi_sound_summary">يحوّل صوت الوحدة الرئيسية من الراديو إلى Android Auto.</string>
+    <string name="device_specific_tengshi_sound_help">شغّل هذا الخيار إذا اتصل Android Auto ولم تسمع أي صوت، أو إذا استمر الراديو في التشغيل. في كل مرة يُفتح فيها Android Auto، يحوّل Open Headunit صوت الوحدة الرئيسية إلى Android. اتركه متوقفًا إذا كنت تستمع عبر Bluetooth السيارة نفسها.</string>
     <string name="carplay_native_wireless_listening">لاسلكي: جاهز للاستقبال</string>
     <string name="carplay_native_wireless_connected">لاسلكي: متصل</string>
     <string name="carplay_native_wireless_bt_mac_hint">لاسلكي: عنوان Bluetooth MAC مخفي بواسطة Android — أدخل عنوان Bluetooth في الإعدادات</string>

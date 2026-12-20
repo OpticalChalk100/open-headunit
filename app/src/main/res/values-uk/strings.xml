@@ -115,6 +115,7 @@
     <string name="car_signal_headlights_on">Увімкнені</string>
     <string name="car_signal_headlights_off">Вимкнені</string>
     <string name="car_signal_calibration_saved">Калібрування ILL+ збережено й застосовано</string>
+    <string name="theme_signal_title">Системний сигнал теми</string>
     <string name="theme_signal_profile">Профіль сигналу</string>
     <string name="theme_signal_profile_baic_bj30">BAIC BJ30 / BJ30E</string>
     <string name="theme_signal_profile_custom">Власний</string>
@@ -908,11 +909,21 @@
     <string name="share_hotspot_qr_error">Не вдалося отримати облікові дані активної точки доступу Wi-Fi. Переконайтеся, що точку доступу та геолокацію ввімкнено.</string>
     <string name="carplay_box_title">Блок CarPlay (експериментально)</string>
     <string name="carplay_box_plug_phone">Підключіть iPhone до блоку CarPlay</string>
+    <string name="carplay_box_bt_name">Або підключіть телефон через Bluetooth до %1$s</string>
     <string name="carplay_box_description">Відкриває підключений блок CarPlay. Не закривайте цей застосунок. Не перевірено з iPhone.</string>
     <string name="carplay_native_header">Нативний CarPlay (експериментально)</string>
     <string name="carplay_native_title">Нативний CarPlay через USB</string>
     <string name="carplay_native_description">Експериментально. iOS 17 і ваш власний ідентифікатор Apple. Займає слот VPN.</string>
     <string name="carplay_native_unavailable_api">Потрібен Android 5.0 або новіший</string>
+    <string name="carplay_native_unavailable_floor">Потрібен Android 4.2 або новіший</string>
+    <string name="carplay_wireless_link">Бездротова мережа CarPlay</string>
+    <string name="carplay_wireless_link_help">WiFi Direct: магнітола створює власну мережу для iPhone. Це значення за замовчуванням.\n\nМережа з назвою: iPhone підключається до мережі WiFi, до якої магнітола вже підключена. Це може бути точка доступу самої магнітоли або спільний роутер. Використовуйте цей варіант, якщо WiFi Direct не працює на цій магнітолі. Мережа має мати пароль. Режим модема (Personal Hotspot) на iPhone не працює.</string>
+    <string name="carplay_wireless_link_wifi_direct">WiFi Direct</string>
+    <string name="carplay_wireless_link_named">Мережа з назвою</string>
+    <string name="carplay_network_ssid">Назва мережі</string>
+    <string name="carplay_network_ssid_message">Назва точки доступу або мережі WiFi, до якої підключена магнітола. Залиште поле порожнім, щоб використати мережу, до якої магнітола підключена зараз.</string>
+    <string name="carplay_network_password">Пароль мережі</string>
+    <string name="carplay_network_password_message">Пароль цієї мережі. Магнітола надсилає його на iPhone через Bluetooth. Він не входить в експорт налаштувань.</string>
     <string name="carplay_native_unavailable_tunnel">У цій збірці немає тунелю VPN для CarPlay</string>
     <string name="carplay_native_unavailable_signer">Спершу імпортуйте власний ідентифікатор Apple</string>
     <string name="carplay_native_consent_denied">Дозвіл на VPN відхилено. Нативний CarPlay залишається вимкненим.</string>
@@ -932,6 +943,11 @@
     <string name="carplay_native_import_corrupt">Файл пошкоджено або обрізано</string>
     <string name="carplay_native_import_wrong_format">Потрібні файли із сертифікатом PKCS#7 і незашифрованим ключем PKCS#8 (P-256 або RSA) у форматі DER або PEM</string>
     <string name="carplay_native_import_no_picker">На цьому пристрої немає вибору файлів</string>
+    <string name="carplay_native_import_local_title">Виберіть сертифікат і ключ</string>
+    <string name="carplay_native_import_local_confirm">Імпортувати</string>
+    <string name="carplay_native_import_local_none_selected">Виберіть принаймні один файл</string>
+    <string name="carplay_native_import_other_picker">Інший файловий менеджер</string>
+    <string name="carplay_native_import_local_empty">Файли сертифіката або ключа (.pem, .crt, .cer, .key, .der, .p7b, .pk8) не знайдено у Завантаженнях, Документах або папці застосунку.\n\nСкопіюйте файли сюди:\n%1$s\n\nі спробуйте ще раз.</string>
 
     <!-- Brightness, quick settings, key back, backup, wireless helper QR -->
     <string name="current_brightness_reading">Поточна яскравість: %d / 255</string>
@@ -1141,6 +1157,14 @@
     <string name="onb_gps_phone">Підключений телефон</string>
     <string name="onb_do_it_later">Зробити пізніше</string>
     <string name="onb_display_dpi_label">Розмір Android Auto</string>
+    <string name="onb_carplay_dpi_label">Розмір в Apple CarPlay</string>
+    <string name="onb_both_dpi_label">Розмір екрана (DPI)</string>
+    <string name="carplay_dpi_help">Вище значення DPI збільшує значки та текст у CarPlay; нижче зменшує їх, щоб на екрані вміщувалося більше елементів. Автоматично вибирає рекомендоване значення для розміру вашого екрана. Застосовується під час наступного підключення CarPlay.</string>
+    <string name="carplay_dpi_summary_auto">Автоматично (%1$d DPI · %2$d×%3$d)</string>
+    <string name="carplay_dpi_summary_manual">%1$d DPI (%2$d×%3$d)</string>
+    <string name="carplay_dpi_row_auto_format">Автоматично (%1$d DPI)</string>
+    <string name="carplay_dpi_row_value_format">%1$d DPI</string>
+    <string name="dpi_row_both_format">Android Auto: %1$s\nApple CarPlay: %2$s</string>
     <string name="onb_dpi_small">Малий</string>
     <string name="onb_dpi_medium">Середній</string>
     <string name="onb_dpi_large">Великий</string>
@@ -1378,6 +1402,7 @@
     <string name="hotspot_band_5ghz">Лише 5 ГГц</string>
     <string name="hotspot_band_24ghz">Лише 2,4 ГГц</string>
     <string name="hotspot_band_hint">У режимі «Авто» запитується діапазон 5 ГГц, а за потреби використовується 2,4 ГГц. Діапазон 2,4 ГГц надійно працює до 720p, тому 5 ГГц варто вибирати лише для вищої роздільності.</string>
+    <string name="hotspot_band_source_hint">Режим «Лише 5 ГГц» використовує точку доступу цього пристрою: Android не дає додатку вибрати діапазон точки доступу, яку він запускає сам. Виберіть для неї 5 ГГц у налаштуваннях пристрою та введіть нижче її назву й пароль.</string>
     <string name="wifi_direct_band">Діапазон Wi-Fi Direct</string>
     <string name="wifi_direct_band_auto">Авто</string>
     <string name="wifi_direct_band_5ghz">Лише 5 ГГц</string>
@@ -1395,7 +1420,8 @@
     <string name="connection_issue_banner_local_hotspot">Цей пристрій не зміг запустити власну точку доступу, тому телефону не було до чого підключатися. Торкніться, щоб увімкнути параметр «Використовувати точку доступу системи».</string>
     <string name="use_system_hotspot">Використовувати точку доступу системи</string>
     <string name="use_system_hotspot_summary">Вимкнено: додаток запускає власну точку доступу, налаштування не потрібне.</string>
-    <string name="use_system_hotspot_help">Вимкнено: в Android 8 і новіших додаток запускає власну локальну точку доступу, і налаштовувати нічого не потрібно. Рядки назви, пароля, інтерфейсу, діапазону й каналу тоді ні на що не впливають, тому вони приховані. Ваші значення залишаються збереженими. Увімкнено: додаток використовує точку доступу цього пристрою, як раніше, а назву, пароль та інтерфейс можна задати вручну.</string>
+    <string name="use_system_hotspot_help">Вимкнено: в Android 8 і новіших додаток запускає власну локальну точку доступу, і налаштовувати нічого не потрібно. Рядки назви, пароля, інтерфейсу й каналу тоді ні на що не впливають, тому вони приховані. Ваші значення залишаються збереженими. Увімкнено: додаток використовує точку доступу цього пристрою, як раніше, а назву, пароль та інтерфейс можна задати вручну.</string>
+    <string name="connection_issue_banner_wifi_direct_restarts_unit">Android на цьому пристрої перезапустився, поки телефон був у його мережі Wi-Fi Direct. Торкніться, щоб натомість використати точку доступу.</string>
     <string name="connection_issue_banner_wifi_direct_refused">Цей пристрій не зміг створити мережу Wi-Fi Direct для телефона. Спробуйте відключити його від іншої мережі Wi-Fi або торкніться, щоб натомість використати точку доступу.</string>
     <string name="connection_issue_banner_wifi_direct_cycled">Інший додаток постійно вимикає Wi-Fi Direct, зазвичай це попередньо встановлений додаток для проекції, як-от ZLink або CarLife. Вимкніть його або торкніться, щоб натомість використати точку доступу.</string>
     <string name="connection_issue_banner_hotspot_config">Цей пристрій не передає додатку назву й пароль точки доступу. Торкніться, щоб ввести їх вручну.</string>
@@ -1476,6 +1502,13 @@
     <string name="audio_stream_settings">Аудіопотоки</string>
     <string name="audio_stream_settings_description">Виберіть системний потік, через який відтворюється кожен канал Android Auto.</string>
     <string name="audio_stream_settings_info">Android Auto передає звук трьома каналами: «Мультимедіа», «Підказки» та «Системні звуки». Кожен потрапляє до магнітоли через системний потік, і вибраний потік визначає, якій кнопці гучності він підпорядковується та, на багатьох магнітолах, чи ввімкнеться для нього підсилювач узагалі. Натисніть кнопку динаміка, щоб почути тестовий сигнал на потоці перед збереженням.</string>
+    <string name="audio_routing">Маршрутизація звуку</string>
+    <string name="audio_routing_summary">Як звук Android Auto і CarPlay позначається для системи.</string>
+    <string name="audio_routing_auto">Автоматично</string>
+    <string name="audio_routing_streams">Потоки Android</string>
+    <string name="audio_routing_car">Аудіопризначення автомобіля (Android Automotive)</string>
+    <string name="audio_routing_help">Автоматично: аудіопризначення автомобіля в машині з Android Automotive, потоки Android на будь-якому іншому головному пристрої.\n\nПотоки Android: кожен канал звучить, як і раніше, у потоці, вибраному нижче. Виберіть цей варіант, якщо з аудіопризначеннями автомобіля зникає звук.\n\nАудіопризначення автомобіля: звук позначається так само, як у вбудованих застосунках автомобіля, тож підказки використовують гучність навігації та приглушують музику, а не ставлять її на паузу. Виберіть цей варіант, якщо ваш головний пристрій так розподіляє звук, але не розпізнається.</string>
+    <string name="audio_routing_car_hint">Аудіопризначення автомобіля активні, тому вибір потоків нижче не застосовується.</string>
     <string name="audio_channel_media">Мультимедіа</string>
     <string name="audio_channel_media_description">Відтворення застосунків: музика, подкасти, радіо та аудіокниги. Єдиний канал, що передається в стерео (48 кГц).</string>
     <string name="audio_channel_media_summary">Відтворення із застосунків: музика, подкасти, радіо, аудіокниги. Стерео, 48 кГц.</string>
@@ -1616,6 +1649,7 @@
     <string name="device_specific_model_adayo_haval">Adayo (Haval)</string>
     <string name="device_specific_pause_projection_reverse">Призупиняти проєкцію Android Auto на задній передачі</string>
     <string name="device_specific_pause_projection_reverse_summary">Призупиняти Android Auto під час руху заднім ходом.</string>
+    <string name="device_specific_pause_projection_reverse_tengshi_help">Android Auto залишається за зображенням камери, поки автомобіль їде заднім ходом, і повертається після цього. Для цього виправлення потрібна служба MainUI пристрою.</string>
     <string name="device_specific_pause_projection_reverse_help">Поки автомобіль їде заднім ходом, додаток звільняє відеофокус Android Auto, щоб показати камеру заднього виду. Коли задній хід закінчується, проєкція повертається. Додаток зчитує передачу з MCU пристрою, тому виправлення працює лише там, де додаток має доступ до MCU.</string>
     <string name="pref_enable_floating_button_title">Плаваюча кнопка запуску</string>
     <string name="pref_enable_floating_button_summary">Показує кнопку для повернення до Open Headunit.</string>
@@ -2056,13 +2090,15 @@
     <string name="hide_exit_button_summary">Попросити Android Auto сховати стрілку повернення до авто.</string>
     <string name="hide_exit_button_help">Просить Android Auto не показувати кнопку зі стрілкою повернення до системи авто вгорі панелі (GAL 5.0+). Застосується під час наступного підключення.</string>
     <string name="device_specific_model_lynk_co">Lynk &amp; Co</string>
-    <string name="device_specific_model_topway">Topway</string>
+    <string name="device_specific_model_tengshi">TS / Tengshi (com.ts.MainUI)</string>
+    <string name="device_specific_mainui_checking">Перевірка доступу до MainUI…</string>
+    <string name="device_specific_mainui_unavailable">Немає доступу до MainUI. Функцію камери заднього виду на цьому пристрої вимкнено.</string>
     <string name="device_specific_lynk_co_wifi">Виправити Wi-Fi для цього головного пристрою</string>
     <string name="device_specific_lynk_co_wifi_summary">Дозволяє додатку працювати із вбудованим Wi-Fi пристрою.</string>
     <string name="device_specific_lynk_co_wifi_help">Перевірено лише на Lynk &amp; Co 09.</string>
-    <string name="device_specific_topway_audio_handback">Забирати динаміки в екрана Topway</string>
-    <string name="device_specific_topway_audio_handback_summary">При поверненні просить динаміки. Вимкніть, якщо Android Auto йде на головний.</string>
-    <string name="device_specific_topway_audio_handback_help">На пристроях Topway штатний екран авто тримає динаміки після закриття. Коли опцію ввімкнено, Open Headunit просить пристрій повернути їх щоразу, коли Android Auto виходить на передній план. Деякі версії прошивки під час цього запиту також відкривають головний екран, тому Android Auto постійно полишає екран. Вмикайте, лише якщо після штатного екрана звук залишається в авто.</string>
+    <string name="device_specific_tengshi_sound">Виправити відсутність звуку Android Auto</string>
+    <string name="device_specific_tengshi_sound_summary">Перемикає звук пристрою з радіо на Android Auto.</string>
+    <string name="device_specific_tengshi_sound_help">Увімкніть, якщо Android Auto під’єднується, але звуку немає, або якщо радіо продовжує грати. Під час кожного відкриття Android Auto застосунок Open Headunit перемикає звук пристрою на Android. Залиште вимкненим, якщо слухаєте через власний Bluetooth автомобіля.</string>
     <string name="carplay_native_wireless_listening">Бездротово: очікування</string>
     <string name="carplay_native_wireless_connected">Бездротово: підключено</string>
     <string name="carplay_native_wireless_bt_mac_hint">Бездротово: Android приховує Bluetooth MAC — вкажіть адресу Bluetooth у Налаштуваннях</string>

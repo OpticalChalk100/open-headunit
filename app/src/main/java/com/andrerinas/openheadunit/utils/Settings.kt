@@ -37,6 +37,7 @@ import com.andrerinas.openheadunit.secondscreen.ms912x.Ms912xMode
 import com.andrerinas.openheadunit.secondscreen.ms912x.Ms912xModes
 import com.andrerinas.openheadunit.secondscreen.ms912x.Ms912xWireFormat
 import com.andrerinas.openheadunit.decoder.video.DeviceMemoryProfile
+import com.andrerinas.openheadunit.decoder.audio.AudioRoutingPolicy
 import com.andrerinas.openheadunit.decoder.audio.PlaybackFocusPolicy
 import com.andrerinas.openheadunit.aap.VehicleTypePolicy
 import com.andrerinas.openheadunit.aap.protocol.proto.Control
@@ -50,7 +51,9 @@ import com.andrerinas.openheadunit.connection.wifi.direct.StationStandDownReasse
 import com.andrerinas.openheadunit.connection.wifi.direct.StoredP2pIdentity
 import com.andrerinas.openheadunit.connection.wifi.modes.helper.HelperStrategy
 import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.NativeDriverSelectionPolicy
+import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.LocalHotspotPolicy
 import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.NativeStrategy
+import com.andrerinas.openheadunit.connection.carplaynative.wireless.CarPlayWirelessLink
 import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.SoftApAddressRecord
 import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.SoftApAdvertisedEndpoint
 import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.WakePlanPolicy
@@ -573,6 +576,13 @@ class Settings(private val context: Context) {
             prefs.edit().putInt("dpi-pixel-density", value).apply()
         }
 
+    /** Separate DPI setting for Apple CarPlay (Native CarPlay and USB CarPlay Box). 0 = Auto. */
+    var carPlayDpi: Int
+        get() = prefs.getInt("carplay-dpi", 0)
+        set(value) {
+            prefs.edit().putInt("carplay-dpi", value).apply()
+        }
+
     /** The layout Auto works inside, a [DisplayLayoutPolicy.Pane] name; empty is the plain Automatic. */
     var dpiAutoLayout: String
         get() = prefs.getString("dpi-auto-layout", "") ?: ""
@@ -978,6 +988,21 @@ class Settings(private val context: Context) {
     var carPlayNativeEnabled: Boolean
         get() = prefs.getBoolean("carplay-native-enabled", false)
         set(value) { prefs.edit().putBoolean("carplay-native-enabled", value).apply() }
+
+    /** Which network wireless CarPlay puts the iPhone on. WiFi Direct unless the user picks a named network. */
+    var carPlayWirelessLink: CarPlayWirelessLink
+        get() = CarPlayWirelessLink.byIdOrDefault(prefs.getInt("carplay-wireless-link", -1))
+        set(value) { prefs.edit().putInt("carplay-wireless-link", value.id).apply() }
+
+    /** The named network's SSID; empty takes the network the unit has joined. */
+    var carPlayNetworkSsid: String
+        get() = prefs.getString("carplay-network-ssid", "") ?: ""
+        set(value) { prefs.edit().putString("carplay-network-ssid", value).apply() }
+
+    /** The named network's WPA2 password, sent to the iPhone over Bluetooth. Never exported. */
+    var carPlayNetworkPassword: String
+        get() = prefs.getString(KEY_CARPLAY_NETWORK_PASSWORD, "") ?: ""
+        set(value) { prefs.edit().putString(KEY_CARPLAY_NETWORK_PASSWORD, value).apply() }
 
     /**
      * Whether this unit leaves its own WiFi network for the WiFi Direct bring-up, as a
@@ -1811,6 +1836,27 @@ class Settings(private val context: Context) {
         get() = prefs.getInt("system-audio-stream", AudioManager.STREAM_NOTIFICATION)
         set(value) { prefs.edit().putInt("system-audio-stream", value).apply() }
 
+    // Whether audio plays on the streams above or as car audio usages; see AudioRoutingPolicy. AUTO
+    // is the stored zero value and means streams on anything but an Android Automotive OS car, so an
+    // unset preference keeps the behaviour every existing install has.
+    var audioRouting: AudioRoutingPolicy.Mode
+        get() = AudioRoutingPolicy.Mode.fromInt(
+            prefs.getInt("audio-routing", AudioRoutingPolicy.Mode.AUTO.value)
+        )
+        set(value) { prefs.edit().putInt("audio-routing", value.value).apply() }
+
+    /** True on an Android Automotive OS car: a device that declares FEATURE_AUTOMOTIVE. */
+    val isAutomotiveDevice: Boolean
+        get() = try {
+            context.packageManager.hasSystemFeature(AudioRoutingPolicy.FEATURE_AUTOMOTIVE)
+        } catch (e: Exception) {
+            false
+        }
+
+    /** Whether the saved [audioRouting] means car audio usages on this device. */
+    val usesCarAudioUsages: Boolean
+        get() = AudioRoutingPolicy.usesCarUsages(audioRouting, isAutomotiveDevice, Build.VERSION.SDK_INT)
+
     var micInputSource: Int
         get() = prefs.getInt("mic-input-source", 0) // Default: DEFAULT
         set(value) { prefs.edit().putInt("mic-input-source", value).apply() }
@@ -2290,7 +2336,8 @@ class Settings(private val context: Context) {
         SCREEN_BRIGHTNESS(5),
         CAR_SIGNAL(6),
         LOCATION(7),
-        SYSTEM(8);
+        SYSTEM(8),
+        SYSTEM_SIGNAL(9);
 
         companion object {
             private val map = NightMode.values().associateBy(NightMode::value)
@@ -2435,6 +2482,7 @@ class Settings(private val context: Context) {
         const val KEY_LOG_LEVEL = "log-level"
         const val KEY_ALLOW_EXTERNAL_CONFIGURATION = "allow-external-configuration"
         const val KEY_NAVIGATION_UPDATE_SHARE_PACKAGES = "navigation-update-share-packages"
+        const val KEY_CARPLAY_NETWORK_PASSWORD = "carplay-network-password"
         const val KEY_LOG_SOURCE = "log-source"
         const val KEY_LOG_LOCATION = "log-location"
         /** Persist whether log capture should be active across restarts. */
@@ -2536,6 +2584,26 @@ class Settings(private val context: Context) {
             } else {
                 context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             }
+
+        private const val KEY_PHONE_ON_GROUP_MARK = "phone-on-wifi-direct-group"
+
+        /** See [com.andrerinas.openheadunit.app.FrameworkRestartWatch]. */
+        fun getPhoneOnGroupMark(context: Context): String? = try {
+            bootPrefs(context).getString(KEY_PHONE_ON_GROUP_MARK, null)
+        } catch (e: Exception) {
+            AppLog.d("Settings: Could not read the WiFi Direct group mark: ${e.message}")
+            null
+        }
+
+        /** Committed, not applied: the system can die half a second after the phone gets the group. */
+        @android.annotation.SuppressLint("ApplySharedPref")
+        fun setPhoneOnGroupMark(context: Context, mark: String?) {
+            try {
+                bootPrefs(context).edit().putString(KEY_PHONE_ON_GROUP_MARK, mark).commit()
+            } catch (e: Exception) {
+                AppLog.d("Settings: Could not store the WiFi Direct group mark: ${e.message}")
+            }
+        }
 
         /** Consecutive boot-started runs that did not last. See `aap/BootLoopPolicy`. */
         fun getBootLoopStrikes(context: Context): Int = try {
@@ -3083,7 +3151,11 @@ class Settings(private val context: Context) {
     // means something different in every one of its five values. A wireless mode that reuses
     // another mode's selector is how the two call sites of the old usesWifiDirect() drifted apart.
     var nativeApStrategy: NativeStrategy
-        get() = NativeStrategy.byIdOrDefault(prefs.getInt("native-ap-transport", -1))
+        get() = if (prefs.contains("native-ap-transport")) {
+            NativeStrategy.byIdOrDefault(prefs.getInt("native-ap-transport", -1))
+        } else {
+            LocalHotspotPolicy.defaultTransport(Build.BOARD, Build.VERSION.SDK_INT)
+        }
         set(value) = prefs.edit().putInt("native-ap-transport", value.id).apply()
 
     var nativeDriverSelectionMode: NativeDriverSelectionPolicy.Mode
@@ -3192,6 +3264,11 @@ class Settings(private val context: Context) {
     var connectionIssueWifiDirectStuckAtEpochMs: Long
         get() = prefs.getLong("connection-issue-p2p-stuck", 0L)
         set(value) = prefs.edit().putLong("connection-issue-p2p-stuck", value).apply()
+
+    /** Android on this unit restarted while a phone was on our WiFi Direct group. */
+    var connectionIssueWifiDirectRestartsUnitAtEpochMs: Long
+        get() = prefs.getLong("connection-issue-p2p-restarts-unit", 0L)
+        set(value) = prefs.edit().putLong("connection-issue-p2p-restarts-unit", value).apply()
 
     /** This unit's WiFi was off and this Android would not let the app switch it on. */
     var connectionIssueWifiRadioOffAtEpochMs: Long

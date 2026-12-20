@@ -121,7 +121,8 @@ object SettingsBackupManager {
         "device-specific-head-unit-model" to ValueType.STRING,
         "device-specific-pause-projection-on-reverse" to ValueType.BOOLEAN,
         "device-specific-lynk-co-wifi-ipcp" to ValueType.BOOLEAN,
-        "device-specific-topway-audio-handback" to ValueType.BOOLEAN,
+        "device-specific-tengshi-audio-handback" to ValueType.BOOLEAN,
+        "device-specific-tengshi-pause-projection-on-reverse" to ValueType.BOOLEAN,
         "wifi-scan-enabled" to ValueType.BOOLEAN,
         "wifi-scan-fyt-auto-start" to ValueType.BOOLEAN,
         "allow-devices" to ValueType.STRING_SET,
@@ -176,6 +177,7 @@ object SettingsBackupManager {
         "view-mode" to ValueType.INT,
         Settings.KEY_SCREEN_ORIENTATION to ValueType.INT,
         "dpi-pixel-density" to ValueType.INT,
+        "carplay-dpi" to ValueType.INT,
         "dpi-auto-layout" to ValueType.STRING,
         "display-size-preset" to ValueType.STRING,
         "pixel-aspect-ratio-e4" to ValueType.INT,
@@ -225,6 +227,9 @@ object SettingsBackupManager {
         "media-audio-stream" to ValueType.INT,
         "guidance-audio-stream" to ValueType.INT,
         "system-audio-stream" to ValueType.INT,
+        // Enum-backed: read through AudioRoutingPolicy.Mode.fromInt, which falls back to AUTO for
+        // anything out of range.
+        "audio-routing" to ValueType.INT,
         "use-head-unit-microphone" to ValueType.BOOLEAN,
         "mic-input-source" to ValueType.INT,
         "audio-latency-multiplier" to ValueType.INT,
@@ -253,6 +258,8 @@ object SettingsBackupManager {
         "usb-wireless-dongle" to ValueType.BOOLEAN,
         "carplay-box-enabled" to ValueType.BOOLEAN,
         "carplay-native-enabled" to ValueType.BOOLEAN,
+        "carplay-wireless-link" to ValueType.INT,
+        "carplay-network-ssid" to ValueType.STRING,
         "reopen-on-reconnection" to ValueType.BOOLEAN,
         "auto-connect-priority-order" to ValueType.STRING,
         "auto-start-bt-macs" to ValueType.STRING_SET,
@@ -350,7 +357,9 @@ object SettingsBackupManager {
      * configuration is on may name an app, least of all itself.
      */
     internal val resetOnlyKeys = setOf(
-        Settings.KEY_NAVIGATION_UPDATE_SHARE_PACKAGES
+        Settings.KEY_NAVIGATION_UPDATE_SHARE_PACKAGES,
+        // A router password must not reach the export file in Downloads.
+        Settings.KEY_CARPLAY_NETWORK_PASSWORD,
     )
 
     private val wifiScanBackupKeys = mapOf(
@@ -365,6 +374,7 @@ object SettingsBackupManager {
         "gal-compatibility-mode",
         "fps-limit",
         "dpi-pixel-density",
+        "carplay-dpi",
         "dpi-auto-layout",
         "pixel-aspect-ratio-e4",
         "force-software-decoding",
@@ -379,6 +389,7 @@ object SettingsBackupManager {
         "media-audio-stream",
         "guidance-audio-stream",
         "system-audio-stream",
+        "audio-routing",
         "use-aac-audio",
         "attach_hw_dsp_equalizer",
         "audio-latency-multiplier",
@@ -400,7 +411,8 @@ object SettingsBackupManager {
         "device-specific-head-unit-model",
         "device-specific-pause-projection-on-reverse",
         "device-specific-lynk-co-wifi-ipcp",
-        "device-specific-topway-audio-handback",
+        "device-specific-tengshi-audio-handback",
+        "device-specific-tengshi-pause-projection-on-reverse",
         "wifi-scan-enabled",
         "wifi-scan-fyt-auto-start"
     )
