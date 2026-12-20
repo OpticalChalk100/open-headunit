@@ -36,17 +36,29 @@ class MediaKeyIntent(event: KeyEvent): Intent(action) {
     }
 }
 
-class LocationUpdateIntent(location: Location): Intent(action) {
+class LocationUpdateIntent(location: Location, isResend: Boolean = false): Intent(action) {
     init {
         putExtra(LocationManager.KEY_LOCATION_CHANGED, location)
+        if (isResend) {
+            putExtra(EXTRA_IS_RESEND, true)
+        }
     }
 
     companion object {
         const val action = "${HeadUnit.packageName}.LOCATION_UPDATE"
+        const val EXTRA_IS_RESEND = "is_resend"
 
-        fun extractLocation(intent: Intent): Location {
-            return intent.getParcelableExtra(LocationManager.KEY_LOCATION_CHANGED)!!
+        fun extractLocation(intent: Intent): Location? {
+            return if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                intent.getParcelableExtra(LocationManager.KEY_LOCATION_CHANGED, Location::class.java)
+            } else {
+                @Suppress("DEPRECATION")
+                intent.getParcelableExtra(LocationManager.KEY_LOCATION_CHANGED)
+            }
         }
+
+        fun isResend(intent: Intent): Boolean =
+            intent.getBooleanExtra(EXTRA_IS_RESEND, false)
     }
 }
 

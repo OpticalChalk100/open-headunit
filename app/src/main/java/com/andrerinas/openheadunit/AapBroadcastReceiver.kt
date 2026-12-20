@@ -40,18 +40,24 @@ class AapBroadcastReceiver : BroadcastReceiver() {
 
         val component = App.provide(context)
         if (intent.action == LocationUpdateIntent.action) {
-            val location = LocationUpdateIntent.extractLocation(intent)
+            val location = LocationUpdateIntent.extractLocation(intent) ?: return
+            val isResend = LocationUpdateIntent.isResend(intent)
 
-            // Feed the single source of truth for geofence / night-by-area evaluation.
-            com.andrerinas.openheadunit.location.LocationHolder.update(location)
+            // Feed the single source of truth only for real fixes; resends keep AA alive without
+            // mutating LocationHolder freshness or rewriting stored coordinates.
+            if (!isResend) {
+                com.andrerinas.openheadunit.location.LocationHolder.update(location)
+            }
 
             if (LocationSourceAnnouncementPolicy.announcesLocation(
                     component.settings.useGpsForNavigation,
-                    component.commManager.isLoopbackSession)) {
+                    component.commManager.isLoopbackSession) &&
+                component.commManager.isSensorActive(
+                    com.andrerinas.openheadunit.aap.protocol.proto.Sensors.SensorType.LOCATION_VALUE)) {
                 component.commManager.send(LocationUpdateEvent(location))
             }
 
-            if (location.latitude != 0.0 && location.longitude != 0.0) {
+            if (!isResend && (location.latitude != 0.0 || location.longitude != 0.0)) {
                 // Only after a real move: each write rewrites the whole preferences file, and a
                 // fix arrives every second. See LastKnownLocationStorePolicy.
                 val stored = component.settings.lastKnownLocation

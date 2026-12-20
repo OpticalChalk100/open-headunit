@@ -1455,11 +1455,18 @@ class AapService : Service() {
         // Handle immediate WiFi auto-start check (e.g. if already connected on boot/wake)
         WifiAutoStartReceiver.checkAndStart(this)
 
-        // Pre-warm the head unit's own GPS so a fresh fix is ready before Android Auto queries LOCATION.
-        if (settings.useGpsForNavigation) {
+        // Pre-warm the head unit's own GPS only after credential storage unlocks so Direct Boot
+        // never triggers CE preference reads before unlock.
+        val userUnlocked = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            (getSystemService(Context.USER_SERVICE) as? android.os.UserManager)?.isUserUnlocked ?: true
+        } else {
+            true
+        }
+        if (userUnlocked && settings.useGpsForNavigation) {
             try {
                 startService(GpsLocationService.intent(this))
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                AppLog.w("AapService: failed to pre-warm GpsLocationService: ${e.message}")
             }
         }
 
@@ -1933,7 +1940,11 @@ class AapService : Service() {
 
         // Start GpsLocationService and NightModeManager sensor tracking
         AppLog.i("AapService: Starting GpsLocationService and NightModeManager since connection is established")
-        startService(GpsLocationService.intent(this))
+        try {
+            startService(GpsLocationService.intent(this))
+        } catch (e: Exception) {
+            AppLog.w("AapService: failed to start GpsLocationService: ${e.message}")
+        }
         nightModeManager?.start()
 
         serviceScope.launch { commManager.startHandshake() }
@@ -3918,7 +3929,7 @@ class AapService : Service() {
         keyLearnTrack = null
         closeRetainedHct()
         endHandsFreeHold("the app stopped")
-        callControl?.shutdown()
+        callControl?.shutdown(awaitFinishMs = if (killProcessOnDestroy) 300L else 0L)
         callControl = null
         AppLog.i("AapService destroying... (wakeLock held=${bootWakeLock?.isHeld == true})")
         FloatingButtonManager.removeOverlay(this)
@@ -3984,6 +3995,8 @@ class AapService : Service() {
 
         releaseWifiLock()
         unregisterNetworkMonitor()
+        // Tear down AA transport/listeners before stopping wireless group or GPS holders.
+        commManager.destroy()
         wifiLauncherManager.stop(WifiLauncherStopSequence.LAST, keepNativeGroup)
         destroyIsUserStop = false
         stopDummyVpn(DummyVpnPolicy.Reason.SERVICE_DESTROYED)
@@ -3998,9 +4011,11 @@ class AapService : Service() {
         mediaSession = null
         // No owner means queued capture must decline; retained claims already reject after shutdown.
         MicRecorder.foregroundClaim = null
-        commManager.destroy()
         nightModeManager?.stop()
-        stopService(GpsLocationService.intent(this))
+        try {
+            stopService(GpsLocationService.intent(this))
+        } catch (_: Exception) {}
+        LocationHolder.clear()
         try {
             unregisterReceiver(nightModeUpdateReceiver)
             unregisterReceiver(sensorRefreshReceiver)
@@ -4140,6 +4155,19 @@ class AapService : Service() {
     }
 
     private fun performCleanShutdown(broadcastFinish: Boolean) {
+        if (isDestroying || exitTeardownDone != null) {
+            destroyIsUserStop = true
+            if (broadcastFinish) {
+                sendBroadcast(Intent("com.andrerinas.openheadunit.ACTION_FINISH_ACTIVITIES").apply {
+                    setPackage(packageName)
+                })
+            }
+            stopForegroundForShutdown()
+            if (exitTeardownDone == null && !commManager.isConnected && !wifiLauncherManager.isActive) {
+                stopSelf()
+            }
+            return
+        }
         destroyIsUserStop = true
         if (broadcastFinish) {
             sendBroadcast(Intent("com.andrerinas.openheadunit.ACTION_FINISH_ACTIVITIES").apply {
@@ -4201,6 +4229,11 @@ class AapService : Service() {
             AppLog.i("Stop action received. Broadcasting finish request to activities.")
             performCleanShutdown(broadcastFinish = true)
             return START_NOT_STICKY
+        }
+
+        if (isDestroying) {
+            AppLog.i("AapService: ignoring start command (${intent?.action}) during shutdown wait")
+            return START_STICKY
         }
 
         // Route MEDIA_BUTTON intents to the active MediaSession.
@@ -4289,7 +4322,7 @@ class AapService : Service() {
                     usbLauncherManager.stopForUser()
                     commManager.disconnect()
                     ConnectionStageTracker.clear()
-                    return START_NOT_STICKY
+                    return START_STICKY
                 }
                 AppLog.i("AapService: the status pill's X stopped the wireless bring-up. It stays " +
                     "down until the WiFi button or a wireless setting asks for it.")
@@ -4315,7 +4348,7 @@ class AapService : Service() {
             ACTION_NATIVE_AA_POKE        -> {
                 val byCommand = intent?.getBooleanExtra(EXTRA_BY_COMMAND, false) == true
                 val mac = if (byCommand) commandPokeTarget(intent) else intent?.getStringExtra(EXTRA_MAC)
-                if (byCommand && mac == null) return START_NOT_STICKY
+                if (byCommand && mac == null) return START_STICKY
                 if (mac != null) {
                     AppLog.i("AapService: Received manual Native-AA poke request for $mac")
                     // [FIX] Reset exit flags so the subsequent connection is accepted
@@ -4448,7 +4481,7 @@ class AapService : Service() {
             ACTION_NATIVE_AA_SWITCH_DEVICE -> {
                 if (ExternalBtTransportPolicy.usesExternalModule(NativeAaHandshakeManager.transportRoute(this))) {
                     AppLog.w("AapService: ignoring Android Bluetooth driver switch on the external-module route")
-                    return START_NOT_STICKY
+                    return START_STICKY
                 }
                 val targetMac = intent?.getStringExtra(EXTRA_MAC)
                 AppLog.i("AapService: ACTION_NATIVE_AA_SWITCH_DEVICE received (targetMac=$targetMac)")
@@ -4650,7 +4683,7 @@ class AapService : Service() {
                 }
             }
         }
-        return START_NOT_STICKY
+        return START_STICKY
     }
 
     /**
@@ -5018,7 +5051,7 @@ class AapService : Service() {
         private const val BOOT_START_NOTIFICATION_ID = 42
         private const val BOOT_LAUNCH_SOURCE = "Boot auto-start"
         private const val BOOT_LOOP_NOTIFICATION_ID = 43
-        private const val PROJECTION_LAUNCH_NOTIFICATION_ID = 43
+        private const val PROJECTION_LAUNCH_NOTIFICATION_ID = 44
 
         // Service action strings used with startService() and sendBroadcast()
         const val EXTRA_SELF_MODE_VPN = "self_mode_needs_dummy_vpn"

@@ -23,11 +23,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
           cache: gradle
 
       - name: Set up Android SDK
@@ -38,6 +38,27 @@ jobs:
       - name: Install required SDK packages
         run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
+      - name: Install pinned NDK and CMake
+        run: |
+          for attempt in 1 2 3; do
+            sdkmanager "ndk;29.0.14206865" "cmake;3.22.1" && exit 0
+            echo "sdkmanager attempt $attempt failed; retrying in 15s..." >&2
+            sleep 15
+          done
+          echo "sdkmanager failed after 3 attempts" >&2
+          exit 1
+
+      - name: Restore fixed debug keystore (if configured)
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            printf '%s' "$DEBUG_KEYSTORE_B64" | tr -d '\r\n ' | base64 -d > keystore.jkc
+            echo "Restored fixed debug keystore from secret to keystore.jkc."
+          else
+            echo "No DEBUG_KEYSTORE_B64 secret set; Gradle will use the default debug keystore."
+          fi
+
       - name: Grant execute permission for gradlew
         run: chmod +x ./gradlew
 
@@ -45,6 +66,7 @@ jobs:
         run: ./gradlew :app:assembleGithubDebug --no-daemon --stacktrace
 
       - name: Upload debug APK
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: open-headunit-github-debug

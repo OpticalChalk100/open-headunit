@@ -243,6 +243,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
     private var isFinishReceiverRegistered = false
     private var isKeyEventReceiverRegistered = false
     private var isSettingsReceiverRegistered = false
+    private var projectionToken = 0L
 
     /**
      * Asks for video while the surface the decoder holds has never shown a picture.
@@ -1216,6 +1217,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        projectionToken = ++currentProjectionToken
         ReverseCameraHold.process.noteStart(SystemClock.elapsedRealtime())
         applyShowOverLockScreen()
         applyTurnScreenOn(intent)
@@ -1464,7 +1466,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
         setupCustomLoadingScreen()
 
         findViewById<Button>(R.id.disconnect_button)?.setOnClickListener {
-            requestProjectionExit()
+            requestProjectionStop()
             finish()
         }
 
@@ -3330,9 +3332,12 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
         dismissAuxDisplay()
         autoStartOfferTimer?.cancel()
         autoStartOfferTimer = null
-        HeadUnitScreenConfig.onMarginsDiverged = null
-        HeadUnitScreenConfig.onFallbackAdopted = null
-        HeadUnitScreenConfig.clearAnnouncedMargins()
+        val isCurrentProjection = projectionToken == currentProjectionToken
+        if (isCurrentProjection) {
+            HeadUnitScreenConfig.onMarginsDiverged = null
+            HeadUnitScreenConfig.onFallbackAdopted = null
+            HeadUnitScreenConfig.clearAnnouncedMargins()
+        }
         closeCallRaiseEpisode("the projection is going away")
         unregisterAudioModeListener()
         if (isFinishReceiverRegistered) {
@@ -3350,6 +3355,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
             isLockStateReceiverRegistered = false
         }
         relockHandler.removeCallbacksAndMessages(null)
+        exitDialog?.dismiss()
         exitDialog = null
         // Defensive cleanup: if the activity is destroyed while the loading
         // overlay is still up (early connection failure, system kill,
@@ -3360,7 +3366,10 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
         performanceOverlay.release()
         AppLog.i("AapProjectionActivity.onDestroy called. isFinishing=$isFinishing")
         if (isFinishing) ProjectionRaiseGate.noteGone("AapProjectionActivity")
-        App.isPiPActive = false
+        if (isCurrentProjection) {
+            App.isPiPActive = false
+            videoDecoder.onFirstFrameListener = null
+        }
         // On a singleTask relaunch the new instance's onCreate runs before this old instance's
         // onDestroy, so it has already registered its own view callback and decoder listeners.
         // Deregister only what still belongs to this instance, or the teardown of the old
@@ -3375,6 +3384,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
     }
 
     companion object {
+        @Volatile private var currentProjectionToken = 0L
         /** Long enough for a surface callback to arrive first on a return, short enough to beat the stall window. */
         private const val RETURN_REARM_DELAY_MS = 300L
         /** Shortest gap between two "Locked" hints. */

@@ -1,9 +1,14 @@
 package com.andrerinas.openheadunit.connection.carplaybox
 
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ActivityInfo
+import android.os.Build
 import android.os.Bundle
+import androidx.core.content.ContextCompat
+import com.andrerinas.openheadunit.main.ExitActionPolicy
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.Surface
@@ -36,6 +41,21 @@ class CarPlayBoxActivity : SurfaceActivity(), IProjectionView.Callbacks {
     private lateinit var container: FrameLayout
     private lateinit var projectionView: ProjectionView
     private var ownedSurface: Surface? = null
+    private var isFinishReceiverRegistered = false
+
+    private val finishReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == "com.andrerinas.openheadunit.ACTION_FINISH_ACTIVITIES") {
+                AppLog.i("CarPlayBoxActivity: Received finish request. Closing.")
+                if (ExitActionPolicy.removeFromRecents(settings.exitStopsEverything) &&
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    finishAndRemoveTask()
+                } else {
+                    finish()
+                }
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -57,6 +77,12 @@ class CarPlayBoxActivity : SurfaceActivity(), IProjectionView.Callbacks {
             finish()
             return
         }
+        ContextCompat.registerReceiver(
+            this, finishReceiver,
+            IntentFilter("com.andrerinas.openheadunit.ACTION_FINISH_ACTIVITIES"),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+        isFinishReceiverRegistered = true
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -188,6 +214,10 @@ class CarPlayBoxActivity : SurfaceActivity(), IProjectionView.Callbacks {
     }
 
     override fun onDestroy() {
+        if (isFinishReceiverRegistered) {
+            runCatching { unregisterReceiver(finishReceiver) }
+            isFinishReceiverRegistered = false
+        }
         ownedSurface?.let { videoDecoder.detachSurfaceIfCurrent(it, DecoderStopPolicy.REASON_SURFACE_DESTROYED) }
         ownedSurface = null
         projectionView.removeCallback(this)

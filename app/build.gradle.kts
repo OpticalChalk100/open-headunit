@@ -136,10 +136,13 @@ android {
 
     signingConfigs {
         getByName("debug") {
-            storeFile = file("../keystore.jkc")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
+            val fixedKeystore = rootProject.file("keystore.jkc")
+            if (fixedKeystore.exists()) {
+                storeFile = fixedKeystore
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
         }
         create("release") {
             val defaultStoreFile = when {

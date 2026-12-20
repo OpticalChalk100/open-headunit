@@ -73,6 +73,7 @@ class AppThemeManager(
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             if (intent.action == LocationUpdateIntent.action) {
+                if (LocationUpdateIntent.isResend(intent)) return
                 val oldLux = currentLux
                 val oldBright = currentBrightness
                 nightModeCalculator = NightMode(settings, true)

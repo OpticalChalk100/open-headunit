@@ -39,6 +39,21 @@ class SettingsActivity : BaseActivity() {
         }
     }
 
+    private var isFinishReceiverRegistered = false
+    private val finishReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == "com.andrerinas.openheadunit.ACTION_FINISH_ACTIVITIES") {
+                AppLog.i("SettingsActivity: Received finish request. Closing.")
+                if (ExitActionPolicy.removeFromRecents(Settings(context).exitStopsEverything) &&
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    finishAndRemoveTask()
+                } else {
+                    finish()
+                }
+            }
+        }
+    }
+
     internal fun onExternalSetupExit(action: String?, reason: String?) {
         if (action != Intent.ACTION_SCREEN_OFF &&
             !(action == Intent.ACTION_CLOSE_SYSTEM_DIALOGS && reason in setOf("homekey", "recentapps"))) return
@@ -111,6 +126,12 @@ class SettingsActivity : BaseActivity() {
             addAction(Intent.ACTION_CLOSE_SYSTEM_DIALOGS)
             addAction(Intent.ACTION_SCREEN_OFF)
         }, ContextCompat.RECEIVER_NOT_EXPORTED)
+        ContextCompat.registerReceiver(
+            this, finishReceiver,
+            IntentFilter("com.andrerinas.openheadunit.ACTION_FINISH_ACTIVITIES"),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+        isFinishReceiverRegistered = true
         externalSetupPending = savedInstanceState?.getBoolean(KEY_EXTERNAL_SETUP, false) ?: false
         externalSetupGeneration = savedInstanceState?.getLong(KEY_EXTERNAL_SETUP_GENERATION, 0L) ?: 0L
         nextSetupGeneration = maxOf(nextSetupGeneration, externalSetupGeneration)
@@ -232,6 +253,10 @@ class SettingsActivity : BaseActivity() {
 
     override fun onDestroy() {
         unregisterReceiver(setupExitReceiver)
+        if (isFinishReceiverRegistered) {
+            runCatching { unregisterReceiver(finishReceiver) }
+            isFinishReceiverRegistered = false
+        }
         // A task removed during external setup must not leave a process-wide pause behind.
         // A configuration replacement inherits the hold; an older instance cannot release a
         // newer SettingsActivity's hold when more than one setup entry point was opened.

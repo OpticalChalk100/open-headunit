@@ -108,8 +108,11 @@ class CallControl(
     }
 
     /** Call after the last [end]. Tasks already queued still run. */
-    fun shutdown() {
+    fun shutdown(awaitFinishMs: Long = 0L) {
         runCatching { worker.shutdown() }
+        if (awaitFinishMs > 0L) {
+            runCatching { worker.awaitTermination(awaitFinishMs, TimeUnit.MILLISECONDS) }
+        }
     }
 
     private fun current(gen: Int) = synchronized(lock) { begun && gen == generation }

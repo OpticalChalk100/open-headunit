@@ -3,9 +3,12 @@ package com.andrerinas.openheadunit.location
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
-import androidx.core.content.PermissionChecker
+import android.os.Build
+import android.os.SystemClock
+import androidx.core.content.ContextCompat
 
 /**
  * Process-wide, single source of truth for the device's most recent live GPS location.
@@ -29,18 +32,51 @@ object LocationHolder {
     @Volatile
     private var lastFix: Location? = null
 
-    /** Feed a fresh GPS fix. Keeps the newest by timestamp. Non-GPS providers are ignored. */
+    private fun isGpsSource(location: Location): Boolean {
+        val provider = location.provider ?: return true
+        return provider != LocationManager.NETWORK_PROVIDER &&
+            provider != LocationManager.PASSIVE_PROVIDER &&
+            provider != "fused"
+    }
+
+    private fun isNewerFix(candidate: Location, previous: Location): Boolean {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
+            val candNanos = candidate.elapsedRealtimeNanos
+            val prevNanos = previous.elapsedRealtimeNanos
+            if (candNanos > 0L && prevNanos > 0L) {
+                return candNanos >= prevNanos
+            }
+        }
+        return candidate.time >= previous.time
+    }
+
+    private fun isWithinMaxAge(location: Location, maxAgeMs: Long): Boolean {
+        if (maxAgeMs <= 0L) return true
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1 && location.elapsedRealtimeNanos > 0L) {
+            val monotonicAgeMs = (SystemClock.elapsedRealtimeNanos() - location.elapsedRealtimeNanos) / 1_000_000L
+            if (monotonicAgeMs >= 0L) {
+                return monotonicAgeMs <= maxAgeMs
+            }
+        }
+        // <= rather than in 0..: system clocks on these units routinely lag GPS time, which makes
+        // a live fix look future-dated. A negative age means clock skew, not staleness.
+        return System.currentTimeMillis() - location.time <= maxAgeMs
+    }
+
+    /** Feed a fresh GPS fix. Keeps the newest by monotonic clock/timestamp. Network/passive/fused are ignored. */
+    @Synchronized
     fun update(location: Location?) {
         if (location == null) return
         if (location.latitude == 0.0 && location.longitude == 0.0) return
-        if (location.provider != LocationManager.GPS_PROVIDER) return
+        if (!isGpsSource(location)) return
         val previous = lastFix
-        if (previous == null || location.time >= previous.time) {
+        if (previous == null || isNewerFix(location, previous)) {
             lastFix = location
         }
     }
 
     /** Drops any cached fix so a previously connected phone's location cannot leak into the next session. */
+    @Synchronized
     fun clear() {
         lastFix = null
     }
@@ -51,30 +87,27 @@ object LocationHolder {
      * return another phone's location.
      */
     fun currentLocation(context: Context? = null, maxAgeMs: Long = MAX_AGE_MS): Location? {
+        val cached = synchronized(this) { lastFix }?.takeIf { isGpsSource(it) }
         val newest = listOfNotNull(
-            lastFix,
+            cached,
             context?.let { bestEffortFix(it, listOf(LocationManager.GPS_PROVIDER)) }
         ).maxByOrNull { it.time } ?: return null
-        val age = System.currentTimeMillis() - newest.time
-        return if (age in 0..maxAgeMs) newest else newest.takeIf { maxAgeMs <= 0 }
+        return newest.takeIf { isWithinMaxAge(it, maxAgeMs) }
     }
 
     /**
-     * The freshest fix from this head unit's own GPS chip, within [maxAgeMs] - the only kind of
-     * fix that may be forwarded to the phone as the car's LOCATION sensor. A network- or
-     * passive-derived position must never travel under that label: on a unit whose GPS never
-     * locks it is often derived from the very hotspot or P2P group we created. Returns null when
-     * the GPS has produced nothing recent, which is the correct answer - the phone then keeps
-     * using its own location.
+     * The freshest fix from this head unit's own GPS chip (or an explicit external/mock GPS),
+     * within [maxAgeMs] - the only kind of fix that may be forwarded to the phone as the car's
+     * LOCATION sensor. Network, passive, and fused fixes are rejected so a phone's hotspot
+     * location is never forwarded back as the head unit's position.
      */
     fun currentGpsFix(context: Context, maxAgeMs: Long = MAX_AGE_MS): Location? {
+        val cached = synchronized(this) { lastFix }?.takeIf { isGpsSource(it) }
         val newest = listOfNotNull(
-            lastFix?.takeIf { it.provider == LocationManager.GPS_PROVIDER },
+            cached,
             bestEffortFix(context, listOf(LocationManager.GPS_PROVIDER))
         ).maxByOrNull { it.time } ?: return null
-        // <= rather than in 0..: system clocks on these units routinely lag GPS time, which makes
-        // a live fix look future-dated. A negative age means clock skew, not staleness.
-        return newest.takeIf { System.currentTimeMillis() - newest.time <= maxAgeMs }
+        return newest.takeIf { isWithinMaxAge(it, maxAgeMs) }
     }
 
     /**
@@ -83,8 +116,9 @@ object LocationHolder {
      * previously connected phone must never be used here.
      */
     fun geofenceFix(context: Context): Location? {
+        val cached = synchronized(this) { lastFix }?.takeIf { isGpsSource(it) }
         val newest = listOfNotNull(
-            lastFix,
+            cached,
             bestEffortFix(context, listOf(LocationManager.GPS_PROVIDER))
         ).maxByOrNull { it.time } ?: return null
         return newest
@@ -107,9 +141,9 @@ object LocationHolder {
 
     @SuppressLint("MissingPermission")
     private fun bestEffortFix(context: Context, providers: List<String>): Location? {
-        if (PermissionChecker.checkSelfPermission(
+        if (ContextCompat.checkSelfPermission(
                 context, Manifest.permission.ACCESS_FINE_LOCATION
-            ) != PermissionChecker.PERMISSION_GRANTED
+            ) != PackageManager.PERMISSION_GRANTED
         ) {
             return null
         }

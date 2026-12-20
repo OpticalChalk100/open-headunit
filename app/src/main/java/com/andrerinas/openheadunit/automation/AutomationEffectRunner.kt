@@ -75,14 +75,22 @@ object AutomationEffectRunner {
     }
 
     private fun startService(context: Context, effect: AutomationCommandPolicy.Effect.StartService) {
-        ContextCompat.startForegroundService(
-            context,
-            Intent(context, AapService::class.java).apply {
-                action = effect.action
-                effect.stringExtras.forEach { (k, v) -> putExtra(k, v) }
-                effect.flagExtras.forEach { (k, v) -> putExtra(k, v) }
-            }
-        )
+        if (effect.action == AapService.ACTION_STOP_SERVICE && AapService.instance == null) {
+            AppLog.i("Automation: ignoring stop command when AapService is not running")
+            return
+        }
+        try {
+            ContextCompat.startForegroundService(
+                context,
+                Intent(context, AapService::class.java).apply {
+                    action = effect.action
+                    effect.stringExtras.forEach { (k, v) -> putExtra(k, v) }
+                    effect.flagExtras.forEach { (k, v) -> putExtra(k, v) }
+                }
+            )
+        } catch (e: Exception) {
+            AppLog.w("Automation: failed to start AapService (${effect.action}): ${e.message}")
+        }
     }
 
     private fun setNightMode(context: Context, settings: Settings, mode: String) {
@@ -91,12 +99,16 @@ object AutomationEffectRunner {
             "night" -> Settings.NightMode.NIGHT
             else -> Settings.NightMode.AUTO
         }
-        ContextCompat.startForegroundService(
-            context,
-            Intent(context, AapService::class.java).apply {
-                action = AapService.ACTION_REQUEST_NIGHT_MODE_UPDATE
-            }
-        )
+        try {
+            ContextCompat.startForegroundService(
+                context,
+                Intent(context, AapService::class.java).apply {
+                    action = AapService.ACTION_REQUEST_NIGHT_MODE_UPDATE
+                }
+            )
+        } catch (e: Exception) {
+            AppLog.w("Automation: failed to trigger night mode update: ${e.message}")
+        }
     }
 
     private fun importSettings(

@@ -266,15 +266,7 @@ class MainActivity : BaseActivity() {
                     // back press at the root of the app should not finish the launcher.
                     return
                 } else if (System.currentTimeMillis() - lastBackPressTime < 2000) {
-                    serviceStartPending = false
-                    window.decorView.removeCallbacks(deferredServiceStart)
-                    if (AapService.instance != null) {
-                        val exitIntent = Intent(this@MainActivity, AapService::class.java).apply {
-                            action = AapService.ACTION_STOP_SERVICE
-                        }
-                        ContextCompat.startForegroundService(this@MainActivity, exitIntent)
-                    }
-                    finishAffinity()
+                    performUiExit(honorExitPolicy = true)
                 } else {
                     lastBackPressTime = System.currentTimeMillis()
                     ToastUtils.showToast(this@MainActivity, R.string.press_back_again_to_exit, Toast.LENGTH_SHORT, force = true)
@@ -282,9 +274,15 @@ class MainActivity : BaseActivity() {
             }
         })
 
+        val isExitLaunch = intent?.action == "com.andrerinas.openheadunit.ACTION_EXIT" ||
+            (intent?.action == Intent.ACTION_VIEW &&
+                intent.data?.scheme == "headunit" &&
+                intent.data?.host == "exit")
         val launchSource = if (savedInstanceState == null) intent?.getStringExtra(EXTRA_LAUNCH_SOURCE) else null
 
-        if (ServiceStartPolicy.waitsForFirstFrame(launchSource, AapService.instance != null)) {
+        if (isExitLaunch) {
+            serviceStartPending = false
+        } else if (ServiceStartPolicy.waitsForFirstFrame(launchSource, AapService.instance != null)) {
             armDeferredServiceStart()
         } else {
             startPlainService()
@@ -319,6 +317,12 @@ class MainActivity : BaseActivity() {
             ContextCompat.RECEIVER_NOT_EXPORTED
         )
         isFinishReceiverRegistered = true
+        ContextCompat.registerReceiver(
+            this, recreateReceiver,
+            android.content.IntentFilter(ACTION_RECREATE_MAIN),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+        isRecreateReceiverRegistered = true
 
         // Wire cancel affordances. The pill's X stops the whole bring-up; the overlay's button
         // ends only the attempt it belongs to.
@@ -1082,14 +1086,38 @@ class MainActivity : BaseActivity() {
                 it.suspend()
             } catch (_: Exception) {}
         }
+    }
 
-        // Register recreate receiver so SettingsFragment can request MainActivity recreate
-        ContextCompat.registerReceiver(
-            this, recreateReceiver,
-            android.content.IntentFilter(ACTION_RECREATE_MAIN),
-            ContextCompat.RECEIVER_NOT_EXPORTED
-        )
-        isRecreateReceiverRegistered = true
+    private fun performUiExit(honorExitPolicy: Boolean) {
+        serviceStartPending = false
+        window.decorView.removeCallbacks(deferredServiceStart)
+        val appSettings = Settings(this)
+        val action = if (honorExitPolicy) {
+            ExitActionPolicy.homeExit(
+                appSettings.exitStopsEverything,
+                appSettings.autoStartOnBoot,
+                appSettings.autoStartOnScreenOn,
+                appSettings.effectiveAutoStartOnUsb && appSettings.reopenOnReconnection,
+            )
+        } else {
+            ExitActionPolicy.Action.STOP_SERVICE
+        }
+        if (AapService.instance != null) {
+            val serviceAction = if (action == ExitActionPolicy.Action.DISCONNECT) {
+                AapService.ACTION_DISCONNECT
+            } else {
+                AapService.ACTION_STOP_SERVICE
+            }
+            ContextCompat.startForegroundService(this, Intent(this, AapService::class.java).apply {
+                this.action = serviceAction
+            })
+        }
+        if (ExitActionPolicy.removeFromRecents(appSettings.exitStopsEverything) &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            finishAndRemoveTask()
+        } else {
+            finishAffinity()
+        }
     }
 
     private fun showSplashWithDelay(delayMs: Long) {
@@ -1248,12 +1276,7 @@ class MainActivity : BaseActivity() {
 
         if (intentAction == "com.andrerinas.openheadunit.ACTION_EXIT") {
             AppLog.i("MainActivity: Received exit action")
-            serviceStartPending = false
-            val exitIntent = Intent(this, AapService::class.java).apply {
-                this.action = AapService.ACTION_STOP_SERVICE
-            }
-            ContextCompat.startForegroundService(this, exitIntent)
-            finishAffinity()
+            performUiExit(honorExitPolicy = false)
             return
         }
 
@@ -1314,12 +1337,8 @@ class MainActivity : BaseActivity() {
                 ContextCompat.startForegroundService(this, stopIntent)
             } else if (intentData?.scheme == "headunit" && intentData.host == "exit") {
                 AppLog.i("Received full exit intent via deep link")
-                serviceStartPending = false
-                val exitIntent = Intent(this, AapService::class.java).apply {
-                    action = AapService.ACTION_STOP_SERVICE
-                }
-                ContextCompat.startForegroundService(this, exitIntent)
-                finishAffinity()
+                performUiExit(honorExitPolicy = false)
+                return
             }
         }
     }

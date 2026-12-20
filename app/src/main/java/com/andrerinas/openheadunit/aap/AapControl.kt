@@ -400,17 +400,14 @@ internal class AapControlSensor(
         }
 
         if (request.type == Sensors.SensorType.LOCATION &&
-            LocationSourceAnnouncementPolicy.announcesLocation(
-                settings.useGpsForNavigation,
-                App.provide(context).commManager.isLoopbackSession)) {
+            aapTransport.sensorSubscriptions.activeTypes().contains(Sensors.SensorType.LOCATION_VALUE)) {
             // The phone only accepts LOCATION events once this request has been answered, which
             // can land well after TransportStarted (CommManager's own post-handshake flush can
             // race this and lose). This is the actual earliest point sending can succeed.
             //
             // currentGpsFix, not currentLocation: only this head unit's own GPS may be sent as the
-            // car's position. A unit with no antenna attached passes every gate here and never
-            // locks, and the broader accessor would hand it a network fix to send instead.
-            val fix = LocationHolder.currentGpsFix(context)
+            // car's position, bounded to 120s so a stale parked fix is not injected as live.
+            val fix = LocationHolder.currentGpsFix(context, maxAgeMs = 120_000L)
             if (fix != null) {
                 val queued = aapTransport.send(LocationUpdateEvent(fix))
                 AppLog.i("LOCATION sensor requested. Sending current fix immediately. queued=$queued")

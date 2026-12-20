@@ -101,7 +101,13 @@ jobs:
           restore-keys: robolectric-
 
       - name: Run unit tests
-        run: ./gradlew :app:testGithubDebugUnitTest --stacktrace
+        run: |
+          for attempt in 1 2; do
+            ./gradlew :app:testGithubDebugUnitTest --stacktrace && exit 0
+            echo "Unit test attempt $attempt failed (retrying once in case of Robolectric Maven fetch flake)..." >&2
+            sleep 5
+          done
+          exit 1
 
       # Gradle populates the Kotlin compiler/runtime cache used by this host harness.
       # Explicit bash preserves a Python failure through tee, so this check fails too.

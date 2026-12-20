@@ -90,6 +90,7 @@ class NightModeManager(
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             if (intent.action == LocationUpdateIntent.action) {
+                if (LocationUpdateIntent.isResend(intent)) return
                 // Keep the sensor values when recreating the calculator
                 val oldLux = currentLux
                 val oldBright = currentBrightness

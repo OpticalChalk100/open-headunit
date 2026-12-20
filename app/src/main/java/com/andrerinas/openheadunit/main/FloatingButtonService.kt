@@ -66,7 +66,7 @@ class FloatingButtonService : Service() {
 
         mainHandler.removeCallbacksAndMessages(null)
         mainHandler.post { showOrUpdateOverlay() }
-        return START_STICKY
+        return START_NOT_STICKY
     }
 
     @SuppressLint("MissingPermission")

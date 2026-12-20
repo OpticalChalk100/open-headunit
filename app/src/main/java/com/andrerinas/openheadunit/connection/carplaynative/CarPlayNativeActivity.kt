@@ -3,6 +3,7 @@ package com.andrerinas.openheadunit.connection.carplaynative
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.view.KeyEvent
@@ -47,6 +48,21 @@ class CarPlayNativeActivity : SurfaceActivity(), IProjectionView.Callbacks {
     private var loadingOverlay: android.view.View? = null
     private var ownedSurface: Surface? = null
     private var isKeyEventReceiverRegistered = false
+    private var isFinishReceiverRegistered = false
+
+    private val finishReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == "com.andrerinas.openheadunit.ACTION_FINISH_ACTIVITIES") {
+                AppLog.i("CarPlayNativeActivity: Received finish request. Closing.")
+                if (ExitActionPolicy.removeFromRecents(settings.exitStopsEverything) &&
+                    android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+                    finishAndRemoveTask()
+                } else {
+                    finish()
+                }
+            }
+        }
+    }
 
     private val keyEventReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -99,6 +115,12 @@ class CarPlayNativeActivity : SurfaceActivity(), IProjectionView.Callbacks {
             finish()
             return
         }
+        ContextCompat.registerReceiver(
+            this, finishReceiver,
+            IntentFilter("com.andrerinas.openheadunit.ACTION_FINISH_ACTIVITIES"),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+        isFinishReceiverRegistered = true
         val initialSize = if (usingWireless) wireless?.videoSize?.value else wired?.videoSize?.value
         loadingOverlay?.visibility = if (initialSize == null) android.view.View.VISIBLE else android.view.View.GONE
 
@@ -234,7 +256,12 @@ class CarPlayNativeActivity : SurfaceActivity(), IProjectionView.Callbacks {
                                 action = AapService.ACTION_STOP_SERVICE
                             })
                         }
-                        finish()
+                        if (ExitActionPolicy.removeFromRecents(settings.exitStopsEverything) &&
+                            android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+                            finishAndRemoveTask()
+                        } else {
+                            finish()
+                        }
                     }
                     R.string.switch_driver -> {
                         val switchIntent = Intent(this, AapService::class.java).apply {
@@ -357,6 +384,10 @@ class CarPlayNativeActivity : SurfaceActivity(), IProjectionView.Callbacks {
     }
 
     override fun onDestroy() {
+        if (isFinishReceiverRegistered) {
+            runCatching { unregisterReceiver(finishReceiver) }
+            isFinishReceiverRegistered = false
+        }
         ownedSurface?.let { videoDecoder.detachSurfaceIfCurrent(it, DecoderStopPolicy.REASON_SURFACE_DESTROYED) }
         ownedSurface = null
         projectionView.removeCallback(this)

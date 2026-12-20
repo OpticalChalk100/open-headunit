@@ -15,7 +15,7 @@ class LocationUpdateEvent(location: Location)
             return Sensors.SensorBatch.newBuilder().also { batch ->
                 batch.addLocationData(
                     Sensors.SensorBatch.LocationData.newBuilder().apply {
-                        timestamp = location.time
+                        timestamp = location.time.coerceAtLeast(0L)
                         latitude = (location.latitude * 1E7).toInt()
                         longitude = (location.longitude * 1E7).toInt()
                         if (location.hasAltitude()) {
@@ -32,8 +32,8 @@ class LocationUpdateEvent(location: Location)
                         // channel that surfaces as a HandleException, which kills the session.
                         // A fix without a reported accuracy is rare but does happen, so declare
                         // it coarse rather than fail to build at all.
-                        accuracy = if (location.hasAccuracy()) {
-                            (location.accuracy * 1E3).toInt()
+                        accuracy = if (location.hasAccuracy() && !location.accuracy.isNaN()) {
+                            (location.accuracy * 1E3).toInt().coerceAtLeast(0)
                         } else {
                             UNKNOWN_ACCURACY_MM
                         }

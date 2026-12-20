@@ -24,10 +24,16 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Check & merge upstream updates
         id: sync
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_IDS: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -37,7 +43,7 @@ jobs:
           NEW_COMMITS=$(git rev-list --count HEAD..upstream/main)
           echo "new_commits=$NEW_COMMITS" >> "$GITHUB_OUTPUT"
 
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$NEW_COMMITS" -eq 0 ]; then
+          if [ "$EVENT_NAME" = "schedule" ] && [ "$NEW_COMMITS" -eq 0 ]; then
             echo "No new upstream commits. Skipping scheduled build."
             echo "should_build=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -49,23 +55,30 @@ jobs:
               git merge --abort || true
               echo "conflict=true" >> "$GITHUB_OUTPUT"
               echo "should_build=false" >> "$GITHUB_OUTPUT"
-              if [ -n "${{ secrets.TELEGRAM_BOT_TOKEN }}" ] && [ -n "${{ secrets.TELEGRAM_CHAT_ID }}" ]; then
-                curl -sS -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" \
-                  -d "chat_id=${{ secrets.TELEGRAM_CHAT_ID }}" \
-                  -d "text=⚠️ Open Headunit upstream updated ($NEW_COMMITS new commits), but auto-merge hit a conflict. Ask Antigravity to rebase & resolve it." >/dev/null || true
+              if [ -n "$BOT_TOKEN" ] && [ -n "$CHAT_IDS" ]; then
+                normalized_ids="$(printf '%s' "$CHAT_IDS" | tr ',\n\r' ' ')"
+                read -ra raw_ids <<< "$normalized_ids"
+                for raw_id in "${raw_ids[@]}"; do
+                  cid="$(printf '%s' "$raw_id" | sed -E 's/[?#].*$//; s#/$##; s#^https?://t\.me/c/([0-9]+)(/.*)?$#-100\1#; s#^t\.me/c/([0-9]+)(/.*)?$#-100\1#; s#^https?://t\.me/s/#@#; s#^t\.me/s/#@#; s#^https?://t\.me/#@#; s#^t\.me/#@#; s#/.*$##')"
+                  [ -z "$cid" ] && continue
+                  curl -sS -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+                    --data-urlencode "chat_id=${cid}" \
+                    --data-urlencode "text=⚠️ Open Headunit upstream updated ($NEW_COMMITS new commits), but auto-merge hit a conflict. Ask Antigravity to rebase & resolve it." >/dev/null || true
+                done
               fi
               exit 1
             fi
-            git push origin main
+            auth_b64="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth_b64}" push origin main
           fi
           echo "should_build=true" >> "$GITHUB_OUTPUT"
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         if: steps.sync.outputs.should_build == 'true'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
           cache: gradle
 
       - name: Set up Android SDK
@@ -78,17 +91,27 @@ jobs:
         if: steps.sync.outputs.should_build == 'true'
         run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
+      - name: Install pinned NDK and CMake
+        if: steps.sync.outputs.should_build == 'true'
+        run: |
+          for attempt in 1 2 3; do
+            sdkmanager "ndk;29.0.14206865" "cmake;3.22.1" && exit 0
+            echo "sdkmanager attempt $attempt failed; retrying in 15s..." >&2
+            sleep 15
+          done
+          echo "sdkmanager failed after 3 attempts" >&2
+          exit 1
+
       - name: Restore fixed debug keystore (if configured)
         if: steps.sync.outputs.should_build == 'true'
         env:
           DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
         run: |
           if [ -n "$DEBUG_KEYSTORE_B64" ]; then
-            mkdir -p ~/.android
-            printf '%s' "$DEBUG_KEYSTORE_B64" | tr -d '\r\n ' | base64 -d > ~/.android/debug.keystore
-            echo "Restored fixed debug keystore from secret."
+            printf '%s' "$DEBUG_KEYSTORE_B64" | tr -d '\r\n ' | base64 -d > keystore.jkc
+            echo "Restored fixed debug keystore from secret to keystore.jkc."
           else
-            echo "No DEBUG_KEYSTORE_B64 secret set; Gradle will generate a runner debug keystore."
+            echo "No DEBUG_KEYSTORE_B64 secret set; Gradle will use the default debug keystore."
           fi
 
       - name: Build patched APK
@@ -112,42 +135,56 @@ jobs:
       - name: Publish GitHub Release
         if: steps.sync.outputs.should_build == 'true'
         continue-on-error: true
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TARGET_BRANCH: ${{ github.ref_name }}
+          APK_PATH: ${{ env.apk_path }}
+          SHORT_SHA: ${{ env.short_sha }}
         run: |
           TAG="latest"
-          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload "$TAG" "${{ env.apk_path }}" --repo "${{ github.repository }}" --clobber
-            gh release edit "$TAG" --repo "${{ github.repository }}" \
-              --title "Open Headunit Clean-Exit (Latest: ${{ env.short_sha }})" \
-              --notes "Automated build from commit ${{ env.short_sha }} with clean-exit patch (stops AapService + removes notification on close/swipe)."
+          TITLE="Open Headunit Clean-Exit (Latest: ${SHORT_SHA})"
+          NOTES="Automated build from commit ${SHORT_SHA} with clean-exit & GPS fixes."
+          if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            while IFS= read -r asset; do
+              [ -z "$asset" ] && continue
+              echo "Deleting old asset: $asset"
+              gh release delete-asset "$TAG" "$asset" --repo "$GH_REPO" -y || true
+            done < <(gh release view "$TAG" --repo "$GH_REPO" --json assets --jq '.assets[] | select(.name | endswith(".apk")) | .name')
+            gh release upload "$TAG" "$APK_PATH" --repo "$GH_REPO" --clobber
+            gh release edit "$TAG" --repo "$GH_REPO" --title "$TITLE" --notes "$NOTES"
           else
-            gh release create "$TAG" "${{ env.apk_path }}" \
-              --repo "${{ github.repository }}" \
-              --target "${{ github.ref_name }}" \
-              --title "Open Headunit Clean-Exit (Latest: ${{ env.short_sha }})" \
-              --notes "Automated build from commit ${{ env.short_sha }} with clean-exit patch (stops AapService + removes notification on close/swipe)."
+            gh release create "$TAG" "$APK_PATH" \
+              --repo "$GH_REPO" \
+              --target "$TARGET_BRANCH" \
+              --title "$TITLE" \
+              --notes "$NOTES"
           fi
 
       - name: Send APK to Telegram (if configured)
         if: steps.sync.outputs.should_build == 'true'
+        shell: bash
         env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_IDS: ${{ secrets.TELEGRAM_CHAT_ID }}
+          APK_PATH: ${{ env.apk_path }}
+          APK_NAME: ${{ env.apk_name }}
+          SHORT_SHA: ${{ env.short_sha }}
         run: |
           if [ -z "$BOT_TOKEN" ] || [ -z "$CHAT_IDS" ]; then
             echo "TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set; skipping Telegram delivery."
             exit 0
           fi
-          if [ ! -f "${{ env.apk_path }}" ]; then
-            echo "APK file not found at ${{ env.apk_path }}"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "APK file not found at $APK_PATH"
             exit 1
           fi
           failed=0
           target_idx=0
-          # Normalize separators (commas, newlines, spaces) and support URLs like https://t.me/<channel>
           normalized_ids="$(printf '%s' "$CHAT_IDS" | tr ',\n\r' ' ')"
-          for raw_id in $normalized_ids; do
+          read -ra raw_ids <<< "$normalized_ids"
+          for raw_id in "${raw_ids[@]}"; do
             cid="$(printf '%s' "$raw_id" | sed -E 's/[?#].*$//; s#/$##; s#^https?://t\.me/c/([0-9]+)(/.*)?$#-100\1#; s#^t\.me/c/([0-9]+)(/.*)?$#-100\1#; s#^https?://t\.me/s/#@#; s#^t\.me/s/#@#; s#^https?://t\.me/#@#; s#^t\.me/#@#; s#/.*$##')"
             [ -z "$cid" ] && continue
             target_idx=$((target_idx + 1))
@@ -163,8 +200,8 @@ jobs:
             http_code="$(curl -sS --max-time 180 -o "$resp_file" -w "%{http_code}" \
               -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendDocument" \
               --form-string "chat_id=${cid}" \
-              -F "document=@${{ env.apk_path }}" \
-              --form-string "caption=✅ Open Headunit updated & built (${{ env.apk_name }} | ${{ env.short_sha }}). Tap to update/install!")" || curl_rc=$?
+              -F "document=@${APK_PATH}" \
+              --form-string "caption=✅ Open Headunit updated & built (${APK_NAME} | ${SHORT_SHA}). Tap to update/install!")" || curl_rc=$?
             echo "HTTP ${http_code:-curl_error_${curl_rc}}: $(cat "$resp_file")"
             if [ "$curl_rc" -ne 0 ] || [ "${http_code:-0}" != "200" ] || ! grep -q '"ok":true' "$resp_file"; then
               failed=1

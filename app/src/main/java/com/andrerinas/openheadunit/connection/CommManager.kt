@@ -288,6 +288,8 @@ class CommManager(
     // state changes must not reopen that decision while the same session is being retired.
     private var disconnectRequested = false
     private var connectionAttempt: Any? = null
+    private val killHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    @Volatile private var pendingKillRunnable: Runnable? = null
     // Guarded by transportLifecycleLock and reset for each physical connection attempt.
     private var physicalConnectionReached = false
     /** @Volatile: written on IO thread, read on Main and IO threads. */
@@ -1407,23 +1409,7 @@ class CommManager(
         _connectionState.value = ConnectionState.Disconnected(isClean, isUserExit = wasUserExit, wasLoopbackSession = isLoopbackSession, hadPhysicalConnection = physicalConnectionReached, settingsRetryOwner = save, endedAttempt = connectionAttempt,
             reachedSsl = endedSsl, endedBy = EndCausePolicy.ofTransportQuit(isClean, wasUserExit), transport = endedType)
         if (settings.killOnDisconnect) {
-            context.sendBroadcast(android.content.Intent("com.andrerinas.openheadunit.ACTION_FINISH_ACTIVITIES").apply {
-                setPackage(context.packageName)
-            })
-            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-                // Stop the foreground service first to remove the notification
-                val stopIntent = android.content.Intent(context, com.andrerinas.openheadunit.aap.AapService::class.java).apply {
-                    action = com.andrerinas.openheadunit.aap.AapService.ACTION_STOP_SERVICE
-                }
-                com.andrerinas.openheadunit.aap.AapService.killProcessOnDestroy = true
-                com.andrerinas.openheadunit.aap.AapService.destroyIsUserStop = wasUserExit
-                context.stopService(stopIntent)
-                // Finish all tasks (API 21+)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                    val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager
-                    activityManager.appTasks.forEach { it.finishAndRemoveTask() }
-                }
-            }, 500)
+            scheduleKillOnDisconnectExit(wasUserExit)
         }
     }
 
@@ -1647,6 +1633,10 @@ class CommManager(
             _transport?.send(sensor)
         }
     }
+
+    fun isSensorActive(sensorType: Int): Boolean =
+        _connectionState.value is ConnectionState.TransportStarted &&
+            (_transport?.sensorSubscriptions?.activeTypes()?.contains(sensorType) == true)
 
     /** Sends a raw [AapMessage] (e.g. touch event, video focus request) to the phone. */
     fun send(message: AapMessage) {
@@ -1879,24 +1869,41 @@ class CommManager(
             reachedSsl = endedSsl, endedBy = EndCausePolicy.ofDisconnect(isUserExit, endedBy), transport = endedType,
         )
         if (settings.killOnDisconnect && honorKillOnDisconnect) {
-            context.sendBroadcast(android.content.Intent("com.andrerinas.openheadunit.ACTION_FINISH_ACTIVITIES").apply {
-                setPackage(context.packageName)
-            })
-            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-                // Stop the foreground service first to remove the notification
-                val stopIntent = android.content.Intent(context, com.andrerinas.openheadunit.aap.AapService::class.java).apply {
-                    action = com.andrerinas.openheadunit.aap.AapService.ACTION_STOP_SERVICE
-                }
-                com.andrerinas.openheadunit.aap.AapService.killProcessOnDestroy = true
-                com.andrerinas.openheadunit.aap.AapService.destroyIsUserStop = isUserExit
-                context.stopService(stopIntent)
-                // Finish all tasks (API 21+)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                    val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager
-                    activityManager.appTasks.forEach { it.finishAndRemoveTask() }
-                }
-            }, 500)
+            scheduleKillOnDisconnectExit(isUserExit)
         }
+    }
+
+    private fun scheduleKillOnDisconnectExit(wasUserExit: Boolean) {
+        context.sendBroadcast(android.content.Intent("com.andrerinas.openheadunit.ACTION_FINISH_ACTIVITIES").apply {
+            setPackage(context.packageName)
+        })
+        val killAttempt = synchronized(transportLifecycleLock) { connectionAttempt }
+        pendingKillRunnable?.let { killHandler.removeCallbacks(it) }
+        val task = Runnable {
+            pendingKillRunnable = null
+            val sameAttempt = synchronized(transportLifecycleLock) { connectionAttempt === killAttempt }
+            if (!sameAttempt || isConnected) return@Runnable
+            val stopIntent = android.content.Intent(context, com.andrerinas.openheadunit.aap.AapService::class.java).apply {
+                action = com.andrerinas.openheadunit.aap.AapService.ACTION_STOP_SERVICE
+            }
+            com.andrerinas.openheadunit.aap.AapService.killProcessOnDestroy = true
+            com.andrerinas.openheadunit.aap.AapService.destroyIsUserStop = wasUserExit
+            if (com.andrerinas.openheadunit.aap.AapService.instance != null) {
+                try {
+                    androidx.core.content.ContextCompat.startForegroundService(context, stopIntent)
+                } catch (_: Exception) {
+                    runCatching { context.stopService(stopIntent) }
+                }
+            } else {
+                runCatching { context.stopService(stopIntent) }
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager
+                activityManager.appTasks.forEach { it.finishAndRemoveTask() }
+            }
+        }
+        pendingKillRunnable = task
+        killHandler.postDelayed(task, 500)
     }
 
     /**
@@ -2117,6 +2124,8 @@ class CommManager(
      * that scope, so leaving it cancelled would silence them all for the life of the process.
      */
     fun destroy() {
+        pendingKillRunnable?.let { killHandler.removeCallbacks(it) }
+        pendingKillRunnable = null
         doDisconnect()
         _scope.cancel()
         // Armed again for the next AapService. AppComponent hands out one CommManager per process,
