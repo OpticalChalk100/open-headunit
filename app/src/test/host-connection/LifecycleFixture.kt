@@ -28,8 +28,7 @@ private sealed class ConnectionState {
     object HandshakeComplete : ConnectionState()
     object TransportStarted : ConnectionState()
     class Error(val message: String) : ConnectionState() { override fun toString() = "Error(message=$message)" }
-    // PRODUCTION DISCONNECT
-    // PRODUCTION SCHEDULE_KILLED_STATE
+    // PRODUCTION DISCONNECTED_STATE
 
 }
 private object DummyVpnPolicy { enum class Reason { SELF_MODE_SESSION_LIVE } }
