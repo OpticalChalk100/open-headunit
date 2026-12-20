@@ -488,7 +488,9 @@ internal class ServiceDiscoveryResponse private constructor(proto: Control.Servi
         private fun announcedFrameRate(
             context: Context,
             settings: com.andrerinas.openheadunit.utils.Settings
-        ): Int = try {
+        ): Int = if (!settings.narrowBandProfileCap) {
+            settings.fpsLimit
+        } else try {
             val comm = App.provide(context).commManager
             NarrowBandProfilePolicy.cappedFrameRate(
                 fpsLimit = settings.fpsLimit,

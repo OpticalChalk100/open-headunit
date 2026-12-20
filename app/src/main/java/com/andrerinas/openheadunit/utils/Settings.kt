@@ -1471,7 +1471,7 @@ class Settings(private val context: Context) {
      * above say. On by default: measured on such a link, a full-rate stream carried no frame at all.
      */
     var narrowBandProfileCap: Boolean
-        get() = prefs.getBoolean("narrow-band-profile-cap", true)
+        get() = prefs.getBoolean("narrow-band-profile-cap", false)
         set(value) { prefs.edit().putBoolean("narrow-band-profile-cap", value).apply() }
 
     /** Which Android display the projection uses, by [DisplayTargetPolicy.Mode] ordinal. */
