@@ -56,6 +56,8 @@ class CommManager {
  private val transportLifecycleLock=Any()
  private var disconnectRequested=false
  private var connectionAttempt:Any?=null
+ private val killHandler=android.os.Handler(android.os.Looper.getMainLooper())
+ @Volatile private var pendingKillRunnable:Runnable?=null
  private var usbRecoveryOwner:Any=Any()
  fun recoveryOwner()=usbRecoveryOwner
  // Projection health storage is not part of the lifecycle under test.
@@ -131,12 +133,12 @@ for name in ['SettingsRestartRecovery.kt', 'SameEndpointConnectPolicy.kt', 'Conn
 (OUT/'EndCausePolicy.kt').write_text((base/'connection/EndCausePolicy.kt').read_text().replace('package com.andrerinas.openheadunit.connection', 'package lifecycle').replace('import com.andrerinas.openheadunit.connection.CommManager.EndCause\n', ''))
 (OUT/'FinalMessageDelivery.kt').write_text((base/'aap/FinalMessageDelivery.kt').read_text().replace('package com.andrerinas.openheadunit.aap', 'package lifecycle'))
 # These endpoint predicates must be the real ones when testing the terminal route snapshot.
-for declaration in ['val isWirelessSession:', 'val isLoopbackSession:']:
+for declaration in ['val isConnected:', 'val isWirelessSession:', 'val isLoopbackSession:']:
     start = comm.index(declaration)
     manager_head += comm[start:comm.index('\n\n', start)] + '\n'
 manager=manager_head+'\n'.join(extract(comm,n) for n in [
  'suspend fun startHandshake()', 'private inline fun withLiveTransport(', 'suspend fun startReading()',
- 'private fun reachedSsl()', 'private fun transportedQuited(', 'fun applyAudioSettings()', 'fun disconnect(', 'fun cancelPendingSettingsRestart()', 'internal fun rearmSnapshot()', 'private fun doDisconnect(',
+ 'private fun reachedSsl()', 'private fun transportedQuited(', 'fun applyAudioSettings()', 'fun disconnect(', 'private fun scheduleKillOnDisconnectExit(', 'fun cancelPendingSettingsRestart()', 'internal fun rearmSnapshot()', 'private fun doDisconnect(',
  'private suspend fun connectIp(', 'private suspend fun connectUsb(', 'fun disconnectForLinkLoss(', 'fun destroy()',
  'fun setProjectionVideoFocusSuppressed('
 ])+'\n}\n'
@@ -933,11 +935,12 @@ class Intent{
 }
 class Context{
  var usb=android.hardware.usb.UsbManager();val packageName="lifecycle";val broadcasts=mutableListOf<String?>();var stops=0
- fun sendBroadcast(i:Intent){broadcasts.add(i.action)};fun stopService(i:Intent):Boolean{stops++;return true}
+ fun sendBroadcast(i:Intent){broadcasts.add(i.action)};fun stopService(i:Intent):Boolean{stops++;return true};fun startService(i:Intent):Boolean{stops++;return true}
  fun getSystemService(s:String):Any=when(s){"usb"->usb;"audio"->AudioManager();else->android.app.ActivityManager()}
  companion object{const val ACTIVITY_SERVICE="activity";const val USB_SERVICE="usb"}
 }
 ''')
+(OUT/'CoreContent.kt').write_text('package androidx.core.content\nobject ContextCompat{fun startForegroundService(c:android.content.Context,i:android.content.Intent){c.startService(i)}}\n')
 (OUT/'App.kt').write_text('package android.app\nobject Application{const val AUDIO_SERVICE="audio"}\nclass ActivityManager{val appTasks=emptyList<AppTask>();class AppTask{fun finishAndRemoveTask(){}}}\n')
 (OUT/'OpenHeadunitApp.kt').write_text('''package com.andrerinas.openheadunit
 import android.content.Context
@@ -949,7 +952,7 @@ object App {
 }
 ''')
 (OUT/'Media.kt').write_text('package android.media\nclass AudioManager{fun interface OnAudioFocusChangeListener{fun onAudioFocusChange(i:Int)};companion object{const val STREAM_MUSIC=3;const val AUDIOFOCUS_GAIN=1}}\n')
-(OUT/'Service.kt').write_text('package com.andrerinas.openheadunit.aap\nclass AapService{companion object{const val ACTION_STOP_SERVICE="stop";var killProcessOnDestroy=false;var destroyIsUserStop=false}}\n')
+(OUT/'Service.kt').write_text('package com.andrerinas.openheadunit.aap\nclass AapService{companion object{const val ACTION_STOP_SERVICE="stop";var killProcessOnDestroy=false;var destroyIsUserStop=false;var instance:AapService?=null}}\n')
 (OUT/'Proto.kt').write_text(r'''package com.andrerinas.openheadunit.aap.protocol.proto
 object Control{
  enum class ByeByeReason{USER_SELECTION}
