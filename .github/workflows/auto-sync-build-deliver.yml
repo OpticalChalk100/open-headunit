@@ -119,10 +119,12 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew :app:assembleGithubDebug --no-daemon --stacktrace
-          APK=$(ls -1 app/build/outputs/apk/github/debug/*.apk | head -n 1)
-          echo "apk_path=$APK" >> "$GITHUB_ENV"
-          echo "apk_name=$(basename "$APK")" >> "$GITHUB_ENV"
-          echo "short_sha=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+          APK=$(find app/build/outputs/apk/github/debug -maxdepth 1 -name '*.apk' -print -quit)
+          {
+            echo "apk_path=$APK"
+            echo "apk_name=$(basename "$APK")"
+            echo "short_sha=$(git rev-parse --short HEAD)"
+          } >> "$GITHUB_ENV"
 
       - name: Upload APK workflow artifact
         if: steps.sync.outputs.should_build == 'true'
