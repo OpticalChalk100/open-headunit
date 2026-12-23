@@ -78,6 +78,8 @@ import com.andrerinas.openheadunit.location.LocationHolder
 import com.andrerinas.openheadunit.connection.usb.UsbAccessoryMode
 import com.andrerinas.openheadunit.connection.usb.UsbPermissionAskPolicy
 import com.andrerinas.openheadunit.connection.usb.UsbPermissionAsks
+import com.andrerinas.openheadunit.connection.usb.UsbSelectionPolicy
+import com.andrerinas.openheadunit.connection.usb.UsbUserAsk
 import com.andrerinas.openheadunit.connection.wifi.modes.helper.HelperStrategy
 import com.andrerinas.openheadunit.connection.wifi.WifiLauncherMode
 import com.andrerinas.openheadunit.connection.wifi.WirelessSelectionPolicy
@@ -416,14 +418,17 @@ class HomeFragment : Fragment() {
     /** The connection the first auto-connect method still to run will try, in the user's priority order. */
     private fun autoConnectTarget(appSettings: Settings): HomePrimaryPolicy.Connection? {
         if (autoConnectCancelled) return null
+        val usbRefused = UsbSelectionPolicy.refusesAutomatic(appSettings.showsUsb(), UsbUserAsk.ageMs())
         return appSettings.autoConnectPriorityOrder.firstNotNullOfOrNull { methodId ->
             when (methodId) {
                 Settings.AUTO_CONNECT_LAST_SESSION ->
-                    if (appSettings.autoConnectLastSession && !hasAttemptedAutoConnect) HomeUiHelper.lastConnection(appSettings) else null
+                    if (appSettings.autoConnectLastSession && !hasAttemptedAutoConnect) {
+                        HomeUiHelper.lastConnection(appSettings)?.takeUnless { it == HomePrimaryPolicy.Connection.USB && usbRefused }
+                    } else null
                 Settings.AUTO_CONNECT_SELF_MODE ->
                     if (appSettings.autoStartSelfMode && !hasAutoStarted) HomePrimaryPolicy.Connection.SELF else null
                 Settings.AUTO_CONNECT_SINGLE_USB ->
-                    if (appSettings.autoConnectSingleUsbDevice && !hasAttemptedSingleUsbAutoConnect) HomePrimaryPolicy.Connection.USB else null
+                    if (appSettings.autoConnectSingleUsbDevice && !hasAttemptedSingleUsbAutoConnect && !usbRefused) HomePrimaryPolicy.Connection.USB else null
                 else -> null
             }
         }
@@ -1810,6 +1815,10 @@ class HomeFragment : Fragment() {
                 }
             }
             Settings.CONNECTION_TYPE_USB -> {
+                if (UsbSelectionPolicy.refusesAutomatic(appSettings.showsUsb(), UsbUserAsk.ageMs())) {
+                    AppLog.i("Auto-connect: last USB session not resumed: ${UsbSelectionPolicy.SELECTION_REFUSAL}")
+                    return false
+                }
                 val lastUsbDevice = appSettings.lastConnectionUsbDevice
                 if (lastUsbDevice.isNotEmpty()) {
                     val usbManager = UsbDeviceCompat.usbManager(requireContext())
@@ -1850,6 +1859,11 @@ class HomeFragment : Fragment() {
         if (!appSettings.autoConnectSingleUsbDevice ||
             !appSettings.hasAcceptedDisclaimer ||
             commManager.isConnected) return false
+
+        if (UsbSelectionPolicy.refusesAutomatic(appSettings.showsUsb(), UsbUserAsk.ageMs())) {
+            AppLog.i("HomeFragment: single-USB auto-connect skipped: ${UsbSelectionPolicy.SELECTION_REFUSAL}")
+            return false
+        }
 
         AppLog.i("HomeFragment: Requesting single-USB auto-connect via AapService")
         ContextCompat.startForegroundService(ctx,
@@ -2215,7 +2229,9 @@ class HomeFragment : Fragment() {
 
                     val mode = appSettings.nativeDriverSelectionMode
                     val shouldShow = when {
-                        mode == NativeDriverSelectionPolicy.Mode.ALWAYS -> candidates.size >= 2
+                        mode == NativeDriverSelectionPolicy.Mode.ALWAYS -> NativeDriverSelectionPolicy.shouldShowSelector(
+                            mode, candidates.size, connectedMacs.size, knownCount, hasHistory
+                        )
                         carPlayWirelessEnabled -> connectedMacs.size > 1
                         else -> NativeDriverSelectionPolicy.shouldShowSelector(
                             mode = mode,
@@ -2776,7 +2792,9 @@ class HomeFragment : Fragment() {
         val hasHistory = knownCount > 0 || appSettings.lastConnectedNativeMac.isNotEmpty() || carPlayKnownMacs.isNotEmpty()
         val mode = appSettings.nativeDriverSelectionMode
         val shouldShow = when {
-            mode == NativeDriverSelectionPolicy.Mode.ALWAYS -> targetList.size >= 2
+            mode == NativeDriverSelectionPolicy.Mode.ALWAYS -> NativeDriverSelectionPolicy.shouldShowSelector(
+                mode, targetList.size, connectedMacs.size, knownCount, hasHistory
+            )
             carPlayWirelessEnabled -> connectedMacs.size > 1
             else -> NativeDriverSelectionPolicy.shouldShowSelector(
                 mode = mode,
@@ -2798,7 +2816,7 @@ class HomeFragment : Fragment() {
         }
 
         if (shouldShow) {
-            showNativeAaDeviceSelector(autoCountdown = true)
+            showNativeAaDeviceSelector(autoCountdown = NativeDriverSelectionPolicy.countsDown(mode))
             return true
         } else if (mode == NativeDriverSelectionPolicy.Mode.AUTO && autoTargetMac != null) {
             val targetDev = cands.deviceFor(autoTargetMac)

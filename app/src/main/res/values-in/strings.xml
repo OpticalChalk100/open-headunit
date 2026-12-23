@@ -16,7 +16,7 @@
 
     <!-- Connection mode selector -->
     <string name="connection_mode">Mode koneksi</string>
-    <string name="connection_mode_help">Memilih cara unit ini tersambung ke ponsel: USB, Wi-Fi, Mode Mandiri, atau campurannya. Layar utama dan setelan hanya menampilkan opsi untuk cara yang dipilih. Jika Wi-Fi tidak dipilih, aplikasi tidak memulai koneksi nirkabel di latar belakang.</string>
+    <string name="connection_mode_help">Memilih cara unit ini tersambung ke ponsel: USB, Wi-Fi, Mode Mandiri, atau campurannya. Layar utama dan setelan hanya menampilkan opsi untuk cara yang dipilih. Jika Wi-Fi tidak dipilih, aplikasi tidak memulai koneksi nirkabel di latar belakang. Jika USB tidak dipilih, aplikasi tidak menyambungkan ponsel yang dicolokkan secara otomatis. Adaptor nirkabel di port USB memerlukan USB yang dipilih.</string>
     <string name="connection_kind_usb_cable">Kabel USB (langsung)</string>
     <string name="connection_kind_usb_wireless_adapter">Adaptor nirkabel USB</string>
     <string name="connection_kind_wifi">Wi-Fi</string>
@@ -1738,9 +1738,9 @@
     <string name="native_driver_selection_mode_off">Dinonaktifkan</string>
     <string name="native_driver_selection_mode_auto">Otomatis</string>
     <string name="native_driver_selection_mode_always">Selalu Tanya</string>
-    <string name="native_driver_selection_help">Memilih kapan aplikasi bertanya ponsel mana yang dipakai. Dinonaktifkan: tidak pernah bertanya, dan tombol WiFi menyambung ke ponsel yang paling mungkin. Otomatis: bertanya hanya jika ada lebih dari satu ponsel yang dipasangkan. Jika satu ponsel tersambung lewat Bluetooth, atau hanya satu ponsel yang dikenal, ponsel itu dipakai. Selalu Tanya: bertanya setiap kali mulai jika ada lebih dari satu ponsel dipasangkan. Selama daftar terbuka, tidak ada ponsel yang tersambung sampai Anda memilih satu atau hitung mundur berakhir. Jika dua ponsel tersambung, yang paling mungkin adalah yang lebih tinggi di daftar ponsel.</string>
+    <string name="native_driver_selection_help">Memilih kapan aplikasi bertanya ponsel mana yang dipakai. Dinonaktifkan: tidak pernah bertanya, dan tombol WiFi menyambung ke ponsel yang paling mungkin. Otomatis: bertanya hanya jika ada lebih dari satu ponsel yang dipasangkan. Jika satu ponsel tersambung lewat Bluetooth, atau hanya satu ponsel yang dikenal, ponsel itu dipakai. Selalu Tanya: bertanya setiap kali mulai, bahkan jika hanya satu ponsel dipasangkan, dan menunggu pilihan Anda tanpa hitung mundur. Tidak ada ponsel yang tersambung sampai Anda memilih satu. Jika dua ponsel tersambung, yang paling mungkin adalah yang lebih tinggi di daftar ponsel.</string>
     <string name="native_driver_selection_timeout">Hitung Mundur Hubungkan Otomatis</string>
-    <string name="native_driver_selection_timeout_help">Saat daftar driver terbuka, daftar menghitung mundur lalu tersambung ke ponsel yang paling mungkin. Ini mengatur hitungan mundurnya, dari 3 hingga 30 detik. Ketuk sebuah ponsel sebelum waktu habis untuk memilihnya sendiri.</string>
+    <string name="native_driver_selection_timeout_help">Pada Otomatis, saat daftar driver terbuka, daftar menghitung mundur lalu tersambung ke ponsel yang paling mungkin. Ini mengatur hitungan mundurnya, dari 3 hingga 30 detik. Ketuk sebuah ponsel sebelum waktu habis untuk memilihnya sendiri. Selalu Tanya tidak memakai hitung mundur.</string>
     <string name="switch_driver">Ganti Ponsel</string>
     <string name="driver_device_connected">Di dalam kendaraan / Terhubung</string>
     <string name="driver_device_paired">Disandingkan</string>

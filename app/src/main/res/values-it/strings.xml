@@ -1059,7 +1059,7 @@
     <string name="settings_search_clear">Cancella ricerca</string>
     <string name="settings_search_no_results">Nessuna impostazione corrisponde a \"%1$s\".</string>
     <string name="connection_mode">Modalità di connessione</string>
-    <string name="connection_mode_help">Sceglie come questa unità si collega al telefono: USB, Wi-Fi, Modalità autonoma o una combinazione. La schermata iniziale e le impostazioni mostrano solo le opzioni dei modi scelti. Se Wi-Fi non è scelto, l\'app non avvia il wireless in background.</string>
+    <string name="connection_mode_help">Sceglie come questa unità si collega al telefono: USB, Wi-Fi, Modalità autonoma o una combinazione. La schermata iniziale e le impostazioni mostrano solo le opzioni dei modi scelti. Se Wi-Fi non è scelto, l\'app non avvia il wireless in background. Se USB non è scelto, l\'app non collega da sola un telefono inserito nella porta. Un adattatore wireless sulla porta USB richiede che USB sia scelto.</string>
     <string name="connection_kind_usb_cable">Cavo USB (diretto)</string>
     <string name="connection_kind_usb_wireless_adapter">Adattatore wireless USB</string>
     <string name="connection_kind_wifi">WiFi</string>
@@ -1532,9 +1532,9 @@
     <string name="native_driver_selection_mode_off">Disattivato</string>
     <string name="native_driver_selection_mode_auto">Auto</string>
     <string name="native_driver_selection_mode_always">Chiedi sempre</string>
-    <string name="native_driver_selection_help">Sceglie quando l\'app chiede quale telefono usare. Disattivato: non chiede mai, e il pulsante WiFi collega il telefono più probabile. Auto: chiede solo se ci sono più telefoni associati. Con un solo telefono connesso via Bluetooth, o un solo telefono noto, usa quello. Chiedi sempre: chiede a ogni avvio se ci sono più telefoni associati. Finché l\'elenco è aperto, nessun telefono si collega fino a quando non ne scegli uno o finisce il conto alla rovescia. Se due telefoni sono connessi, il più probabile è quello più in alto nell\'elenco dei telefoni.</string>
+    <string name="native_driver_selection_help">Sceglie quando l\'app chiede quale telefono usare. Disattivato: non chiede mai, e il pulsante WiFi collega il telefono più probabile. Auto: chiede solo se ci sono più telefoni associati. Con un solo telefono connesso via Bluetooth, o un solo telefono noto, usa quello. Chiedi sempre: chiede a ogni avvio, anche con un solo telefono associato, e attende la tua scelta senza conto alla rovescia. Nessun telefono si collega finché non ne scegli uno. Se due telefoni sono connessi, il più probabile è quello più in alto nell\'elenco dei telefoni.</string>
     <string name="native_driver_selection_timeout">Conto alla rovescia per la connessione automatica</string>
-    <string name="native_driver_selection_timeout_help">Quando si apre l\'elenco dei telefoni, parte un conto alla rovescia e poi l\'app si connette al telefono più probabile. Qui imposti il conto alla rovescia, da 3 a 30 secondi. Tocca un telefono prima della fine per sceglierlo tu.</string>
+    <string name="native_driver_selection_timeout_help">In Auto, quando si apre l\'elenco dei telefoni, parte un conto alla rovescia e poi l\'app si connette al telefono più probabile. Qui imposti il conto alla rovescia, da 3 a 30 secondi. Tocca un telefono prima della fine per sceglierlo tu. Chiedi sempre non ha il conto alla rovescia.</string>
     <string name="switch_driver">Cambia telefono</string>
     <string name="driver_device_connected">Nel veicolo / Connesso</string>
     <string name="driver_device_paired">Associato</string>

@@ -1055,7 +1055,7 @@
     <string name="settings_search_clear">مسح البحث</string>
     <string name="settings_search_no_results">لا توجد إعدادات تطابق \"%1$s\".</string>
     <string name="connection_mode">وضع الاتصال</string>
-    <string name="connection_mode_help">يحدد كيف تتصل هذه الوحدة بالهاتف: USB أو WiFi أو الوضع الذاتي أو مزيج منها. تعرض الشاشة الرئيسية والإعدادات خيارات الطرق المختارة فقط. إذا لم تختر WiFi، لا يبدأ التطبيق الاتصال اللاسلكي في الخلفية.</string>
+    <string name="connection_mode_help">يحدد كيف تتصل هذه الوحدة بالهاتف: USB أو WiFi أو الوضع الذاتي أو مزيج منها. تعرض الشاشة الرئيسية والإعدادات خيارات الطرق المختارة فقط. إذا لم تختر WiFi، لا يبدأ التطبيق الاتصال اللاسلكي في الخلفية. إذا لم تختر USB، لا يوصل التطبيق الهاتف المتصل بالمنفذ تلقائيًا. يتطلب المحوّل اللاسلكي على منفذ USB اختيار USB.</string>
     <string name="connection_kind_usb_cable">كابل USB (مباشر)</string>
     <string name="connection_kind_usb_wireless_adapter">محول USB لاسلكي</string>
     <string name="connection_kind_wifi">WiFi</string>
@@ -1530,9 +1530,9 @@
     <string name="native_driver_selection_mode_off">غير مفعَّل</string>
     <string name="native_driver_selection_mode_auto">تلقائي</string>
     <string name="native_driver_selection_mode_always">السؤال دائمًا</string>
-    <string name="native_driver_selection_help">يحدد متى يسأل التطبيق عن الهاتف المراد استخدامه. غير مفعَّل: لا يسأل أبدًا، ويتصل زر WiFi بالهاتف الأرجح. تلقائي: يسأل فقط عند اقتران أكثر من هاتف. إذا كان هناك هاتف واحد متصل عبر Bluetooth، أو هاتف واحد معروف، يستخدمه. السؤال دائمًا: يسأل عند كل تشغيل مع اقتران أكثر من هاتف. وما دامت القائمة مفتوحة، لا يتصل أي هاتف حتى تختار هاتفًا أو ينتهي العد التنازلي. إذا كان هاتفان متصلين، فالهاتف الأرجح هو الأعلى في قائمة الهواتف.</string>
+    <string name="native_driver_selection_help">يحدد متى يسأل التطبيق عن الهاتف المراد استخدامه. غير مفعَّل: لا يسأل أبدًا، ويتصل زر WiFi بالهاتف الأرجح. تلقائي: يسأل فقط عند اقتران أكثر من هاتف. إذا كان هناك هاتف واحد متصل عبر Bluetooth، أو هاتف واحد معروف، يستخدمه. السؤال دائمًا: يسأل عند كل تشغيل، حتى مع اقتران هاتف واحد، وينتظر اختيارك دون عد تنازلي. لا يتصل أي هاتف حتى تختار هاتفًا. إذا كان هاتفان متصلين، فالهاتف الأرجح هو الأعلى في قائمة الهواتف.</string>
     <string name="native_driver_selection_timeout">العد التنازلي للاتصال التلقائي</string>
-    <string name="native_driver_selection_timeout_help">عندما تُفتح قائمة السائقين، تعد تنازليًا ثم تتصل بالهاتف الأرجح. هذا يحدد العد التنازلي، من 3 إلى 30 ثانية. المس هاتفًا قبل النهاية لتختاره بنفسك.</string>
+    <string name="native_driver_selection_timeout_help">في وضع تلقائي، عندما تُفتح قائمة السائقين، تعد تنازليًا ثم تتصل بالهاتف الأرجح. هذا يحدد العد التنازلي، من 3 إلى 30 ثانية. المس هاتفًا قبل النهاية لتختاره بنفسك. لا يوجد عد تنازلي في وضع السؤال دائمًا.</string>
     <string name="switch_driver">تبديل الهاتف</string>
     <string name="driver_device_connected">داخل السيارة / متصل</string>
     <string name="driver_device_paired">مقترن</string>

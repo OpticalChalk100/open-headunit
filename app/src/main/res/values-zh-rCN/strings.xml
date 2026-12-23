@@ -1049,7 +1049,7 @@
     <string name="settings_search_clear">清除搜索</string>
     <string name="settings_search_no_results">没有与“%1$s”匹配的设置。</string>
     <string name="connection_mode">连接方式</string>
-    <string name="connection_mode_help">选择本机连接手机的方式：USB、Wi-Fi、独立模式，或任意组合。主屏幕和设置只会显示您所选方式的选项。如果未选择 Wi-Fi，应用不会在后台启动无线连接。</string>
+    <string name="connection_mode_help">选择本机连接手机的方式：USB、Wi-Fi、独立模式，或任意组合。主屏幕和设置只会显示您所选方式的选项。如果未选择 Wi-Fi，应用不会在后台启动无线连接。如果未选择 USB，应用不会自动连接已插入的手机。接在 USB 端口上的无线适配器需要选择 USB。</string>
     <string name="connection_kind_usb_cable">USB 线缆（直连）</string>
     <string name="connection_kind_usb_wireless_adapter">USB 无线适配器</string>
     <string name="connection_kind_wifi">WiFi</string>
@@ -1526,9 +1526,9 @@
     <string name="native_driver_selection_mode_off">已停用</string>
     <string name="native_driver_selection_mode_auto">自动</string>
     <string name="native_driver_selection_mode_always">每次询问</string>
-    <string name="native_driver_selection_help">选择应用何时询问使用哪部手机。已停用：从不询问，WiFi 按钮会连接最可能的手机。自动：仅当有多部手机已配对时才询问。如果只有一部手机通过蓝牙连接，或只知道一部手机，应用使用该手机。每次询问：有多部手机已配对时，应用每次启动都询问。列表打开期间，在你选择手机或倒计时结束前，没有手机会连接。如果有两部手机已连接，最可能的是手机列表中靠前的一部。</string>
+    <string name="native_driver_selection_help">选择应用何时询问使用哪部手机。已停用：从不询问，WiFi 按钮会连接最可能的手机。自动：仅当有多部手机已配对时才询问。如果只有一部手机通过蓝牙连接，或只知道一部手机，应用使用该手机。每次询问：即使只有一部手机已配对，应用每次启动也会询问，并且不倒计时，等待你选择。在你选择手机前，没有手机会连接。如果有两部手机已连接，最可能的是手机列表中靠前的一部。</string>
     <string name="native_driver_selection_timeout">自动连接倒计时</string>
-    <string name="native_driver_selection_timeout_help">主控手机列表打开后会倒计时，然后连接最可能的手机。此项设置倒计时，范围为 3 到 30 秒。在结束前点按某部手机即可自行选择。</string>
+    <string name="native_driver_selection_timeout_help">在“自动”模式下，主控手机列表打开后会倒计时，然后连接最可能的手机。此项设置倒计时，范围为 3 到 30 秒。在结束前点按某部手机即可自行选择。“每次询问”模式没有倒计时。</string>
     <string name="switch_driver">切换手机</string>
     <string name="driver_device_connected">车内 / 已连接</string>
     <string name="driver_device_paired">已配对</string>
