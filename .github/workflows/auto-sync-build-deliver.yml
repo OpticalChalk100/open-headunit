@@ -232,37 +232,131 @@ jobs:
                   text=True,
               ).strip()
 
-          replacements = [
-              (r"^(feat|feature|fix|bugfix|chore|refactor|ci|build|docs|style|perf|test)(\([^)]+\))?!?:\s*", ""),
+          skip_re = re.compile(
+              r"^(docs|chore|ci|build|tests?|style|refactor)(\([^)]*\))?!?:\s*"
+              r"|^[^:]*\btests?\b:"
+              r"|\b(changelog|actionlint|shellcheck|zizmor|protobuf|protoc|fixture|bytecode|sdkmanager|keystore|lint|dependabot)\b"
+              r"|^merge\b",
+              re.IGNORECASE,
+          )
+
+          jargon_left_re = re.compile(
+              r"(?i:\b(tcp|udp|hid|wpp|ndk|cmake|gradle|proguard|mutex|opcode|socket|callback|receiver|intent|manifest|lifecycle|descriptor|endpoint|mediacodec|surfacetexture|surfaceview|nullpointerexception|audiotrack)\b)"
+              r"|\b(?!CarPlay\b|YouTube\b|HeadUnit\b|OpenHeadunit\b)[A-Za-z]*[a-z][A-Z][A-Za-z]*\b"
+              r"|(?i:\.(kt|java|xml|yml|yaml|py|cpp|h)\b)"
+          )
+
+          def topic_fallback(text: str, is_fix: bool) -> str:
+              t = text.lower()
+              verb = "Fixed issues with" if is_fix else "Improved"
+              if "carplay" in t:
+                  return f"{verb} CarPlay connection and display"
+              if "android auto" in t or re.search(r"\b(aa|aap)\b", t):
+                  return f"{verb} Android Auto connection and stability"
+              if any(w in t for w in ("call", "ring", "audio", "sound", "mic", "voice", "volume")):
+                  return f"{verb} audio and phone call handling"
+              if any(w in t for w in ("video", "screen", "display", "frame", "60 fps", "full screen", "fullscreen")):
+                  return f"{verb} video playback and screen display"
+              if any(w in t for w in ("gps", "location")):
+                  return f"{verb} GPS location accuracy"
+              if any(w in t for w in ("usb", "wi-fi", "wifi", "bluetooth", "hotspot", "wireless")):
+                  return f"{verb} phone connection over USB, Wi-Fi, or Bluetooth"
+              if any(w in t for w in ("touch", "button", "key", "wheel", "siri")):
+                  return f"{verb} touch and button controls"
+              if any(w in t for w in ("exit", "close", "back", "home", "onboarding", "welcome", "setup")):
+                  return f"{verb} app navigation and closing behavior"
+              return "General bug fixes and stability improvements" if is_fix else "General improvements and behind-the-scenes fixes"
+
+          phrase_rules = [
+              (r"\bvia commit\(\)", ""),
+              (r"\bsynchronously\b", ""),
+              (r"\bpersist\b", "properly save"),
+              (r"\bdisclaimer and onboarding completion\b", "the welcome and setup screens"),
+              (r"\bonboarding\b", "setup screen"),
+              (r"\bdefault SurfaceView and low-latency decode,\s*widen TCP buffer,\s*boost video thread priority\b",
+               "Smoother, faster video playback with less lag"),
+              (r"\bUDP bind,\s*real Wi-Fi channel,\s*Bluetooth link\b",
+               "more reliable Wi-Fi and Bluetooth connection"),
+              (r"\bvideo:\s*default narrowBandProfileCap off and announce full 60 fps when disabled\b",
+               "Smoother 60 frames-per-second video is now on by default"),
+              (r"\brelease video focus when exiting projection to home\b",
+               "properly free up the screen when returning to home"),
+              (r"\brestore WPP-over-TCP endpoint in hotspot mode\b",
+               "wireless connection when using a phone hotspot"),
+              (r"\bnewer hzbhd interface\b", "better call audio"),
+              (r"\breturn on a ring\b", "switches back automatically when a call rings"),
+              (r"\bsafe app exit\b", "cleaner app closing"),
+              (r"\bfollow the full screen setting with a CarPlay box\b",
+               "CarPlay adapter now follows your full-screen display setting"),
+              (r"\bCarPlay box\b", "CarPlay adapter"),
+              (r"\bNative AA\b", "Android Auto"),
+              (r"\bnetwork fix\b", "phone network location"),
+              (r"\bGNSS\b", "GPS"),
+              (r"\bfused fallback\b", "backup location support"),
+              (r"\bpre-warm\b", "speed up"),
+              (r"\bfps\b", "frames per second"),
+              (r"\b(NPE\s+)?crash(es|ing)?\b|\bNPE\b", "unexpected app closing"),
               (r"\bAPK\b", "app"),
               (r"\bUI\b", "screen"),
               (r"\bUX\b", "experience"),
-              (r"\b(NPE\s+)?crash(es|ing)?\b|\bNPE\b", "app closing unexpectedly"),
               (r"\bAPI\b", "connection"),
-              (r"\bCI\b|\bworkflow\b", "automatic builder"),
-              (r"\bPR\b|\bpull request\b", "update"),
-              (r"\bcommit(s)?\b(?!\()", "change\\1"),
               (r"\blatency\b", "delay"),
-              (r"\brender(ing)?\b", "display\\1"),
+              (r"\brender(ing)?\b", "display"),
               (r"\bconfig(uration)?\b", "settings"),
               (r"\bparams?\b|\bparameters?\b", "options"),
-              (r"\binit(ialize)?\b", "start"),
-              (r"\bdeps\b|\bdependencies\b", "supporting parts"),
+              (r"\binit(ialize|ializing|ialized)?\b", "start"),
+              (r"\bdeps\b|\bdependencies\b", "app parts"),
               (r"\brefactor(ed|ing)?\b", "cleaned up"),
           ]
 
-          bullets = []
-          for line in raw.splitlines():
-              msg = line.strip()
+          def humanize(subject: str) -> str | None:
+              s = subject.strip()
+              if not s or skip_re.search(s):
+                  return None
+
+              m = re.match(r"^(feat|feature|fix|bugfix|perf|hotfix)(\(([^)]+)\))?!?:\s*(.*)$", s, re.IGNORECASE)
+              kind = (m.group(1) or "").lower() if m else ""
+              scope = (m.group(3) or "").strip().lower() if m else ""
+              msg = (m.group(4) if m else s).strip()
+              is_fix = kind in ("fix", "bugfix") or bool(re.match(r"^(fix|fixed|resolve|prevent)\b", msg, re.IGNORECASE))
+
+              msg = re.sub(r"\s*\(#\d+\)", "", msg)
+              msg = re.sub(r"\s*#\d+\b", "", msg)
+              msg = msg.replace("`", "").strip()
               if not msg:
-                  continue
-              for pattern, repl in replacements:
+                  return None
+
+              for pattern, repl in phrase_rules:
                   msg = re.sub(pattern, repl, msg, flags=re.IGNORECASE)
-              msg = re.sub(r"\s{2,}", " ", msg).strip()
+
+              msg = re.sub(r"\s*,\s*,+", ", ", msg)
+              msg = re.sub(r"\s{2,}", " ", msg).strip(" ,;-:")
               if not msg:
-                  continue
-              msg = msg[0].upper() + msg[1:]
-              bullets.append(f"• {msg}")
+                  return None
+
+              if jargon_left_re.search(msg):
+                  return topic_fallback(f"{scope} {msg}", is_fix)
+
+              if scope in ("carplay", "carplaybox", "carplaynative") and "carplay" not in msg.lower():
+                  msg = f"CarPlay: {msg[0].lower() + msg[1:]}"
+              elif scope in ("usb", "wifi", "bluetooth") and scope not in msg.lower():
+                  label = {"usb": "USB", "wifi": "Wi-Fi", "bluetooth": "Bluetooth"}[scope]
+                  msg = f"{label}: {msg[0].lower() + msg[1:]}"
+              elif scope in ("location", "gps") and "gps" not in msg.lower():
+                  msg = f"GPS: {msg[0].lower() + msg[1:]}"
+              elif is_fix and not re.match(r"^(fix|fixed|properly|prevent|stop|never|no longer|resolved|better|improved)\b", msg, re.IGNORECASE):
+                  msg = f"Fixed {msg[0].lower() + msg[1:]}"
+
+              msg = re.sub(r"^(CarPlay|Video|USB|GPS|Calls):\s+\1\b", r"\1", msg, flags=re.IGNORECASE)
+              return msg[0].upper() + msg[1:]
+
+          bullets = []
+          seen = set()
+          for line in raw.splitlines():
+              msg = humanize(line)
+              if msg and msg not in seen:
+                  seen.add(msg)
+                  bullets.append(f"• {msg}")
 
           if not bullets:
               bullets = ["• General improvements and behind-the-scenes fixes."]
