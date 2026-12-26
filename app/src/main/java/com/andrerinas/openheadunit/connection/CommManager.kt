@@ -1886,16 +1886,15 @@ class CommManager(
             val stopIntent = android.content.Intent(context, com.andrerinas.openheadunit.aap.AapService::class.java).apply {
                 action = com.andrerinas.openheadunit.aap.AapService.ACTION_STOP_SERVICE
             }
+            com.andrerinas.openheadunit.aap.AapService.killProcessOnDestroy = true
+            com.andrerinas.openheadunit.aap.AapService.destroyIsUserStop = wasUserExit
             if (com.andrerinas.openheadunit.aap.AapService.instance != null) {
-                com.andrerinas.openheadunit.aap.AapService.killProcessOnDestroy = true
-                com.andrerinas.openheadunit.aap.AapService.destroyIsUserStop = wasUserExit
                 try {
                     androidx.core.content.ContextCompat.startForegroundService(context, stopIntent)
                 } catch (_: Exception) {
                     runCatching { context.stopService(stopIntent) }
                 }
             } else {
-                com.andrerinas.openheadunit.aap.AapService.killProcessOnDestroy = false
                 runCatching { context.stopService(stopIntent) }
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
