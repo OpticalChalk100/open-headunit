@@ -1429,6 +1429,8 @@ class AapService : Service() {
         super.onCreate()
         AppLog.i("AapService creating...")
         instance = this
+        killProcessOnDestroy = false
+        destroyIsUserStop = false
         UsbLauncherManager.boxPhoneLeftPlugged = false
         callControl = CallControl(
             this, serviceScope, App.provide(this).settings,
@@ -4265,7 +4267,8 @@ class AapService : Service() {
 
         if (isDestroying) {
             AppLog.i("AapService: ignoring start command (${intent?.action}) during shutdown wait")
-            return START_STICKY
+            stopForegroundForShutdown()
+            return START_NOT_STICKY
         }
 
         // Route MEDIA_BUTTON intents to the active MediaSession.

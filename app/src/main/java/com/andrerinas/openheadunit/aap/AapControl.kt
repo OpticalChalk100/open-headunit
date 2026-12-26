@@ -400,7 +400,10 @@ internal class AapControlSensor(
         }
 
         if (request.type == Sensors.SensorType.LOCATION &&
-            aapTransport.sensorSubscriptions.activeTypes().contains(Sensors.SensorType.LOCATION_VALUE)) {
+            aapTransport.sensorSubscriptions.activeTypes().contains(Sensors.SensorType.LOCATION_VALUE) &&
+            LocationSourceAnnouncementPolicy.announcesLocation(
+                settings.useGpsForNavigation,
+                App.provide(context).commManager.isLoopbackSession)) {
             // The phone only accepts LOCATION events once this request has been answered, which
             // can land well after TransportStarted (CommManager's own post-handshake flush can
             // race this and lose). This is the actual earliest point sending can succeed.

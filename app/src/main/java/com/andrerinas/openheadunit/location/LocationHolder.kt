@@ -81,6 +81,17 @@ object LocationHolder {
         lastFix = null
     }
 
+    private fun pickNewest(vararg candidates: Location?): Location? {
+        var best: Location? = null
+        for (candidate in candidates) {
+            if (candidate == null) continue
+            if (best == null || isNewerFix(candidate, best)) {
+                best = candidate
+            }
+        }
+        return best
+    }
+
     /**
      * The freshest GPS fix within [maxAgeMs], or null if none / too stale.
      * GPS only - never falls back to network or passive providers, so this can never
@@ -88,10 +99,10 @@ object LocationHolder {
      */
     fun currentLocation(context: Context? = null, maxAgeMs: Long = MAX_AGE_MS): Location? {
         val cached = synchronized(this) { lastFix }?.takeIf { isGpsSource(it) }
-        val newest = listOfNotNull(
+        val newest = pickNewest(
             cached,
             context?.let { bestEffortFix(it, listOf(LocationManager.GPS_PROVIDER)) }
-        ).maxByOrNull { it.time } ?: return null
+        ) ?: return null
         return newest.takeIf { isWithinMaxAge(it, maxAgeMs) }
     }
 
@@ -103,10 +114,10 @@ object LocationHolder {
      */
     fun currentGpsFix(context: Context, maxAgeMs: Long = MAX_AGE_MS): Location? {
         val cached = synchronized(this) { lastFix }?.takeIf { isGpsSource(it) }
-        val newest = listOfNotNull(
+        val newest = pickNewest(
             cached,
             bestEffortFix(context, listOf(LocationManager.GPS_PROVIDER))
-        ).maxByOrNull { it.time } ?: return null
+        ) ?: return null
         return newest.takeIf { isWithinMaxAge(it, maxAgeMs) }
     }
 
@@ -117,11 +128,10 @@ object LocationHolder {
      */
     fun geofenceFix(context: Context): Location? {
         val cached = synchronized(this) { lastFix }?.takeIf { isGpsSource(it) }
-        val newest = listOfNotNull(
+        return pickNewest(
             cached,
             bestEffortFix(context, listOf(LocationManager.GPS_PROVIDER))
-        ).maxByOrNull { it.time } ?: return null
-        return newest
+        )
     }
 
     /**
@@ -149,9 +159,15 @@ object LocationHolder {
         }
         return try {
             val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
-            providers.mapNotNull { p ->
-                try { lm.getLastKnownLocation(p) } catch (e: Exception) { null }
-            }.maxByOrNull { it.time }
+            var best: Location? = null
+            for (p in providers) {
+                val loc = try { lm.getLastKnownLocation(p) } catch (e: Exception) { null }
+                    ?.takeIf { it.latitude != 0.0 || it.longitude != 0.0 }
+                if (loc != null && (best == null || isNewerFix(loc, best))) {
+                    best = loc
+                }
+            }
+            best
         } catch (e: Exception) {
             null
         }

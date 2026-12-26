@@ -241,7 +241,7 @@ jobs:
           )
 
           jargon_left_re = re.compile(
-              r"(?i:\b(tcp|udp|hid|wpp|ndk|cmake|gradle|proguard|mutex|opcode|socket|callback|receiver|intent|manifest|lifecycle|descriptor|endpoint|mediacodec|surfacetexture|surfaceview|nullpointerexception|audiotrack)\b)"
+              r"(?i:\b(tcp|udp|hid|wpp|ndk|cmake|gradle|proguard|mutex|opcode|socket|callback|receiver|intent|manifest|lifecycle|descriptor|endpoint|mediacodec|surfacetexture|surfaceview|nullpointerexception|audiotrack|bt|dpi|hmi|obd|p2p|wfd|ssl|tls|eof|hal|jni|a2dp|hfp|pbap|gms|oem|adb)\b)"
               r"|\b(?!CarPlay\b|YouTube\b|HeadUnit\b|OpenHeadunit\b)[A-Za-z]*[a-z][A-Z][A-Za-z]*\b"
               r"|(?i:\.(kt|java|xml|yml|yaml|py|cpp|h)\b)"
           )
