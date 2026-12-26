@@ -4267,8 +4267,7 @@ class AapService : Service() {
 
         if (isDestroying) {
             AppLog.i("AapService: ignoring start command (${intent?.action}) during shutdown wait")
-            stopForegroundForShutdown()
-            return START_NOT_STICKY
+            return START_STICKY
         }
 
         // Route MEDIA_BUTTON intents to the active MediaSession.
