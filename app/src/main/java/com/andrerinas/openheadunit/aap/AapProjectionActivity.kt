@@ -382,6 +382,15 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
         ContextCompat.startForegroundService(this, Intent(this, AapService::class.java).apply { this.action = action })
     }
 
+    private fun finishProjectionForStop() {
+        if (ExitActionPolicy.removeFromRecents(settings.exitStopsEverything) &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            finishAndRemoveTask()
+        } else {
+            finish()
+        }
+    }
+
     /** The service revokes the retained WPP lease before publishing Disconnected. */
     private fun requestProjectionExit() {
         ContextCompat.startForegroundService(this, Intent(this, AapService::class.java).apply {
@@ -1478,7 +1487,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
 
         findViewById<Button>(R.id.disconnect_button)?.setOnClickListener {
             requestProjectionStop()
-            finish()
+            finishProjectionForStop()
         }
 
         videoDecoder.onFirstFrameListener = {
@@ -2363,7 +2372,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
                 when (selected.titleResId) {
                     R.string.exit_dialog_stop -> {
                         requestProjectionStop()
-                        finish()
+                        finishProjectionForStop()
                     }
                     R.string.exit_dialog_end_stay_armed -> {
                         endSessionStayArmed()
