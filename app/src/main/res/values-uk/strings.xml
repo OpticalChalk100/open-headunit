@@ -105,6 +105,12 @@
     <string name="threshold_brightness_hint">Темний режим вмикається, коли яскравість екрана нижча за це значення. Android повідомляє яскравість у діапазоні 0–255, але фактичний діапазон може залежати від пристрою. Щоб підібрати потрібний поріг, можливо, доведеться поекспериментувати.</string>
     <string name="current_light_reading">Поточне освітлення: %d лк</string>
     <string name="enable_fine_lux_control">Точне керування (0–100 лк)</string>
+    <string name="light_sensor_hysteresis_title">Гістерезис</string>
+    <string name="light_sensor_hysteresis_help">Запас вище порога перед поверненням до денного режиму (запобігає мерехтінню)</string>
+    <string name="light_sensor_hysteresis_hint">Додатковий запас освітленості для повернення до денного режиму. Вищі значення зменшують мерехтіння за мінливої погоди.</string>
+    <string name="light_sensor_delay_title">Затримка перемикання</string>
+    <string name="light_sensor_delay_help">Як довго освітленість має залишатися за порогом перед перемиканням</string>
+    <string name="light_sensor_delay_hint">Час очікування в секундах перед перемиканням між денним і нічним режимом.</string>
     <string name="car_signal_calibration_info_format">Поточний car_mode: %1$d. Відповідність: %2$s.</string>
     <string name="car_signal_mapping_default">0 = День, ненульове = Ніч</string>
     <string name="car_signal_mapping_inverted">0 = Ніч, ненульове = День</string>
@@ -1176,6 +1182,9 @@
     <string name="dpi_row_auto_format">Автоматично: %1$d (%2$dx%3$d dp)</string>
     <string name="dpi_row_clamped_format">%1$d, надсилається як %2$d (%3$dx%4$d dp)</string>
     <string name="dpi_clamped_note">Android Auto потрібне полотно не менше 748x450 dp, тому %1$d DPI надсилається як %2$d.</string>
+    <string name="dpi_clamped_note_portrait">У портретному режимі Google Maps в Android Auto ігнорує дотики на полотні вужчому за 730 dp, тому %1$d DPI надсилається як %2$d.</string>
+    <string name="dpi_portrait_override_note">Надсилається як %1$d DPI. У портретній орієнтації понад %2$d DPI Google Maps в Android Auto не приймає дотики, а картка медіа під картою зникає.</string>
+    <string name="dpi_layout_above_cap">Вище межі дотику</string>
     <string name="dpi_floor_override_note">%1$d DPI надсилається так, як вибрано. Вище %2$d DPI полотно менше, ніж потрібно Android Auto (748x450 dp), і може з\'явитися спрощений макет.</string>
     <string name="onb_conn_usb_label">USB (або адаптер)</string>
     <string name="onb_connection_self_detail">Автономний режим запускає Android Auto на цьому пристрої без телефона.</string>
@@ -2123,4 +2132,13 @@
     <string name="home_action_connect_carplay_usb">Перевірити USB-підключення</string>
     <string name="carplay_connecting">Підключення до Apple CarPlay…</string>
     <string name="exit_dialog_title_carplay">Вийти з Apple CarPlay?</string>
+    <string name="mic_preferred_device">Пристрій мікрофона</string>
+    <string name="mic_preferred_device_help">Виберіть конкретний мікрофонний вхід (наприклад, Bluetooth-гарнітуру, USB-мікрофон або вбудований мікрофон). Якщо вибраний пристрій не підключено, Open Headunit автоматично перемкнеться на системний мікрофон за замовчуванням.</string>
+    <string name="mic_device_auto">Автоматично (за замовчуванням)</string>
+    <string name="mic_device_not_connected">%1$s (не підключено — використовується типовий)</string>
+    <string name="mic_device_type_bt_sco">Bluetooth</string>
+    <string name="mic_device_type_bt_le">Bluetooth LE</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">Дротова гарнітура</string>
+    <string name="mic_device_type_builtin">Вбудований</string>
 </resources>

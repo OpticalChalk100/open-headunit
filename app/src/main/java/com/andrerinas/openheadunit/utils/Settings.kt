@@ -404,6 +404,42 @@ class Settings(private val context: Context) {
             prefs.edit().putInt("night-mode-threshold-lux", value).apply()
         }
 
+    var lightSensorHysteresisPercent: Int
+        get() = prefs.getInt(
+            "light-sensor-hysteresis-percent",
+            LightSensorNightPolicy.DEFAULT_HYSTERESIS_PERCENT
+        ).coerceIn(
+            LightSensorNightPolicy.MIN_HYSTERESIS_PERCENT,
+            LightSensorNightPolicy.MAX_HYSTERESIS_PERCENT
+        )
+        set(value) {
+            prefs.edit().putInt(
+                "light-sensor-hysteresis-percent",
+                value.coerceIn(
+                    LightSensorNightPolicy.MIN_HYSTERESIS_PERCENT,
+                    LightSensorNightPolicy.MAX_HYSTERESIS_PERCENT
+                )
+            ).apply()
+        }
+
+    var lightSensorSwitchDelaySec: Int
+        get() = prefs.getInt(
+            "light-sensor-switch-delay-sec",
+            LightSensorNightPolicy.DEFAULT_DELAY_SEC
+        ).coerceIn(
+            LightSensorNightPolicy.MIN_DELAY_SEC,
+            LightSensorNightPolicy.MAX_DELAY_SEC
+        )
+        set(value) {
+            prefs.edit().putInt(
+                "light-sensor-switch-delay-sec",
+                value.coerceIn(
+                    LightSensorNightPolicy.MIN_DELAY_SEC,
+                    LightSensorNightPolicy.MAX_DELAY_SEC
+                )
+            ).apply()
+        }
+
     var nightModeThresholdBrightness: Int
         get() = prefs.getInt("night-mode-threshold-brightness", 100)
         set(value) {
@@ -591,10 +627,22 @@ class Settings(private val context: Context) {
 
     val dpiAutoLayoutPane: DisplayLayoutPolicy.Pane? get() = DisplayLayoutPolicy.Pane.fromStored(dpiAutoLayout)
 
-    /** The DPI screen's "Use anyway": send a stored DPI above the canvas floor (HUIG or portrait) as is. */
+    /** The DPI screen's landscape "Use anyway": send a stored DPI above the HUIG canvas floor as is. */
     var dpiFloorOverride: Boolean
         get() = prefs.getBoolean("dpi-floor-override", false)
         set(value) { prefs.edit().putBoolean("dpi-floor-override", value).apply() }
+
+    /** The DPI screen's "Use anyway" in portrait: send a stored DPI above the touch cap. */
+    var dpiPortraitOverride: Boolean
+        get() = prefs.getBoolean("dpi-portrait-override", false)
+        set(value) { prefs.edit().putBoolean("dpi-portrait-override", value).apply() }
+
+    /** The "Use anyway" flag of one orientation; neither orientation reads the other's. */
+    fun dpiOverride(portrait: Boolean): Boolean = if (portrait) dpiPortraitOverride else dpiFloorOverride
+
+    fun setDpiOverride(portrait: Boolean, value: Boolean) {
+        if (portrait) dpiPortraitOverride = value else dpiFloorOverride = value
+    }
 
     /** The wizard's screen size, a [SystemOptimizer.DisplaySizePreset] name; null until picked. */
     var displaySizePreset: String?
@@ -1867,6 +1915,14 @@ class Settings(private val context: Context) {
     var micInputSource: Int
         get() = prefs.getInt("mic-input-source", 0) // Default: DEFAULT
         set(value) { prefs.edit().putInt("mic-input-source", value).apply() }
+
+    /**
+     * Preferred microphone input device key (`<type>|<address>|<productName>`) on API 23+,
+     * or empty string for Automatic (System Default). Falls back automatically when offline.
+     */
+    var micPreferredDevice: String
+        get() = prefs.getString("mic-preferred-device", "") ?: ""
+        set(value) { prefs.edit().putString("mic-preferred-device", value).apply() }
 
     // Keep the existing default when this key is absent. Explicit low-latency choices
     // still use the adaptive sink, and saved values are never migrated implicitly.

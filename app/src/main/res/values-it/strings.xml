@@ -105,6 +105,12 @@
     <string name="threshold_brightness_hint">La modalità notte si attiva quando la luminosità dello schermo è inferiore a questo valore. Android riporta la luminosità tra 0 e 255, ma l\'intervallo effettivo può variare in base al dispositivo. Potrebbe essere necessario sperimentare per trovare la soglia giusta per il tuo dispositivo.</string>
     <string name="current_light_reading">Luce attuale: %d Lux</string>
     <string name="enable_fine_lux_control">Controllo di precisione (0–100 Lux)</string>
+    <string name="light_sensor_hysteresis_title">Isteresi</string>
+    <string name="light_sensor_hysteresis_help">Margine sopra la soglia prima di tornare alla modalità giorno (evita sfarfallii)</string>
+    <string name="light_sensor_hysteresis_hint">Margine di luce aggiuntivo necessario per tornare alla modalità giorno. Valori più alti riducono gli sfarfallii con meteo variabile.</string>
+    <string name="light_sensor_delay_title">Ritardo di commutazione</string>
+    <string name="light_sensor_delay_help">Per quanto tempo la luce deve rimanere oltre la soglia prima di cambiare</string>
+    <string name="light_sensor_delay_hint">Tempo di attesa in secondi prima di passare tra modalità giorno e notte.</string>
     <string name="car_signal_calibration_info_format">car_mode attuale: %1$d. Mappatura: %2$s.</string>
     <string name="car_signal_mapping_default">0 = Giorno, diverso da zero = Notte</string>
     <string name="car_signal_mapping_inverted">0 = Notte, diverso da zero = Giorno</string>
@@ -1152,6 +1158,9 @@
     <string name="dpi_row_auto_format">Automatico: %1$d (%2$dx%3$d dp)</string>
     <string name="dpi_row_clamped_format">%1$d, inviato come %2$d (%3$dx%4$d dp)</string>
     <string name="dpi_clamped_note">Android Auto richiede un\'area di almeno 748x450 dp, quindi %1$d DPI viene inviato come %2$d.</string>
+    <string name="dpi_clamped_note_portrait">In verticale, Google Maps su Android Auto ignora il tocco su un\'area più stretta di 730 dp, quindi %1$d DPI viene inviato come %2$d.</string>
+    <string name="dpi_portrait_override_note">Inviato come %1$d DPI. In verticale sopra %2$d DPI, Google Maps su Android Auto non accetta il tocco e la scheda multimediale sotto la mappa scompare.</string>
+    <string name="dpi_layout_above_cap">Sopra il limite del tocco</string>
     <string name="dpi_floor_override_note">%1$d DPI viene inviato come scelto. Oltre %2$d DPI l\'area è più piccola dei 748x450 dp richiesti da Android Auto e può comparire un layout ridotto.</string>
     <string name="onb_conn_usb_label">USB (o adattatore)</string>
     <string name="onb_connection_self_detail">La modalità autonoma esegue Android Auto su questo dispositivo senza collegare un telefono.</string>
@@ -2094,4 +2103,13 @@
     <string name="home_action_connect_carplay_usb">Controlla connessione USB</string>
     <string name="carplay_connecting">Connessione ad Apple CarPlay…</string>
     <string name="exit_dialog_title_carplay">Uscire da Apple CarPlay?</string>
+    <string name="mic_preferred_device">Dispositivo microfono</string>
+    <string name="mic_preferred_device_help">Scegli un ingresso microfono specifico (ad esempio auricolare Bluetooth, microfono USB o microfono integrato). Se il dispositivo scelto non è connesso, Open Headunit torna automaticamente al microfono predefinito di sistema.</string>
+    <string name="mic_device_auto">Automatico (predefinito di sistema)</string>
+    <string name="mic_device_not_connected">%1$s (non connesso — uso predefinito)</string>
+    <string name="mic_device_type_bt_sco">Bluetooth</string>
+    <string name="mic_device_type_bt_le">Bluetooth LE</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">Auricolare con cavo</string>
+    <string name="mic_device_type_builtin">Integrato</string>
 </resources>

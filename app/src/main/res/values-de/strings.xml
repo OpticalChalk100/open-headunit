@@ -107,6 +107,12 @@
     <string name="threshold_brightness_hint">Der Dunkelmodus wird aktiviert, wenn die Bildschirmhelligkeit unter diesem Wert liegt. Android meldet die Helligkeit als 0–255, der tatsächliche Bereich kann aber je nach Gerät abweichen. Eventuell musst du etwas ausprobieren, um den passenden Schwellenwert für dein Gerät zu finden.</string>
     <string name="current_light_reading">Aktuelles Licht: %d Lux</string>
     <string name="enable_fine_lux_control">Feinsteuerung (0–100 Lux)</string>
+    <string name="light_sensor_hysteresis_title">Hysterese</string>
+    <string name="light_sensor_hysteresis_help">Puffer über dem Schwellenwert vor dem Zurückschalten auf Tagmodus (verhindert Flackern)</string>
+    <string name="light_sensor_hysteresis_hint">Zusätzlicher Helligkeitspuffer für die Rückkehr in den Tagmodus. Höhere Werte verhindern Flackern bei wechselhaftem Wetter.</string>
+    <string name="light_sensor_delay_title">Umschaltverzögerung</string>
+    <string name="light_sensor_delay_help">Wie lange der Wert über/unter dem Schwellenwert bleiben muss</string>
+    <string name="light_sensor_delay_hint">Wartezeit in Sekunden, bevor zwischen Tag- und Nachtmodus gewechselt wird.</string>
     <string name="car_signal_calibration_info_format">Aktueller car_mode: %1$d. Zuordnung: %2$s.</string>
     <string name="car_signal_mapping_default">0 = Tag, ungleich 0 = Nacht</string>
     <string name="car_signal_mapping_inverted">0 = Nacht, ungleich 0 = Tag</string>
@@ -1214,6 +1220,9 @@
     <string name="dpi_row_auto_format">Automatisch: %1$d (%2$dx%3$d dp)</string>
     <string name="dpi_row_clamped_format">%1$d, gesendet als %2$d (%3$dx%4$d dp)</string>
     <string name="dpi_clamped_note">Android Auto braucht eine Fläche von mindestens 748x450 dp. Deshalb werden %1$d DPI als %2$d gesendet.</string>
+    <string name="dpi_clamped_note_portrait">Im Hochformat ignoriert Google Maps in Android Auto Berührungen auf einer Fläche, die schmaler als 730 dp ist. Deshalb werden %1$d DPI als %2$d gesendet.</string>
+    <string name="dpi_portrait_override_note">Gesendet als %1$d DPI. Im Hochformat über %2$d DPI nimmt Google Maps in Android Auto keine Berührungen an und die Medienkarte unter der Karte entfällt.</string>
+    <string name="dpi_layout_above_cap">Über der Touch-Grenze</string>
     <string name="dpi_floor_override_note">%1$d DPI werden wie gewählt gesendet. Über %2$d DPI ist die Fläche kleiner als die 748x450 dp, die Android Auto braucht, und es kann ein reduziertes Layout erscheinen.</string>
     <string name="onb_conn_usb_label">USB (oder Adapter)</string>
     <string name="onb_connection_self_detail">Im Self Mode läuft Android Auto auf diesem Gerät, ohne dass ein Telefon verbunden ist.</string>
@@ -2095,4 +2104,13 @@
     <string name="device_specific_tengshi_sound">Fehlenden Android-Auto-Ton beheben</string>
     <string name="device_specific_tengshi_sound_summary">Schaltet den Ton des Geräts vom Radio auf Android Auto um.</string>
     <string name="device_specific_tengshi_sound_help">Aktiviere die Option, wenn Android Auto sich verbindet, aber kein Ton zu hören ist oder das Radio weiterläuft. Bei jedem Öffnen von Android Auto schaltet Open Headunit den Ton des Geräts auf Android um. Lass sie aus, wenn du über das eigene Bluetooth des Fahrzeugs hörst.</string>
+    <string name="mic_preferred_device">Mikrofon-Gerät</string>
+    <string name="mic_preferred_device_help">Wähle ein bestimmtes Mikrofon-Eingabegerät (z. B. Bluetooth-Headset, USB-Mikrofon oder internes Mikrofon). Ist das gewählte Gerät nicht verbunden, fällt Open Headunit automatisch auf das Standardmikrofon zurück.</string>
+    <string name="mic_device_auto">Automatisch (Systemstandard)</string>
+    <string name="mic_device_not_connected">%1$s (nicht verbunden — Standard aktiv)</string>
+    <string name="mic_device_type_bt_sco">Bluetooth</string>
+    <string name="mic_device_type_bt_le">Bluetooth LE</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">Kabel-Headset</string>
+    <string name="mic_device_type_builtin">Intern</string>
 </resources>

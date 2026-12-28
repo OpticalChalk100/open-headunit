@@ -105,6 +105,12 @@
     <string name="threshold_brightness_hint">يتم تفعيل الوضع الداكن عندما يكون سطوع الشاشة أقل من هذه القيمة. يُبلغ أندرويد عن السطوع بنطاق 0–255، لكن النطاق الفعلي قد يختلف حسب الجهاز. قد تحتاج إلى التجربة للعثور على الحد المناسب لجهازك.</string>
     <string name="current_light_reading">الضوء الحالي: %d لوكس</string>
     <string name="enable_fine_lux_control">تحكم دقيق (0–100 لوكس)</string>
+    <string name="light_sensor_hysteresis_title">التباطؤ (Hysteresis)</string>
+    <string name="light_sensor_hysteresis_help">هامش فوق الحد قبل العودة إلى الوضع النهاري (يمنع الوميض)</string>
+    <string name="light_sensor_hysteresis_hint">هامش إضاءة إضافي مطلوب للعودة إلى الوضع النهاري. القيم الأعلى تقلل الوميض في الطقس المتقلب.</string>
+    <string name="light_sensor_delay_title">تأخير التبديل</string>
+    <string name="light_sensor_delay_help">المدة التي يجب أن تبقى فيها الإضاءة بعد الحد قبل التبديل</string>
+    <string name="light_sensor_delay_hint">وقت الانتظار بالثواني قبل التبديل بين الوضع النهاري والليلي.</string>
     <string name="car_signal_calibration_info_format">قيمة car_mode الحالية: %1$d. التعيين: %2$s.</string>
     <string name="car_signal_mapping_default">0 = نهار، قيمة غير صفرية = ليل</string>
     <string name="car_signal_mapping_inverted">0 = ليل، قيمة غير صفرية = نهار</string>
@@ -1150,6 +1156,9 @@
     <string name="dpi_row_auto_format">تلقائي: %1$d (%2$dx%3$d dp)</string>
     <string name="dpi_row_clamped_format">%1$d، أُرسل كـ %2$d (%3$dx%4$d dp)</string>
     <string name="dpi_clamped_note">يحتاج Android Auto إلى مساحة لا تقل عن 748x450 dp، لذلك يُرسل %1$d DPI على أنه %2$d.</string>
+    <string name="dpi_clamped_note_portrait">في الوضع الرأسي، يتجاهل Google Maps على Android Auto اللمس على مساحة أضيق من 730 dp، لذلك يُرسل %1$d DPI على أنه %2$d.</string>
+    <string name="dpi_portrait_override_note">يُرسل %1$d DPI. في الوضع الرأسي فوق %2$d DPI، لا يستقبل Google Maps على Android Auto اللمس وتختفي بطاقة الوسائط أسفل الخريطة.</string>
+    <string name="dpi_layout_above_cap">فوق حد اللمس</string>
     <string name="dpi_floor_override_note">يُرسل %1$d DPI كما تم اختياره. عند تجاوز %2$d DPI تصبح المساحة أصغر من 748x450 dp التي يحتاج إليها Android Auto، وقد يعرض تخطيطًا مصغرًا.</string>
     <string name="onb_conn_usb_label">USB (أو محول)</string>
     <string name="onb_connection_self_detail">يشغّل الوضع المستقل Android Auto على هذا الجهاز دون توصيل هاتف.</string>
@@ -2093,4 +2102,13 @@
     <string name="home_action_connect_carplay_usb">التحقق من اتصال USB</string>
     <string name="carplay_connecting">جارٍ الاتصال بـ Apple CarPlay…</string>
     <string name="exit_dialog_title_carplay">إنهاء Apple CarPlay؟</string>
+    <string name="mic_preferred_device">جهاز الميكروفون</string>
+    <string name="mic_preferred_device_help">اختر مدخل ميكروفون محددًا (مثل سماعة Bluetooth أو ميكروفون USB أو الميكروفون المدمج). إذا لم يكن الجهاز المحدد متصلاً، يعود Open Headunit تلقائيًا إلى الميكروفون الافتراضي للنظام.</string>
+    <string name="mic_device_auto">تلقائي (افتراضي النظام)</string>
+    <string name="mic_device_not_connected">%1$s (غير متصل — استخدام الافتراضي)</string>
+    <string name="mic_device_type_bt_sco">Bluetooth</string>
+    <string name="mic_device_type_bt_le">Bluetooth LE</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">سماعة سلكية</string>
+    <string name="mic_device_type_builtin">مدمج</string>
 </resources>

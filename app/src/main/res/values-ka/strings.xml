@@ -106,6 +106,12 @@
     <string name="current_light_reading">მიმდინარე განათება: %d Lux</string>
     <string name="current_brightness_reading">მიმდინარე სიკაშკაშე: %d / 255</string>
     <string name="enable_fine_lux_control">ზუსტი კონტროლი (0–100 Lux)</string>
+    <string name="light_sensor_hysteresis_title">ჰისტერეზისი</string>
+    <string name="light_sensor_hysteresis_help">ბუფერი ზღვარს ზემოთ დღის რეჟიმში დაბრუნებამდე (აციმციმების თავიდან ასაცილებლად)</string>
+    <string name="light_sensor_hysteresis_hint">დამატებითი სინათლის ბუფერი დღის რეჟიმში დასაბრუნებლად. მაღალი მნიშვნელობები ამცირებს ციმციმს ცვალებად ამინდში.</string>
+    <string name="light_sensor_delay_title">გადართვის დაყოვნება</string>
+    <string name="light_sensor_delay_help">რამდენ ხანს უნდა დარჩეს სინათლე ზღვარს მიღმა გადართვამდე</string>
+    <string name="light_sensor_delay_hint">ლოდინის დრო წამებში დღისა და ღამის რეჟიმებს შორის გადართვამდე.</string>
     <string name="car_signal_calibration_info_format">მიმდინარე car_mode: %1$d. მაპინგი: %2$s.</string>
     <string name="car_signal_mapping_default">0 = დღე, არანულოვანი = ღამე</string>
     <string name="car_signal_mapping_inverted">0 = ღამე, არანულოვანი = დღე</string>
@@ -1072,6 +1078,9 @@
     <string name="dpi_row_auto_format">ავტომატური: %1$d (%2$dx%3$d dp)</string>
     <string name="dpi_row_clamped_format">%1$d, იგზავნება როგორც %2$d (%3$dx%4$d dp)</string>
     <string name="dpi_clamped_note">Android Auto-ს სჭირდება მინიმუმ 748x450 dp ტილო, ამიტომ %1$d DPI იგზავნება როგორც %2$d.</string>
+    <string name="dpi_clamped_note_portrait">პორტრეტულ რეჟიმში Android Auto-ში Google Maps უგულებელყოფს შეხებას 730 dp-ზე ვიწრო ტილოზე, ამიტომ %1$d DPI იგზავნება როგორც %2$d.</string>
+    <string name="dpi_portrait_override_note">იგზავნება როგორც %1$d DPI. პორტრეტში %2$d DPI-ზე მაღლა Android Auto-ში Google Maps შეხებას არ იღებს და რუკის ქვემოთ მედია ბარათი ქრება.</string>
+    <string name="dpi_layout_above_cap">შეხების ზღვარზე მაღლა</string>
     <string name="dpi_floor_override_note">%1$d DPI იგზავნება არჩეული მნიშვნელობით. %2$d DPI-ზე მეტის დროს ტილო Android Auto-სთვის საჭირო 748x450 dp-ზე პატარაა და შეიძლება შემცირებული განლაგება გამოჩნდეს.</string>
     <string name="onb_conn_usb_label">USB (ან ადაპტერი)</string>
     <string name="onb_connection_self_detail">ავტონომიური რეჟიმი უშვებს Android Auto-ს ამ მოწყობილობაზე ტელეფონის დაკავშირების გარეშე.</string>
@@ -2073,4 +2082,13 @@
     <string name="home_action_connect_carplay_usb">USB კავშირის შემოწმება</string>
     <string name="carplay_connecting">Apple CarPlay-თან დაკავშირება…</string>
     <string name="exit_dialog_title_carplay">გამოვიდეთ Apple CarPlay-დან?</string>
+    <string name="mic_preferred_device">მიკროფონის მოწყობილობა</string>
+    <string name="mic_preferred_device_help">აირჩიეთ კონკრეტული მიკროფონის შემავალი (მაგ. Bluetooth ყურსასმენი, USB მიკროფონი ან ჩაშენებული მიკროფონი). თუ არჩეული მოწყობილობა არ არის დაკავშირებული, Open Headunit ავტომატურად გადაერთვება სისტემის სტანდარტულ მიკროფონზე.</string>
+    <string name="mic_device_auto">ავტომატური (სისტემის სტანდარტული)</string>
+    <string name="mic_device_not_connected">%1$s (არ არის დაკავშირებული — სტანდარტული)</string>
+    <string name="mic_device_type_bt_sco">Bluetooth</string>
+    <string name="mic_device_type_bt_le">Bluetooth LE</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">სადენიანი ყურსასმენი</string>
+    <string name="mic_device_type_builtin">ჩაშენებული</string>
 </resources>

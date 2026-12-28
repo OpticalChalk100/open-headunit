@@ -104,6 +104,12 @@
     <string name="threshold_brightness_hint">当屏幕亮度低于此值时启用深色模式。Android 报告的亮度范围为 0–255，但实际范围可能因设备而异。您可能需要多次尝试，才能找到适合您设备的阈值。</string>
     <string name="current_light_reading">当前光线：%d Lux</string>
     <string name="enable_fine_lux_control">精细控制（0–100 Lux）</string>
+    <string name="light_sensor_hysteresis_title">迟滞范围</string>
+    <string name="light_sensor_hysteresis_help">切换回日间模式前高于阈值的缓冲（防止频繁闪烁）</string>
+    <string name="light_sensor_hysteresis_hint">返回日间模式所需的额外亮度缓冲。数值越高，阴天或光线变化时越不易闪烁。</string>
+    <string name="light_sensor_delay_title">切换延迟</string>
+    <string name="light_sensor_delay_help">光线超过阈值后需要保持多久才切换</string>
+    <string name="light_sensor_delay_hint">在日间模式与夜间模式之间切换前的等待时间（秒）。</string>
     <string name="car_signal_calibration_info_format">当前 car_mode：%1$d。映射：%2$s。</string>
     <string name="car_signal_mapping_default">0 = 白天，非 0 = 夜间</string>
     <string name="car_signal_mapping_inverted">0 = 夜间，非 0 = 白天</string>
@@ -1144,6 +1150,9 @@
     <string name="dpi_row_auto_format">自动：%1$d（%2$dx%3$d dp）</string>
     <string name="dpi_row_clamped_format">%1$d，作为 %2$d 发送（%3$dx%4$d dp）</string>
     <string name="dpi_clamped_note">Android Auto 需要至少 748x450 dp 的画布，因此 %1$d DPI 会作为 %2$d 发送。</string>
+    <string name="dpi_clamped_note_portrait">竖屏时，Android Auto 中的 Google Maps 会忽略宽度小于 730 dp 的画布上的触控，因此 %1$d DPI 会作为 %2$d 发送。</string>
+    <string name="dpi_portrait_override_note">将以 %1$d DPI 发送。竖屏下超过 %2$d DPI 时，Android Auto 上的 Google 地图不响应触摸，地图下方的媒体卡片也会消失。</string>
+    <string name="dpi_layout_above_cap">超出触摸上限</string>
     <string name="dpi_floor_override_note">%1$d DPI 会按所选值发送。超过 %2$d DPI 后，画布会小于 Android Auto 所需的 748x450 dp，可能会显示精简布局。</string>
     <string name="connection_kind_all">全部</string>
     <string name="onb_connection_all_detail">同时显示 USB 和 WiFi 设置。</string>
@@ -2090,4 +2099,13 @@
     <string name="home_action_connect_carplay_usb">检查 USB 连接</string>
     <string name="carplay_connecting">正在连接 Apple CarPlay…</string>
     <string name="exit_dialog_title_carplay">退出 Apple CarPlay？</string>
+    <string name="mic_preferred_device">麦克风设备</string>
+    <string name="mic_preferred_device_help">选择指定的麦克风输入设备（如蓝牙耳机、USB 麦克风或内置麦克风）。如果所选设备未连接，Open Headunit 会自动回退到系统默认麦克风。</string>
+    <string name="mic_device_auto">自动（系统默认）</string>
+    <string name="mic_device_not_connected">%1$s（未连接 — 使用默认）</string>
+    <string name="mic_device_type_bt_sco">蓝牙</string>
+    <string name="mic_device_type_bt_le">低功耗蓝牙</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">有线耳机</string>
+    <string name="mic_device_type_builtin">内置</string>
 </resources>

@@ -104,6 +104,12 @@
     <string name="threshold_brightness_hint">當螢幕亮度低於此值時啟用深色模式。Android 以 0–255 回報亮度，但實際範圍可能因裝置而異。你可能需要多試幾次，才能找到適合你裝置的門檻值。</string>
     <string name="current_light_reading">目前光線：%d Lux</string>
     <string name="enable_fine_lux_control">精細控制 (0–100 Lux)</string>
+    <string name="light_sensor_hysteresis_title">遲滯範圍</string>
+    <string name="light_sensor_hysteresis_help">切換回日間模式前高於閾值的緩衝（防止頻繁閃爍）</string>
+    <string name="light_sensor_hysteresis_hint">返回日間模式所需的額外亮度緩衝。數值越高，陰天或光線變化時越不易閃爍。</string>
+    <string name="light_sensor_delay_title">切換延遲</string>
+    <string name="light_sensor_delay_help">光線超過閾值後需要保持多久才切換</string>
+    <string name="light_sensor_delay_hint">在日間模式與夜間模式之間切換前的等待時間（秒）。</string>
     <string name="car_signal_calibration_info_format">目前 car_mode：%1$d。對應：%2$s。</string>
     <string name="car_signal_mapping_default">0 = 白天，非 0 = 夜間</string>
     <string name="car_signal_mapping_inverted">0 = 夜間，非 0 = 白天</string>
@@ -1142,6 +1148,9 @@
     <string name="dpi_row_auto_format">自動：%1$d（%2$dx%3$d dp）</string>
     <string name="dpi_row_clamped_format">%1$d，以 %2$d 傳送（%3$dx%4$d dp）</string>
     <string name="dpi_clamped_note">Android Auto 需要至少 748x450 dp 的畫布，因此 %1$d DPI 會以 %2$d 傳送。</string>
+    <string name="dpi_clamped_note_portrait">直向時，Android Auto 中的 Google Maps 會忽略寬度小於 730 dp 的畫布上的觸控，因此 %1$d DPI 會以 %2$d 傳送。</string>
+    <string name="dpi_portrait_override_note">將以 %1$d DPI 傳送。直向下超過 %2$d DPI 時，Android Auto 上的 Google 地圖不回應觸控，地圖下方的媒體卡片也會消失。</string>
+    <string name="dpi_layout_above_cap">超出觸控上限</string>
     <string name="dpi_floor_override_note">%1$d DPI 會依所選值傳送。超過 %2$d DPI 後，畫布會小於 Android Auto 所需的 748x450 dp，可能會顯示精簡版面配置。</string>
     <string name="onb_conn_usb_label">USB（或轉接器）</string>
     <string name="onb_connection_self_detail">本機模式會在這台裝置上執行 Android Auto，不需連接手機。</string>
@@ -2090,4 +2099,13 @@
     <string name="home_action_connect_carplay_usb">檢查 USB 連線</string>
     <string name="carplay_connecting">正在連接 Apple CarPlay…</string>
     <string name="exit_dialog_title_carplay">結束 Apple CarPlay？</string>
+    <string name="mic_preferred_device">麥克風裝置</string>
+    <string name="mic_preferred_device_help">選擇指定的麥克風輸入裝置（例如藍牙耳機、USB 麥克風或內建麥克風）。若所選裝置未連線，Open Headunit 會自動退回使用系統預設麥克風。</string>
+    <string name="mic_device_auto">自動（系統預設）</string>
+    <string name="mic_device_not_connected">%1$s（未連線 — 使用預設）</string>
+    <string name="mic_device_type_bt_sco">藍牙</string>
+    <string name="mic_device_type_bt_le">低功耗藍牙</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">有線耳機</string>
+    <string name="mic_device_type_builtin">內建</string>
 </resources>

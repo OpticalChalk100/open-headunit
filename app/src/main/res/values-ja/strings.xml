@@ -105,6 +105,12 @@
     <string name="threshold_brightness_hint">画面の明るさがこの値よりも低い場合、ダークモードが有効になります。Android上では明るさが0~255の範囲で表されますが、実際の範囲はデバイスによって異なる場合があります。そのため、お使いのデバイスに最適な値を見つける必要があります。</string>
     <string name="current_light_reading">現在の明るさ: %d ルクス</string>
     <string name="enable_fine_lux_control">微調整 (0–100 ルクス)</string>
+    <string name="light_sensor_hysteresis_title">ヒステリシス</string>
+    <string name="light_sensor_hysteresis_help">昼モードに戻る前のしきい値上乗せ幅（ちらつき防止）</string>
+    <string name="light_sensor_hysteresis_hint">昼モードへ戻るために必要な追加の明るさ幅。値を大きくすると天候変化時のちらつきを抑えます。</string>
+    <string name="light_sensor_delay_title">切り替え遅延</string>
+    <string name="light_sensor_delay_help">切り替える前に明るさがしきい値を超えた状態を維持する時間</string>
+    <string name="light_sensor_delay_hint">昼モードと夜モードを切り替えるまでの待機時間（秒）。</string>
     <string name="car_signal_calibration_info_format">現在のcar_mode: %1$d。マッピング: %2$s。</string>
     <string name="car_signal_mapping_default">0 = 昼、0以外 = 夜</string>
     <string name="car_signal_mapping_inverted">0 = 夜、0以外 = 昼</string>
@@ -1151,6 +1157,9 @@
     <string name="dpi_row_auto_format">自動: %1$d (%2$dx%3$d dp)</string>
     <string name="dpi_row_clamped_format">%1$d、送信値 %2$d (%3$dx%4$d dp)</string>
     <string name="dpi_clamped_note">Android Autoには748x450 dp以上のキャンバスが必要なため、%1$d DPIは%2$dとして送信されます。</string>
+    <string name="dpi_clamped_note_portrait">縦向きでは、Android Auto上のGoogle Mapsは幅730 dp未満のキャンバスでタッチを受け付けないため、%1$d DPIは%2$dとして送信されます。</string>
+    <string name="dpi_portrait_override_note">%1$d DPIとして送信されます。縦向きで%2$d DPIを超えると、Android Auto上のGoogle Mapsはタッチを受け付けず、地図の下のメディアカードも表示されません。</string>
+    <string name="dpi_layout_above_cap">タッチ上限を超えています</string>
     <string name="dpi_floor_override_note">%1$d DPIは選択どおりに送信されます。%2$d DPIを超えると、キャンバスがAndroid Autoに必要な748x450 dpより小さくなり、縮小されたレイアウトで表示される場合があります。</string>
     <string name="onb_conn_usb_label">USB（またはアダプター）</string>
     <string name="onb_connection_self_detail">セルフモードでは、スマートフォンを接続せずにこの端末で Android Auto を実行します。</string>
@@ -2094,4 +2103,13 @@
     <string name="home_action_connect_carplay_usb">USB接続を確認</string>
     <string name="carplay_connecting">Apple CarPlayに接続中…</string>
     <string name="exit_dialog_title_carplay">Apple CarPlayを終了しますか？</string>
+    <string name="mic_preferred_device">マイクデバイス</string>
+    <string name="mic_preferred_device_help">特定のマイク入力（Bluetoothヘッドセット、USBマイク、内蔵マイクなど）を選択します。選択したデバイスが未接続の場合、Open Headunitは自動的にシステムのデフォルトマイクにフォールバックします。</string>
+    <string name="mic_device_auto">自動（システムデフォルト）</string>
+    <string name="mic_device_not_connected">%1$s（未接続 — デフォルト使用中）</string>
+    <string name="mic_device_type_bt_sco">Bluetooth</string>
+    <string name="mic_device_type_bt_le">Bluetooth LE</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">有線ヘッドセット</string>
+    <string name="mic_device_type_builtin">内蔵</string>
 </resources>

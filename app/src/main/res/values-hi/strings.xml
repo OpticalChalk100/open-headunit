@@ -205,6 +205,9 @@
     <string name="dpi_row_auto_format">स्वचालित: %1$d (%2$dx%3$d dp)</string>
     <string name="dpi_row_clamped_format">%1$d, %2$d के रूप में भेजा गया (%3$dx%4$d dp)</string>
     <string name="dpi_clamped_note">Android Auto को कम से कम 748x450 dp का कैनवास चाहिए, इसलिए %1$d DPI को %2$d के रूप में भेजा जाता है।</string>
+    <string name="dpi_clamped_note_portrait">पोर्ट्रेट में Android Auto पर Google Maps 730 dp से संकरे कैनवास पर टच को अनदेखा करता है, इसलिए %1$d DPI को %2$d के रूप में भेजा जाता है।</string>
+    <string name="dpi_portrait_override_note">%1$d DPI के रूप में भेजा गया। पोर्ट्रेट में %2$d DPI से ऊपर Android Auto पर Google Maps स्पर्श नहीं लेता और मैप के नीचे का मीडिया कार्ड गायब हो जाता है।</string>
+    <string name="dpi_layout_above_cap">स्पर्श सीमा से ऊपर</string>
     <string name="dpi_floor_override_note">%1$d DPI को चुने गए मान के अनुसार भेजा जाता है। %2$d DPI से ऊपर कैनवास उस 748x450 dp से छोटा हो जाता है जो Android Auto को चाहिए, और सीमित लेआउट दिख सकता है।</string>
     <string name="dpi_value_format">%1$d DPI</string>
     <string name="dpi_input_hint">DPI</string>
@@ -322,6 +325,12 @@
     <string name="current_light_reading">मौजूदा रोशनी: %d Lux</string>
     <string name="current_brightness_reading">स्क्रीन की मौजूदा रोशनी: %d / 255</string>
     <string name="enable_fine_lux_control">सटीक नियंत्रण (0–100 Lux)</string>
+    <string name="light_sensor_hysteresis_title">हिस्टैरिसीस</string>
+    <string name="light_sensor_hysteresis_help">दिन के मोड पर लौटने से पहले सीमा के ऊपर बफ़र (झिलमिलाहट रोकता है)</string>
+    <string name="light_sensor_hysteresis_hint">दिन के मोड पर लौटने के लिए अतिरिक्त प्रकाश बफ़र। उच्च मान बदलते मौसम में झिलमिलाहट कम करते हैं।</string>
+    <string name="light_sensor_delay_title">स्विचिंग विलंब</string>
+    <string name="light_sensor_delay_help">स्विच करने से पहले रोशनी को सीमा के पार कितनी देर रहना चाहिए</string>
+    <string name="light_sensor_delay_hint">दिन और रात मोड के बीच स्विच करने से पहले सेकंड में प्रतीक्षा समय।</string>
     <string name="car_signal_calibration_info_format">वर्तमान car_mode: %1$d. मैपिंग: %2$s.</string>
     <string name="car_signal_mapping_default">0 = दिन, शून्य नहीं = रात</string>
     <string name="car_signal_mapping_inverted">0 = रात, शून्य नहीं = दिन</string>
@@ -2138,4 +2147,13 @@
     <string name="home_action_connect_carplay_usb">USB कनेक्शन जांचें</string>
     <string name="carplay_connecting">Apple CarPlay से कनेक्ट हो रहा है…</string>
     <string name="exit_dialog_title_carplay">Apple CarPlay से बाहर निकलें?</string>
+    <string name="mic_preferred_device">माइक्रोफ़ोन डिवाइस</string>
+    <string name="mic_preferred_device_help">एक विशिष्ट माइक्रोफ़ोन इनपुट चुनें (जैसे Bluetooth हेडसेट, USB माइक या बिल्ट-इन माइक)। यदि चुना गया डिवाइस कनेक्ट नहीं है, तो Open Headunit स्वचालित रूप से सिस्टम डिफ़ॉल्ट माइक्रोफ़ोन का उपयोग करता है।</string>
+    <string name="mic_device_auto">स्वचालित (सिस्टम डिफ़ॉल्ट)</string>
+    <string name="mic_device_not_connected">%1$s (कनेक्ट नहीं — डिफ़ॉल्ट उपयोग में)</string>
+    <string name="mic_device_type_bt_sco">Bluetooth</string>
+    <string name="mic_device_type_bt_le">Bluetooth LE</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">वायर्ड हेडसेट</string>
+    <string name="mic_device_type_builtin">बिल्ट-इन</string>
 </resources>

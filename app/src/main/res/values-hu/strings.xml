@@ -105,6 +105,12 @@
     <string name="threshold_brightness_hint">A sötét mód akkor kapcsol be, ha a képernyő fényereje az érték alá csökken. Az Android a fényerőt 0–255 közötti értékként adja meg, de a tényleges tartomány eszközönként eltérhet. Lehet, hogy kísérletezned kell, mire megtalálod az eszközödhöz illő küszöbértéket.</string>
     <string name="current_light_reading">Aktuális fény: %d lux</string>
     <string name="enable_fine_lux_control">Finom szabályozás (0–100 Lux)</string>
+    <string name="light_sensor_hysteresis_title">Hiszterézis</string>
+    <string name="light_sensor_hysteresis_help">Tartalék a küszöb felett a nappali módba való visszaváltás előtt (megelőzi a villogást)</string>
+    <string name="light_sensor_hysteresis_hint">Extra fénytartalék a nappali módba való visszatéréshez. A nagyobb értékek csökkentik a villogást változékony időben.</string>
+    <string name="light_sensor_delay_title">Váltási késleltetés</string>
+    <string name="light_sensor_delay_help">Mennyi ideig kell a fénynek a küszöbön túl maradnia a váltás előtt</string>
+    <string name="light_sensor_delay_hint">Várakozási idő másodpercben a nappali és éjszakai mód közötti váltás előtt.</string>
     <string name="car_signal_calibration_info_format">Jelenlegi car_mode: %1$d. Leképezés: %2$s.</string>
     <string name="car_signal_mapping_default">0 = Nappal, nem nulla = Éjszaka</string>
     <string name="car_signal_mapping_inverted">0 = Éjszaka, nem nulla = Nappal</string>
@@ -1143,6 +1149,9 @@
     <string name="dpi_row_auto_format">Automatikus: %1$d (%2$dx%3$d dp)</string>
     <string name="dpi_row_clamped_format">%1$d, elküldve mint %2$d (%3$dx%4$d dp)</string>
     <string name="dpi_clamped_note">Az Android Autónak legalább 748x450 dp-s vászon kell, ezért a(z) %1$d DPI helyett %2$d megy ki.</string>
+    <string name="dpi_clamped_note_portrait">Álló tájolásban a Google Maps az Android Autóban figyelmen kívül hagyja az érintést a 730 dp-nél keskenyebb vásznon, ezért a(z) %1$d DPI helyett %2$d megy ki.</string>
+    <string name="dpi_portrait_override_note">%1$d DPI-ként küldve. Álló tájolásban %2$d DPI felett a Google Térkép az Android Autóban nem fogad érintést, és a térkép alatti médiakártya eltűnik.</string>
+    <string name="dpi_layout_above_cap">Az érintési határ felett</string>
     <string name="dpi_floor_override_note">A(z) %1$d DPI a választott értékkel megy ki. %2$d DPI fölött a vászon kisebb, mint az Android Autónak szükséges 748x450 dp, és csökkentett elrendezés jelenhet meg.</string>
     <string name="onb_conn_usb_label">USB (vagy adapter)</string>
     <string name="onb_connection_self_detail">Az önálló mód telefon csatlakoztatása nélkül futtatja az Android Autót ezen az eszközön.</string>
@@ -2088,4 +2097,13 @@
     <string name="home_action_connect_carplay_usb">USB-kapcsolat ellenőrzése</string>
     <string name="carplay_connecting">Csatlakozás az Apple CarPlay-hez…</string>
     <string name="exit_dialog_title_carplay">Kilépés az Apple CarPlay-ből?</string>
+    <string name="mic_preferred_device">Mikrofon eszköz</string>
+    <string name="mic_preferred_device_help">Válasszon egy adott mikrofonbemenetet (pl. Bluetooth headset, USB mikrofon vagy beépített mikrofon). Ha a kiválasztott eszköz nincs csatlakoztatva, az Open Headunit automatikusan a rendszer alapértelmezett mikrofonjára vált.</string>
+    <string name="mic_device_auto">Automatikus (rendszer alapértelmezett)</string>
+    <string name="mic_device_not_connected">%1$s (nincs csatlakoztatva — alapértelmezett)</string>
+    <string name="mic_device_type_bt_sco">Bluetooth</string>
+    <string name="mic_device_type_bt_le">Bluetooth LE</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">Vezetékes headset</string>
+    <string name="mic_device_type_builtin">Beépített</string>
 </resources>

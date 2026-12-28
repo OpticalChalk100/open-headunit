@@ -205,6 +205,9 @@
     <string name="dpi_row_auto_format">Otomatis: %1$d (%2$dx%3$d dp)</string>
     <string name="dpi_row_clamped_format">%1$d, dikirim sebagai %2$d (%3$dx%4$d dp)</string>
     <string name="dpi_clamped_note">Android Auto membutuhkan kanvas minimal 748x450 dp, sehingga %1$d DPI dikirim sebagai %2$d.</string>
+    <string name="dpi_clamped_note_portrait">Dalam mode potret, Google Maps di Android Auto mengabaikan sentuhan pada kanvas yang lebih sempit dari 730 dp, sehingga %1$d DPI dikirim sebagai %2$d.</string>
+    <string name="dpi_portrait_override_note">Dikirim sebagai %1$d DPI. Dalam potret di atas %2$d DPI, Google Maps di Android Auto tidak menerima sentuhan dan kartu media di bawah peta hilang.</string>
+    <string name="dpi_layout_above_cap">Di atas batas sentuhan</string>
     <string name="dpi_floor_override_note">%1$d DPI dikirim sesuai pilihan. Di atas %2$d DPI, kanvas menjadi lebih kecil dari 748x450 dp yang dibutuhkan Android Auto, dan tata letak yang ditampilkan bisa lebih sederhana.</string>
     <string name="dpi_value_format">%1$d DPI</string>
     <string name="dpi_input_hint">DPI</string>
@@ -322,6 +325,12 @@
     <string name="current_light_reading">Cahaya saat ini: %d Lux</string>
     <string name="current_brightness_reading">Kecerahan saat ini: %d / 255</string>
     <string name="enable_fine_lux_control">Kontrol presisi (0–100 Lux)</string>
+    <string name="light_sensor_hysteresis_title">Histeresis</string>
+    <string name="light_sensor_hysteresis_help">Penyangga di atas ambang sebelum kembali ke mode siang (mencegah kedipan)</string>
+    <string name="light_sensor_hysteresis_hint">Penyangga cahaya tambahan untuk kembali ke mode siang. Nilai lebih tinggi mengurangi kedipan saat cuaca berubah.</string>
+    <string name="light_sensor_delay_title">Jeda Peralihan</string>
+    <string name="light_sensor_delay_help">Berapa lama cahaya harus bertahan melewati ambang sebelum beralih</string>
+    <string name="light_sensor_delay_hint">Waktu tunggu dalam detik sebelum beralih antara mode siang dan malam.</string>
     <string name="car_signal_calibration_info_format">car_mode saat ini: %1$d. Pemetaan: %2$s.</string>
     <string name="car_signal_mapping_default">0 = Siang, non-zero = Malam</string>
     <string name="car_signal_mapping_inverted">0 = Malam, non-zero = Siang</string>
@@ -2139,4 +2148,13 @@
     <string name="home_action_connect_carplay_usb">Periksa koneksi USB</string>
     <string name="carplay_connecting">Menghubungkan ke Apple CarPlay…</string>
     <string name="exit_dialog_title_carplay">Keluar dari Apple CarPlay?</string>
+    <string name="mic_preferred_device">Perangkat Mikrofon</string>
+    <string name="mic_preferred_device_help">Pilih input mikrofon tertentu (seperti headset Bluetooth, mikrofon USB, atau mikrofon bawaan). Jika perangkat yang dipilih tidak terhubung, Open Headunit otomatis kembali ke mikrofon default sistem.</string>
+    <string name="mic_device_auto">Otomatis (Default Sistem)</string>
+    <string name="mic_device_not_connected">%1$s (tidak terhubung — pakai default)</string>
+    <string name="mic_device_type_bt_sco">Bluetooth</string>
+    <string name="mic_device_type_bt_le">Bluetooth LE</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">Headset Kabel</string>
+    <string name="mic_device_type_builtin">Bawaan</string>
 </resources>

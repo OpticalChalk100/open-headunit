@@ -106,6 +106,12 @@
     <string name="threshold_brightness_hint">Ekran parlaklığı bu değerin altında olduğunda koyu mod etkinleşir. Android parlaklığı 0–255 olarak bildirir ancak gerçek aralık cihaza göre değişebilir. Cihazınız için doğru eşiği denemeniz gerekebilir.</string>
     <string name="current_light_reading">Mevcut ışık: %d Lux</string>
     <string name="enable_fine_lux_control">Hassas kontrol (0–100 Lux)</string>
+    <string name="light_sensor_hysteresis_title">Histerezis</string>
+    <string name="light_sensor_hysteresis_help">Gündüz moduna dönmeden önce eşiğin üzerindeki tampon (titremeyi önler)</string>
+    <string name="light_sensor_hysteresis_hint">Gündüz moduna dönmek için gereken ek ışık tamponu. Daha yüksek değerler değişken havalarda titremeyi azaltır.</string>
+    <string name="light_sensor_delay_title">Geçiş Gecikmesi</string>
+    <string name="light_sensor_delay_help">Geçiş yapmadan önce ışığın eşik ötesinde ne kadar kalması gerektiği</string>
+    <string name="light_sensor_delay_hint">Gündüz ve gece modu arasında geçiş yapmadan önce saniye cinsinden bekleme süresi.</string>
     <string name="car_signal_calibration_info_format">Geçerli car_mode: %1$d. Eşleme: %2$s.</string>
     <string name="car_signal_mapping_default">0 = Gündüz, sıfır dışı = Gece</string>
     <string name="car_signal_mapping_inverted">0 = Gece, sıfır dışı = Gündüz</string>
@@ -1141,6 +1147,9 @@
     <string name="dpi_row_auto_format">Otomatik: %1$d (%2$dx%3$d dp)</string>
     <string name="dpi_row_clamped_format">%1$d, %2$d olarak gönderilir (%3$dx%4$d dp)</string>
     <string name="dpi_clamped_note">Android Auto en az 748x450 dp alan gerektirir, bu yüzden %1$d DPI değeri %2$d olarak gönderilir.</string>
+    <string name="dpi_clamped_note_portrait">Dikey modda Android Auto\'daki Google Maps, 730 dp\'den dar alanda dokunmayı yok sayar, bu yüzden %1$d DPI değeri %2$d olarak gönderilir.</string>
+    <string name="dpi_portrait_override_note">%1$d DPI olarak gönderilir. Dikey modda %2$d DPI üzerinde Android Auto’daki Google Haritalar dokunmayı almaz ve haritanın altındaki medya kartı kaybolur.</string>
+    <string name="dpi_layout_above_cap">Dokunma sınırının üzerinde</string>
     <string name="dpi_floor_override_note">%1$d DPI değeri seçildiği gibi gönderilir. %2$d DPI üzerinde alan, Android Auto\'nun gerektirdiği 748x450 dp\'den küçük olur ve düzen küçültülmüş görünebilir.</string>
     <string name="onb_conn_usb_label">USB (veya adaptör)</string>
     <string name="onb_connection_self_detail">Bağımsız mod, telefon bağlamadan Android Auto uygulamasını bu cihazda çalıştırır.</string>
@@ -2087,4 +2096,13 @@
     <string name="home_action_connect_carplay_usb">USB bağlantısını kontrol et</string>
     <string name="carplay_connecting">Apple CarPlay\'e bağlanılıyor…</string>
     <string name="exit_dialog_title_carplay">Apple CarPlay\'den çıkılsın mı?</string>
+    <string name="mic_preferred_device">Mikrofon Cihazı</string>
+    <string name="mic_preferred_device_help">Belirli bir mikrofon girişi seçin (ör. Bluetooth kulaklık, USB mikrofon veya dahili mikrofon). Seçili cihaz bağlı değilse Open Headunit otomatik olarak sistem varsayılan mikrofonuna geçer.</string>
+    <string name="mic_device_auto">Otomatik (Sistem Varsayılanı)</string>
+    <string name="mic_device_not_connected">%1$s (bağlı değil — varsayılan kullanılıyor)</string>
+    <string name="mic_device_type_bt_sco">Bluetooth</string>
+    <string name="mic_device_type_bt_le">Bluetooth LE</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">Kablolu Kulaklık</string>
+    <string name="mic_device_type_builtin">Dahili</string>
 </resources>

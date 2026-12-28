@@ -235,6 +235,10 @@
     <string name="dpi_row_auto_format">Auto: %1$d (%2$dx%3$d dp)</string>
     <string name="dpi_row_clamped_format">%1$d, sent as %2$d (%3$dx%4$d dp)</string>
     <string name="dpi_clamped_note">Android Auto needs a canvas of at least 748x450 dp, so %1$d DPI is sent as %2$d.</string>
+    <string name="dpi_clamped_note_portrait">In portrait, Google Maps on Android Auto ignores touch on a canvas narrower than 730 dp, so %1$d DPI is sent as %2$d.</string>
+    <string name="dpi_portrait_override_note">Sent as %1$d DPI. In portrait above %2$d DPI, Google Maps on Android Auto takes no touch and the media card under the map is gone.</string>
+    <!-- Fills dpi_expected_format; not a layout name. -->
+    <string name="dpi_layout_above_cap">Above the touch limit</string>
     <string name="dpi_floor_override_note">%1$d DPI is sent as you picked it. Above %2$d DPI the canvas is smaller than the 748x450 dp Android Auto needs, and it can show a reduced layout.</string>
     <string name="dpi_value_format">%1$d DPI</string>
     <string name="dpi_input_hint">DPI</string>
@@ -352,6 +356,12 @@
     <string name="current_light_reading">Current light: %d Lux</string>
     <string name="current_brightness_reading">Current brightness: %d / 255</string>
     <string name="enable_fine_lux_control">Fine control (0–100 Lux)</string>
+    <string name="light_sensor_hysteresis_title">Hysteresis</string>
+    <string name="light_sensor_hysteresis_help">Buffer above the threshold before switching back to day mode (prevents flickering)</string>
+    <string name="light_sensor_hysteresis_hint">Extra light buffer required to return to day mode. Higher values reduce flickering in changing weather.</string>
+    <string name="light_sensor_delay_title">Switching Delay</string>
+    <string name="light_sensor_delay_help">How long light must stay past the threshold before switching</string>
+    <string name="light_sensor_delay_hint">Wait time in seconds before switching between day and night mode.</string>
     <string name="car_signal_calibration_info_format">Current car_mode: %1$d. Mapping: %2$s.</string>
     <string name="car_signal_mapping_default">0 = Day, non-zero = Night</string>
     <string name="car_signal_mapping_inverted">0 = Night, non-zero = Day</string>
@@ -2231,4 +2241,13 @@
     <string name="bg_color_green">Green</string>
     <string name="bg_color_blue">Blue</string>
     <string name="bg_color_hex_hint">Color (#RRGGBB)</string>
+    <string name="mic_preferred_device">Microphone Device</string>
+    <string name="mic_preferred_device_help">Choose a specific microphone input (such as a Bluetooth headset, USB mic, or built-in mic). If the selected device is not connected, Open Headunit automatically falls back to the system default microphone.</string>
+    <string name="mic_device_auto">Automatic (System Default)</string>
+    <string name="mic_device_not_connected">%1$s (not connected — using default)</string>
+    <string name="mic_device_type_bt_sco">Bluetooth</string>
+    <string name="mic_device_type_bt_le">Bluetooth LE</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">Wired Headset</string>
+    <string name="mic_device_type_builtin">Built-in</string>
 </resources>

@@ -207,6 +207,9 @@
     <string name="dpi_row_auto_format">Automatique : %1$d (%2$dx%3$d dp)</string>
     <string name="dpi_row_clamped_format">%1$d, envoyé comme %2$d (%3$dx%4$d dp)</string>
     <string name="dpi_clamped_note">Android Auto exige une zone d\'au moins 748x450 dp. Les %1$d DPI sont donc envoyés comme %2$d.</string>
+    <string name="dpi_clamped_note_portrait">En mode portrait, Google Maps sur Android Auto ignore le toucher sur une zone de moins de 730 dp de large. Les %1$d DPI sont donc envoyés comme %2$d.</string>
+    <string name="dpi_portrait_override_note">Envoyé comme %1$d DPI. En portrait au-dessus de %2$d DPI, Google Maps sur Android Auto ne prend plus le toucher et la carte multimédia sous la carte disparaît.</string>
+    <string name="dpi_layout_above_cap">Au-dessus de la limite tactile</string>
     <string name="dpi_floor_override_note">Les %1$d DPI sont envoyés tels que choisis. Au-delà de %2$d DPI, la zone est plus petite que les 748x450 dp requis par Android Auto, et l\'affichage peut être réduit.</string>
     <string name="dpi_value_format">%1$d DPI</string>
     <string name="dpi_input_hint">DPI</string>
@@ -316,6 +319,12 @@
     <string name="current_light_reading">Lumière actuelle : %d lux</string>
     <string name="current_brightness_reading">Luminosité actuelle : %d / 255</string>
     <string name="enable_fine_lux_control">Réglage fin (0–100 lux)</string>
+    <string name="light_sensor_hysteresis_title">Hystérésis</string>
+    <string name="light_sensor_hysteresis_help">Marge au-dessus du seuil avant de repasser en mode jour (évite le scintillement)</string>
+    <string name="light_sensor_hysteresis_hint">Marge lumineuse supplémentaire requise pour revenir en mode jour. Des valeurs plus élevées réduisent le scintillement par temps changeant.</string>
+    <string name="light_sensor_delay_title">Délai de basculement</string>
+    <string name="light_sensor_delay_help">Durée pendant laquelle la luminosité doit rester au-delà du seuil avant de basculer</string>
+    <string name="light_sensor_delay_hint">Temps d\'attente en secondes avant de passer entre le mode jour et le mode nuit.</string>
     <string name="car_signal_calibration_info_format">car_mode actuel : %1$d. Correspondance : %2$s.</string>
     <string name="car_signal_mapping_default">0 = Jour, non nul = Nuit</string>
     <string name="car_signal_mapping_inverted">0 = Nuit, non nul = Jour</string>
@@ -2133,4 +2142,13 @@
     <string name="home_action_connect_carplay_usb">Vérifier la connexion USB</string>
     <string name="carplay_connecting">Connexion à Apple CarPlay…</string>
     <string name="exit_dialog_title_carplay">Quitter Apple CarPlay ?</string>
+    <string name="mic_preferred_device">Périphérique microphone</string>
+    <string name="mic_preferred_device_help">Choisissez une entrée microphone précise (casque Bluetooth, micro USB ou micro intégré). Si l\'appareil choisi n\'est pas connecté, Open Headunit bascule automatiquement sur le microphone par défaut du système.</string>
+    <string name="mic_device_auto">Automatique (par défaut du système)</string>
+    <string name="mic_device_not_connected">%1$s (non connecté — défaut utilisé)</string>
+    <string name="mic_device_type_bt_sco">Bluetooth</string>
+    <string name="mic_device_type_bt_le">Bluetooth LE</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">Casque filaire</string>
+    <string name="mic_device_type_builtin">Intégré</string>
 </resources>

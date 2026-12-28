@@ -206,6 +206,9 @@
     <string name="dpi_row_auto_format">Automático: %1$d (%2$dx%3$d dp)</string>
     <string name="dpi_row_clamped_format">%1$d, enviado como %2$d (%3$dx%4$d dp)</string>
     <string name="dpi_clamped_note">O Android Auto precisa de uma área de, pelo menos, 748x450 dp, por isso %1$d DPI é enviado como %2$d.</string>
+    <string name="dpi_clamped_note_portrait">Na vertical, o Google Maps no Android Auto ignora o toque numa área mais estreita do que 730 dp, por isso %1$d DPI é enviado como %2$d.</string>
+    <string name="dpi_portrait_override_note">Enviado como %1$d DPI. Em vertical acima de %2$d DPI, o Google Maps no Android Auto não recebe toques e o cartão multimédia sob o mapa desaparece.</string>
+    <string name="dpi_layout_above_cap">Acima do limite de toque</string>
     <string name="dpi_floor_override_note">%1$d DPI é enviado como escolhido. Acima de %2$d DPI, a área fica menor do que os 748x450 dp de que o Android Auto precisa, e pode surgir um esquema reduzido.</string>
     <string name="dpi_value_format">%1$d DPI</string>
     <string name="dpi_input_hint">DPI</string>
@@ -323,6 +326,12 @@
     <string name="current_light_reading">Luz atual: %d Lux</string>
     <string name="current_brightness_reading">Brilho atual: %d / 255</string>
     <string name="enable_fine_lux_control">Controlo preciso (0–100 Lux)</string>
+    <string name="light_sensor_hysteresis_title">Histerese</string>
+    <string name="light_sensor_hysteresis_help">Margem acima do limiar antes de voltar ao modo diurno (evita cintilação)</string>
+    <string name="light_sensor_hysteresis_hint">Margem extra de luz necessária para regressar ao modo diurno. Valores mais elevados reduzem a cintilação com tempo variável.</string>
+    <string name="light_sensor_delay_title">Atraso de comutação</string>
+    <string name="light_sensor_delay_help">Durante quanto tempo a luz deve manter-se além do limiar antes de mudar</string>
+    <string name="light_sensor_delay_hint">Tempo de espera em segundos antes de alternar entre o modo diurno e noturno.</string>
     <string name="car_signal_calibration_info_format">car_mode atual: %1$d. Mapeamento: %2$s.</string>
     <string name="car_signal_mapping_default">0 = Dia, diferente de zero = Noite</string>
     <string name="car_signal_mapping_inverted">0 = Noite, diferente de zero = Dia</string>
@@ -2140,4 +2149,13 @@
     <string name="home_action_connect_carplay_usb">Verificar ligação USB</string>
     <string name="carplay_connecting">A ligar ao Apple CarPlay…</string>
     <string name="exit_dialog_title_carplay">Sair do Apple CarPlay?</string>
+    <string name="mic_preferred_device">Dispositivo de microfone</string>
+    <string name="mic_preferred_device_help">Escolha uma entrada de microfone específica (como auricular Bluetooth, microfone USB ou microfone integrado). Se o dispositivo escolhido não estiver ligado, o Open Headunit regressa automaticamente ao microfone predefinido do sistema.</string>
+    <string name="mic_device_auto">Automático (predefinido do sistema)</string>
+    <string name="mic_device_not_connected">%1$s (não ligado — a usar predefinido)</string>
+    <string name="mic_device_type_bt_sco">Bluetooth</string>
+    <string name="mic_device_type_bt_le">Bluetooth LE</string>
+    <string name="mic_device_type_usb">USB</string>
+    <string name="mic_device_type_wired">Auricular com fio</string>
+    <string name="mic_device_type_builtin">Integrado</string>
 </resources>
