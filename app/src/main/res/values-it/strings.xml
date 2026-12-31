@@ -679,7 +679,11 @@
     <string name="performance_overlay_no_lines">Nessuna riga</string>
     <string name="show_performance_overlay">Mostra pannello prestazioni</string>
     <string name="overlay_position">Posizione del pannello prestazioni</string>
-    <string name="overlay_position_help">Mette il riquadro delle misure nell\'angolo in alto a sinistra o in alto a destra dell\'immagine. Spostalo se una barra dello schermo dell\'unità copre quell\'angolo.</string>
+    <string name="overlay_position_help">Mette il riquadro delle misure sull’immagine: in alto a sinistra, in alto a destra o in un punto a tua scelta con Personalizzata. Spostalo se una barra dello schermo dell’unità lo copre. Puoi trascinare il riquadro nell’anteprima.</string>
+    <string name="overlay_position_custom">Personalizzata</string>
+    <string name="overlay_position_custom_value">Personalizzata (X %1$d%%, Y %2$d%%)</string>
+    <string name="overlay_position_x">Posizione orizzontale</string>
+    <string name="overlay_position_y">Posizione verticale</string>
     <string name="show_performance_overlay_description">Mostra FPS, carico CPU, temperatura ed età del fotogramma sopra la proiezione.</string>
     <string name="show_performance_overlay_help">Mostra sopra l\'immagine di Android Auto un piccolo riquadro con misure in tempo reale, ad esempio frame rate, carico del processore e temperatura. Usalo per capire perché l\'immagine è lenta. Scegli le misure nelle righe sotto. Il riquadro appare solo su questa unità, non sul telefono.</string>
 
@@ -894,10 +898,10 @@
     <string name="carplay_box_title">Box CarPlay (sperimentale)</string>
     <string name="carplay_box_plug_phone">Collega l\'iPhone al box CarPlay</string>
     <string name="carplay_box_bt_name">Oppure associa il telefono via Bluetooth a %1$s</string>
-    <string name="carplay_box_description">Apre un box CarPlay collegato. Tieni aperta questa app. Non testato con un iPhone.</string>
+    <string name="carplay_box_description">Apre un box CarPlay collegato. Tieni aperta questa app.</string>
     <string name="carplay_native_header">CarPlay nativo (sperimentale)</string>
-    <string name="carplay_native_title">CarPlay nativo via USB</string>
-    <string name="carplay_native_description">Sperimentale. iOS 17 e la tua identità Apple. Occupa lo slot VPN.</string>
+    <string name="carplay_native_title">CarPlay nativo</string>
+    <string name="carplay_native_description">Sperimentale. iOS 17 e chip MFi o la tua identità Apple.</string>
     <string name="carplay_native_unavailable_api">Richiede Android 5.0 o versioni successive</string>
     <string name="carplay_native_unavailable_floor">Richiede Android 4.2 o versioni successive</string>
     <string name="carplay_wireless_link">Rete CarPlay wireless</string>
@@ -908,18 +912,18 @@
     <string name="carplay_network_ssid_message">Il nome dell\'hotspot o della rete WiFi a cui è connessa l\'autoradio. Lascia vuoto per usare la rete a cui l\'autoradio è già connessa.</string>
     <string name="carplay_network_password">Password della rete</string>
     <string name="carplay_network_password_message">La password di quella rete. L\'autoradio la invia all\'iPhone tramite Bluetooth. Non è inclusa nell\'esportazione delle impostazioni.</string>
-    <string name="carplay_native_unavailable_tunnel">Questa build non ha un tunnel VPN per CarPlay</string>
-    <string name="carplay_native_unavailable_signer">Importa prima la tua identità Apple</string>
-    <string name="carplay_native_consent_denied">Autorizzazione VPN negata. CarPlay nativo resta disattivato.</string>
-    <string name="carplay_native_tunnel_checking">Controllo del tunnel VPN...</string>
+    <string name="carplay_native_unavailable_signer">Richiede un chip MFi o la tua identità Apple</string>
     <string name="carplay_native_status">Firmatario Apple</string>
     <string name="carplay_native_checking">Controllo di questa unità...</string>
     <string name="carplay_native_signer_chip">Firmatario: chip MFi</string>
     <string name="carplay_native_signer_file">Firmatario: file importato</string>
     <string name="carplay_native_signer_link">Firmatario: LIVI Link</string>
     <string name="carplay_native_signer_none">Firmatario: nessuno</string>
-    <string name="carplay_native_chip_candidate">Percorso MFi trovato (%1$s), chip sconosciuto</string>
-    <string name="carplay_native_chip_none">Nessun percorso MFi (%1$s)</string>
+    <string name="carplay_native_chip_none">Nessun chip MFi</string>
+    <string name="carplay_native_chip_search">Tocca per cercare un chip MFi</string>
+    <string name="carplay_native_chip_found">Chip MFi trovato</string>
+    <string name="carplay_native_chip_needs_root">Impossibile verificare la presenza di un chip MFi: serve l\'accesso root</string>
+    <string name="carplay_native_chip_unread">Impossibile verificare la presenza di un chip MFi. Tocca per riprovare</string>
     <string name="carplay_native_import">Importa certificato e chiave</string>
     <string name="carplay_native_import_hint">Scegli un file PEM con il tuo certificato e la tua chiave, oppure scegli insieme il file del certificato e il file della chiave.</string>
     <string name="carplay_native_import_ok">Certificato e chiave importati</string>
@@ -1657,6 +1661,7 @@
     <string name="aa_exit_action_oem_launcher">Torna al launcher OEM (Riduci a icona)</string>
     <string name="aa_exit_action_app_home">Torna alla Home dell\'app</string>
     <string name="aa_exit_action_disconnect">Disconnetti sessione</string>
+    <string name="aa_exit_action_dialog">Mostra finestra di uscita</string>
     <string name="logs_copied_to_clipboard">Log copiati negli appunti. Se il log superava ~250 KB, sono stati copiati solo l\'inizio e la fine per rispettare il limite degli appunti di Android. Il log completo è salvato in:\n%s</string>
     <string name="logs_copy_to_clipboard_failed">Impossibile copiare i log negli appunti</string>
     <string name="connecting_driver">Avvio di Android Auto con %s</string>
@@ -2091,8 +2096,9 @@
     <string name="onb_platform_title">Quali telefoni utilizzi?</string>
     <string name="onb_platform_help">Scegli Android Auto, Apple CarPlay o entrambi. Adatteremo i passaggi della configurazione e le impostazioni.</string>
     <string name="onb_carplay_title">Apple CarPlay</string>
-    <string name="onb_carplay_help">Scegli come collegare l\'iPhone. I dongle USB CarPlay funzionano senza certificato; CarPlay nativo richiede la propria identità MFi.</string>
+    <string name="onb_carplay_help">Scegli come collegare l\'iPhone. I dongle USB CarPlay funzionano senza certificato; CarPlay nativo richiede un chip MFi in questa unità o la propria identità MFi.</string>
     <string name="onb_carplay_hint">Consiglio: attiva Siri sull\'iPhone. Per CarPlay wireless su Android 9+, inserisci l\'indirizzo Bluetooth nelle Impostazioni se Android lo nasconde.</string>
+    <string name="onb_carplay_chip_search">Cerca un chip MFi</string>
     <string name="onb_carplay_identity_loaded">Identità MFi importata e pronta.</string>
     <string name="onb_carplay_identity_missing">Nessuna identità MFi importata (facoltativo per i dongle USB CarPlay).</string>
     <string name="home_title_carplay_ready">Collega il tuo iPhone</string>
@@ -2112,4 +2118,5 @@
     <string name="mic_device_type_usb">USB</string>
     <string name="mic_device_type_wired">Auricolare con cavo</string>
     <string name="mic_device_type_builtin">Integrato</string>
+    <string name="native_aa_wake_stuck_hint">Il telefono non si connette e questa versione di Android non consente all\'app di riavviare il Bluetooth autonomamente. Per risvegliare il telefono, spegni e riaccendi il Bluetooth del telefono o riavvia Open Headunit.</string>
 </resources>

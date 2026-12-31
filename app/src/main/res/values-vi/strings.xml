@@ -695,7 +695,11 @@
     <string name="performance_overlay_no_lines">Không có dòng</string>
     <string name="show_performance_overlay">Hiển thị lớp phủ hiệu suất</string>
     <string name="overlay_position">Vị trí lớp phủ hiệu suất</string>
-    <string name="overlay_position_help">Đặt hộp số liệu ở góc trên bên trái hoặc trên bên phải của hình ảnh. Hãy di chuyển nếu một thanh trên màn hình thiết bị che góc đó.</string>
+    <string name="overlay_position_help">Đặt hộp số liệu trên hình ảnh: góc trên bên trái, góc trên bên phải hoặc vị trí bạn chọn bằng Tuỳ chỉnh. Hãy di chuyển nếu một thanh trên màn hình thiết bị che hộp. Bạn có thể kéo hộp trong bản xem trước.</string>
+    <string name="overlay_position_custom">Tuỳ chỉnh</string>
+    <string name="overlay_position_custom_value">Tuỳ chỉnh (X %1$d%%, Y %2$d%%)</string>
+    <string name="overlay_position_x">Vị trí ngang</string>
+    <string name="overlay_position_y">Vị trí dọc</string>
     <string name="show_performance_overlay_description">Hiển thị FPS, tải CPU, nhiệt độ và độ trễ khung hình trên hình chiếu.</string>
     <string name="show_performance_overlay_help">Hiện một hộp nhỏ chứa các số liệu trực tiếp trên hình ảnh Android Auto, ví dụ tốc độ khung hình, tải bộ xử lý và nhiệt độ. Dùng để tìm lý do hình ảnh chậm. Chọn các số liệu ở những hàng bên dưới. Hộp chỉ hiện trên thiết bị này, không hiện trên điện thoại.</string>
 
@@ -861,10 +865,10 @@
     <string name="carplay_box_title">Hộp CarPlay (thử nghiệm)</string>
     <string name="carplay_box_plug_phone">Cắm iPhone vào hộp CarPlay</string>
     <string name="carplay_box_bt_name">Hoặc ghép nối điện thoại với %1$s qua Bluetooth</string>
-    <string name="carplay_box_description">Mở hộp CarPlay đã cắm. Hãy giữ ứng dụng này luôn mở. Chưa thử nghiệm với iPhone.</string>
+    <string name="carplay_box_description">Mở hộp CarPlay đã cắm. Hãy giữ ứng dụng này luôn mở.</string>
     <string name="carplay_native_header">CarPlay gốc (thử nghiệm)</string>
-    <string name="carplay_native_title">CarPlay gốc qua USB</string>
-    <string name="carplay_native_description">Thử nghiệm. iOS 17 và danh tính Apple của riêng bạn. Chiếm chỗ của VPN.</string>
+    <string name="carplay_native_title">CarPlay gốc</string>
+    <string name="carplay_native_description">Thử nghiệm. iOS 17 và chip MFi hoặc danh tính Apple của bạn.</string>
     <string name="carplay_native_unavailable_api">Cần Android 5.0 trở lên</string>
     <string name="carplay_native_unavailable_floor">Cần Android 4.2 trở lên</string>
     <string name="carplay_wireless_link">Mạng CarPlay không dây</string>
@@ -875,18 +879,18 @@
     <string name="carplay_network_ssid_message">Tên điểm phát sóng hoặc mạng WiFi mà đầu thu đang kết nối. Để trống để dùng mạng đầu thu đang kết nối.</string>
     <string name="carplay_network_password">Mật khẩu mạng</string>
     <string name="carplay_network_password_message">Mật khẩu của mạng đó. Đầu thu gửi mật khẩu cho iPhone qua Bluetooth. Mật khẩu không nằm trong bản xuất cài đặt.</string>
-    <string name="carplay_native_unavailable_tunnel">Bản dựng này không có đường hầm VPN cho CarPlay</string>
-    <string name="carplay_native_unavailable_signer">Hãy nhập danh tính Apple của riêng bạn trước</string>
-    <string name="carplay_native_consent_denied">Quyền VPN bị từ chối. CarPlay gốc vẫn tắt.</string>
-    <string name="carplay_native_tunnel_checking">Đang kiểm tra đường hầm VPN...</string>
+    <string name="carplay_native_unavailable_signer">Cần chip MFi hoặc danh tính Apple của riêng bạn</string>
     <string name="carplay_native_status">Bên ký của Apple</string>
     <string name="carplay_native_checking">Đang kiểm tra thiết bị này...</string>
     <string name="carplay_native_signer_chip">Bên ký: chip MFi</string>
     <string name="carplay_native_signer_file">Bên ký: tệp đã nhập</string>
     <string name="carplay_native_signer_link">Bên ký: LIVI Link</string>
     <string name="carplay_native_signer_none">Bên ký: không có</string>
-    <string name="carplay_native_chip_candidate">Tìm thấy đường dẫn MFi (%1$s), chưa rõ chip</string>
-    <string name="carplay_native_chip_none">Không có đường dẫn MFi (%1$s)</string>
+    <string name="carplay_native_chip_none">Không có chip MFi</string>
+    <string name="carplay_native_chip_search">Nhấn để tìm chip MFi</string>
+    <string name="carplay_native_chip_found">Đã tìm thấy chip MFi</string>
+    <string name="carplay_native_chip_needs_root">Không thể kiểm tra chip MFi: cần quyền root</string>
+    <string name="carplay_native_chip_unread">Không thể kiểm tra chip MFi. Nhấn để thử lại</string>
     <string name="carplay_native_import">Nhập chứng chỉ và khóa</string>
     <string name="carplay_native_import_hint">Chọn một tệp PEM chứa chứng chỉ và khóa của bạn, hoặc chọn cùng lúc tệp chứng chỉ và tệp khóa.</string>
     <string name="carplay_native_import_ok">Đã nhập chứng chỉ và khóa</string>
@@ -1655,6 +1659,7 @@
     <string name="aa_exit_action_oem_launcher">Quay lại trình khởi chạy OEM (Thu nhỏ)</string>
     <string name="aa_exit_action_app_home">Quay lại trang chủ ứng dụng</string>
     <string name="aa_exit_action_disconnect">Ngắt kết nối phiên</string>
+    <string name="aa_exit_action_dialog">Hiển thị hộp thoại thoát</string>
     <string name="logs_copied_to_clipboard">Đã sao chép nhật ký vào khay nhớ tạm. Nếu nhật ký lớn hơn khoảng 250 KB, chỉ phần đầu và phần cuối được sao chép để không vượt giới hạn khay nhớ tạm của Android. Nhật ký đầy đủ được lưu tại:\n%s</string>
     <string name="logs_copy_to_clipboard_failed">Không thể sao chép nhật ký vào khay nhớ tạm</string>
     <string name="connecting_driver">Đang khởi động Android Auto với %s</string>
@@ -2091,8 +2096,9 @@
     <string name="onb_platform_title">Bạn sử dụng điện thoại nào?</string>
     <string name="onb_platform_help">Chọn Android Auto, Apple CarPlay hoặc cả hai. Chúng tôi sẽ điều chỉnh các bước thiết lập và cài đặt phù hợp.</string>
     <string name="onb_carplay_title">Apple CarPlay</string>
-    <string name="onb_carplay_help">Chọn cách kết nối iPhone. USB CarPlay dongle hoạt động không cần chứng chỉ; CarPlay gốc yêu cầu danh tính MFi của riêng bạn.</string>
+    <string name="onb_carplay_help">Chọn cách kết nối iPhone. USB CarPlay dongle hoạt động không cần chứng chỉ; CarPlay gốc yêu cầu chip MFi trong thiết bị này hoặc danh tính MFi của riêng bạn.</string>
     <string name="onb_carplay_hint">Mẹo: hãy bật Siri trên iPhone. Với CarPlay không dây trên Android 9+, hãy đặt Địa chỉ Bluetooth trong Cài đặt nếu Android ẩn nó.</string>
+    <string name="onb_carplay_chip_search">Tìm chip MFi</string>
     <string name="onb_carplay_identity_loaded">Đã nhập danh tính MFi và sẵn sàng.</string>
     <string name="onb_carplay_identity_missing">Chưa nhập danh tính MFi (không bắt buộc với USB CarPlay dongle).</string>
     <string name="home_title_carplay_ready">Kết nối iPhone của bạn</string>
@@ -2112,4 +2118,5 @@
     <string name="mic_device_type_usb">USB</string>
     <string name="mic_device_type_wired">Tai nghe có dây</string>
     <string name="mic_device_type_builtin">Tích hợp</string>
+    <string name="native_aa_wake_stuck_hint">Điện thoại không kết nối và phiên bản Android này không cho phép ứng dụng tự khởi động lại Bluetooth. Để đánh thức điện thoại, hãy tắt rồi bật lại Bluetooth trên điện thoại hoặc khởi động lại Open Headunit.</string>
 </resources>

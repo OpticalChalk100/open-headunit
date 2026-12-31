@@ -679,7 +679,11 @@
     <string name="performance_overlay_no_lines">Žádné řádky</string>
     <string name="show_performance_overlay">Zobrazit výkonnostní překryv</string>
     <string name="overlay_position">Umístění výkonnostního překryvu</string>
-    <string name="overlay_position_help">Umístí rámeček s hodnotami do levého nebo pravého horního rohu obrazu. Přesuňte jej, pokud tento roh zakrývá lišta na obrazovce této jednotky.</string>
+    <string name="overlay_position_help">Umístí rámeček s hodnotami na obraz: vlevo nahoře, vpravo nahoře nebo na místo, které zvolíte možností Vlastní. Přesuňte jej, pokud ho zakrývá lišta na obrazovce této jednotky. Rámeček můžete přetáhnout v náhledu.</string>
+    <string name="overlay_position_custom">Vlastní</string>
+    <string name="overlay_position_custom_value">Vlastní (X %1$d %%, Y %2$d %%)</string>
+    <string name="overlay_position_x">Vodorovná pozice</string>
+    <string name="overlay_position_y">Svislá pozice</string>
     <string name="show_performance_overlay_description">Zobrazí snímkovou frekvenci, zatížení procesoru, teplotu a stáří snímku přes projekci.</string>
     <string name="show_performance_overlay_help">Zobrazí nad obrazem Android Auto malý rámeček s živými hodnotami, například snímkovou frekvencí, zatížením procesoru a teplotou. Použijte jej k nalezení příčiny, proč je obraz pomalý. Hodnoty vyberte v řádcích níže. Rámeček se zobrazí jen na této jednotce, ne v telefonu.</string>
     <string name="overlay_permission_required">Automatické spuštění vyžaduje oprávnění „Zobrazení přes ostatní aplikace“</string>
@@ -887,10 +891,10 @@
     <string name="carplay_box_title">Box CarPlay (experimentální)</string>
     <string name="carplay_box_plug_phone">Připojte iPhone k boxu CarPlay</string>
     <string name="carplay_box_bt_name">Nebo spárujte telefon přes Bluetooth s %1$s</string>
-    <string name="carplay_box_description">Otevře připojený box CarPlay. Nechte aplikaci otevřenou. Nevyzkoušeno s iPhonem.</string>
+    <string name="carplay_box_description">Otevře připojený box CarPlay. Nechte aplikaci otevřenou.</string>
     <string name="carplay_native_header">Nativní CarPlay (experimentální)</string>
-    <string name="carplay_native_title">Nativní CarPlay přes USB</string>
-    <string name="carplay_native_description">Experimentální. iOS 17 a vaše vlastní identita Apple. Zabírá místo pro VPN.</string>
+    <string name="carplay_native_title">Nativní CarPlay</string>
+    <string name="carplay_native_description">Experimentální. iOS 17 a čip MFi nebo vaše identita Apple.</string>
     <string name="carplay_native_unavailable_api">Vyžaduje Android 5.0 nebo novější</string>
     <string name="carplay_native_unavailable_floor">Vyžaduje Android 4.2 nebo novější</string>
     <string name="carplay_wireless_link">Bezdrátová síť CarPlay</string>
@@ -901,18 +905,18 @@
     <string name="carplay_network_ssid_message">Název hotspotu nebo sítě WiFi, ve které je autorádio. Když pole necháte prázdné, použije se síť, ke které je autorádio připojená.</string>
     <string name="carplay_network_password">Heslo sítě</string>
     <string name="carplay_network_password_message">Heslo této sítě. Autorádio ho pošle do iPhonu přes Bluetooth. Není součástí exportu nastavení.</string>
-    <string name="carplay_native_unavailable_tunnel">Tato verze nemá tunel VPN pro CarPlay</string>
-    <string name="carplay_native_unavailable_signer">Nejprve naimportujte vlastní identitu Apple</string>
-    <string name="carplay_native_consent_denied">Oprávnění VPN bylo zamítnuto. Nativní CarPlay zůstává vypnutý.</string>
-    <string name="carplay_native_tunnel_checking">Kontrola tunelu VPN…</string>
+    <string name="carplay_native_unavailable_signer">Je potřeba čip MFi nebo vlastní identita Apple</string>
     <string name="carplay_native_status">Podpis Apple</string>
     <string name="carplay_native_checking">Kontrola autorádia…</string>
     <string name="carplay_native_signer_chip">Podpis: čip MFi</string>
     <string name="carplay_native_signer_file">Podpis: importovaný soubor</string>
     <string name="carplay_native_signer_link">Podpis: LIVI Link</string>
     <string name="carplay_native_signer_none">Podpis: žádný</string>
-    <string name="carplay_native_chip_candidate">Nalezena cesta MFi (%1$s), čip neznámý</string>
-    <string name="carplay_native_chip_none">Žádná cesta MFi (%1$s)</string>
+    <string name="carplay_native_chip_none">Žádný čip MFi</string>
+    <string name="carplay_native_chip_search">Klepnutím vyhledáte čip MFi</string>
+    <string name="carplay_native_chip_found">Čip MFi nalezen</string>
+    <string name="carplay_native_chip_needs_root">Čip MFi nelze zkontrolovat: je potřeba root</string>
+    <string name="carplay_native_chip_unread">Čip MFi nelze zkontrolovat. Klepnutím to zkusíte znovu</string>
     <string name="carplay_native_import">Importovat certifikát a klíč</string>
     <string name="carplay_native_import_hint">Vyberte jeden soubor PEM s vlastním certifikátem a klíčem, nebo vyberte soubor certifikátu a soubor klíče společně.</string>
     <string name="carplay_native_import_ok">Certifikát a klíč byly importovány</string>
@@ -1653,6 +1657,7 @@
     <string name="aa_exit_action_oem_launcher">Návrat do OEM spouštěče (minimalizovat)</string>
     <string name="aa_exit_action_app_home">Zpět na úvod aplikace</string>
     <string name="aa_exit_action_disconnect">Odpojit relaci</string>
+    <string name="aa_exit_action_dialog">Zobrazit dialog ukončení</string>
     <string name="logs_copied_to_clipboard">Protokoly byly zkopírovány do schránky. Pokud byl protokol větší než ~250 KB, zkopíroval se jen začátek a konec kvůli limitu schránky Androidu. Celý protokol je uložen v:\n%s</string>
     <string name="logs_copy_to_clipboard_failed">Kopírování protokolů do schránky se nezdařilo</string>
     <string name="connecting_driver">Spouštění Android Auto s %s</string>
@@ -2089,8 +2094,9 @@
     <string name="onb_platform_title">Jaké telefony používáte?</string>
     <string name="onb_platform_help">Vyberte Android Auto, Apple CarPlay nebo obojí. Průvodce a nastavení se podle toho přizpůsobí.</string>
     <string name="onb_carplay_title">Apple CarPlay</string>
-    <string name="onb_carplay_help">Vyberte, jak chcete připojit iPhone. USB CarPlay adaptéry fungují bez certifikátu; nativní CarPlay vyžaduje vlastní MFi identitu.</string>
+    <string name="onb_carplay_help">Vyberte, jak chcete připojit iPhone. USB CarPlay adaptéry fungují bez certifikátu; nativní CarPlay vyžaduje čip MFi v tomto autorádiu nebo vlastní MFi identitu.</string>
     <string name="onb_carplay_hint">Tip: Ujistěte se, že je na iPhonu zapnutá Siri. Pro bezdrátové CarPlay na Androidu 9+ zadejte Bluetooth adresu v nastavení.</string>
+    <string name="onb_carplay_chip_search">Vyhledat čip MFi</string>
     <string name="onb_carplay_identity_loaded">MFi identita byla importována a je připravena.</string>
     <string name="onb_carplay_identity_missing">Zatím není importována žádná MFi identita (volitelné pro USB CarPlay adaptéry).</string>
     <string name="home_title_carplay_ready">Připojte iPhone</string>
@@ -2110,4 +2116,5 @@
     <string name="mic_device_type_usb">USB</string>
     <string name="mic_device_type_wired">Drátová sluchátka</string>
     <string name="mic_device_type_builtin">Vestavěný</string>
+    <string name="native_aa_wake_stuck_hint">Telefon se nemůže připojit a tato verze Androidu aplikaci nedovolí sama restartovat Bluetooth. Pro probuzení telefonu vypněte a znovu zapněte Bluetooth v telefonu, nebo restartujte Open Headunit.</string>
 </resources>

@@ -676,7 +676,11 @@
     <string name="performance_overlay_no_lines">无行</string>
     <string name="show_performance_overlay">显示性能浮层</string>
     <string name="overlay_position">性能浮层位置</string>
-    <string name="overlay_position_help">把读数框放在画面的左上角或右上角。如果本机屏幕上的栏遮住了该角，请移动它。</string>
+    <string name="overlay_position_help">把读数框放在画面上：左上角、右上角，或通过“自定义”选择的位置。如果本机屏幕上的栏遮住了它，请移动它。你可以在预览中拖动读数框。</string>
+    <string name="overlay_position_custom">自定义</string>
+    <string name="overlay_position_custom_value">自定义 (X %1$d%%, Y %2$d%%)</string>
+    <string name="overlay_position_x">水平位置</string>
+    <string name="overlay_position_y">垂直位置</string>
     <string name="overlay_permission_required">自动启动需要“显示在其他应用的上层”权限</string>
     <string name="usb_access_needed">Open Headunit 无权访问此 USB 设备。请按 USB 以允许。如果因此打开了其他应用，请在 Android 设置中清除该应用的 USB 默认设置。</string>
     <string name="usb_permission_denied">USB 权限被拒绝。请允许 USB 访问，以便自动连接。</string>
@@ -887,10 +891,10 @@
     <string name="carplay_box_title">CarPlay 盒子(实验性)</string>
     <string name="carplay_box_plug_phone">请将 iPhone 连接到 CarPlay 盒子</string>
     <string name="carplay_box_bt_name">或通过 Bluetooth 将手机与 %1$s 配对</string>
-    <string name="carplay_box_description">打开已插入的 CarPlay 盒子。请保持此应用开启。尚未在 iPhone 上测试。</string>
+    <string name="carplay_box_description">打开已插入的 CarPlay 盒子。请保持此应用开启。</string>
     <string name="carplay_native_header">原生 CarPlay(实验性)</string>
-    <string name="carplay_native_title">通过 USB 使用原生 CarPlay</string>
-    <string name="carplay_native_description">实验性。需要 iOS 17 和你自己的 Apple 身份。会占用 VPN。</string>
+    <string name="carplay_native_title">原生 CarPlay</string>
+    <string name="carplay_native_description">实验性。需要 iOS 17，以及 MFi 芯片或你自己的 Apple 身份。</string>
     <string name="carplay_native_unavailable_api">需要 Android 5.0 或更高版本</string>
     <string name="carplay_native_unavailable_floor">需要 Android 4.2 或更高版本</string>
     <string name="carplay_wireless_link">无线 CarPlay 网络</string>
@@ -901,18 +905,18 @@
     <string name="carplay_network_ssid_message">车机所连热点或 WiFi 网络的名称。留空则使用车机当前连接的网络。</string>
     <string name="carplay_network_password">网络密码</string>
     <string name="carplay_network_password_message">该网络的密码。车机通过 Bluetooth 将其发送给 iPhone。它不包含在设置导出中。</string>
-    <string name="carplay_native_unavailable_tunnel">此版本没有适用于 CarPlay 的 VPN 隧道</string>
-    <string name="carplay_native_unavailable_signer">请先导入你自己的 Apple 身份</string>
-    <string name="carplay_native_consent_denied">VPN 权限被拒绝。原生 CarPlay 保持关闭。</string>
-    <string name="carplay_native_tunnel_checking">正在检查 VPN 隧道...</string>
+    <string name="carplay_native_unavailable_signer">需要 MFi 芯片或你自己的 Apple 身份</string>
     <string name="carplay_native_status">Apple 签名方</string>
     <string name="carplay_native_checking">正在检查此设备...</string>
     <string name="carplay_native_signer_chip">签名方:MFi 芯片</string>
     <string name="carplay_native_signer_file">签名方:已导入的文件</string>
     <string name="carplay_native_signer_link">签名方:LIVI Link</string>
     <string name="carplay_native_signer_none">签名方:无</string>
-    <string name="carplay_native_chip_candidate">找到 MFi 路径(%1$s),芯片未知</string>
-    <string name="carplay_native_chip_none">无 MFi 路径(%1$s)</string>
+    <string name="carplay_native_chip_none">无 MFi 芯片</string>
+    <string name="carplay_native_chip_search">点按即可搜索 MFi 芯片</string>
+    <string name="carplay_native_chip_found">已找到 MFi 芯片</string>
+    <string name="carplay_native_chip_needs_root">无法检测 MFi 芯片：需要 root 权限</string>
+    <string name="carplay_native_chip_unread">无法检测 MFi 芯片。点按即可重试</string>
     <string name="carplay_native_import">导入证书和密钥</string>
     <string name="carplay_native_import_hint">请选择一个包含您自己的证书和密钥的 PEM 文件,或同时选择证书文件和密钥文件。</string>
     <string name="carplay_native_import_ok">已导入证书和密钥</string>
@@ -1651,6 +1655,7 @@
     <string name="aa_exit_action_oem_launcher">返回原厂主屏幕（最小化）</string>
     <string name="aa_exit_action_app_home">返回应用主页</string>
     <string name="aa_exit_action_disconnect">断开连接</string>
+    <string name="aa_exit_action_dialog">显示退出对话框</string>
     <string name="logs_copied_to_clipboard">日志已复制到剪贴板。如果日志大于约 250 KB，为了不超过 Android 剪贴板的限制，只复制了开头和结尾部分。完整日志保存在：\n%s</string>
     <string name="logs_copy_to_clipboard_failed">无法将日志复制到剪贴板</string>
     <string name="connecting_driver">正在通过 %s 启动 Android Auto</string>
@@ -2087,8 +2092,9 @@
     <string name="onb_platform_title">您使用哪种手机？</string>
     <string name="onb_platform_help">选择 Android Auto、Apple CarPlay 或两者兼选，向导和设置将自动适配。</string>
     <string name="onb_carplay_title">Apple CarPlay</string>
-    <string name="onb_carplay_help">选择连接 iPhone 的方式。USB CarPlay 盒子无需证书；原生 CarPlay 需要导入您自己的 MFi 身份文件。</string>
+    <string name="onb_carplay_help">选择连接 iPhone 的方式。USB CarPlay 盒子无需证书；原生 CarPlay 需要本机配有 MFi 芯片，或导入您自己的 MFi 身份文件。</string>
     <string name="onb_carplay_hint">提示：请确保 iPhone 已开启 Siri。Android 9 及以上使用无线 CarPlay 时，如系统隐藏了蓝牙 MAC，请在设置中手动填写。</string>
+    <string name="onb_carplay_chip_search">搜索 MFi 芯片</string>
     <string name="onb_carplay_identity_loaded">已导入 MFi 身份文件并准备就绪。</string>
     <string name="onb_carplay_identity_missing">尚未导入 MFi 身份文件（使用 USB CarPlay 盒子时可选）。</string>
     <string name="home_title_carplay_ready">连接您的 iPhone</string>
@@ -2108,4 +2114,5 @@
     <string name="mic_device_type_usb">USB</string>
     <string name="mic_device_type_wired">有线耳机</string>
     <string name="mic_device_type_builtin">内置</string>
+    <string name="native_aa_wake_stuck_hint">手机无法连接，且此 Android 版本不允许应用自行重启蓝牙。要唤醒手机，请将手机蓝牙关闭后再重新打开，或重启 Open Headunit。</string>
 </resources>

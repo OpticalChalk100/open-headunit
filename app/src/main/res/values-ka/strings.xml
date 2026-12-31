@@ -735,7 +735,11 @@
     <string name="overlay_field_bitrate_summary">მონაცემები, რომელსაც ტელეფონი გაშიფვრის შემდეგ ამ მოწყობილობას უგზავნის, Mbps-ში: ჯამური, ვიდეო და აუდიო.</string>
     <string name="show_performance_overlay">წარმადობის ინდიკატორის ჩვენება</string>
     <string name="overlay_position">წარმადობის ინდიკატორის მდებარეობა</string>
-    <string name="overlay_position_help">აჩვენებს ჩვენებების ველს გამოსახულების ზედა მარცხენა ან ზედა მარჯვენა კუთხეში. გადაიტანეთ, თუ ამ მოწყობილობის ეკრანზე რომელიმე ზოლი ამ კუთხეს ფარავს.</string>
+    <string name="overlay_position_help">აჩვენებს ჩვენებების ველს გამოსახულებაზე: ზემოთ მარცხნივ, ზემოთ მარჯვნივ ან თქვენ მიერ „მორგებული“ ვარიანტით არჩეულ ადგილას. გადაიტანეთ, თუ ამ მოწყობილობის ეკრანზე რომელიმე ზოლი მას ფარავს. ველის გადათრევა შეგიძლიათ გადახედვაში.</string>
+    <string name="overlay_position_custom">მორგებული</string>
+    <string name="overlay_position_custom_value">მორგებული (X %1$d%%, Y %2$d%%)</string>
+    <string name="overlay_position_x">ჰორიზონტალური პოზიცია</string>
+    <string name="overlay_position_y">ვერტიკალური პოზიცია</string>
     <string name="show_performance_overlay_description">პროექციის ზემოთ აჩვენებს FPS-ს, პროცესორის დატვირთვას, ტემპერატურას და კადრის ასაკს.</string>
     <string name="show_performance_overlay_help">Android Auto-ს გამოსახულებაზე აჩვენებს პატარა ველს რეალურ დროში ჩვენებებით, მაგალითად კადრების სიხშირით, პროცესორის დატვირთვითა და ტემპერატურით. გამოიყენეთ იმის გასარკვევად, რატომ არის გამოსახულება ნელი. ჩვენებებს ქვემოთ მოცემულ რიგებში ირჩევთ. ველი მხოლოდ ამ მოწყობილობაზე ჩანს, ტელეფონზე არა.</string>
 
@@ -915,10 +919,10 @@
     <string name="carplay_box_title">CarPlay ბოქსი (ექსპერიმენტული)</string>
     <string name="carplay_box_plug_phone">შეაერთეთ iPhone CarPlay ბოქსთან</string>
     <string name="carplay_box_bt_name">ან დააწყვილეთ ტელეფონი %1$s-თან Bluetooth-ით</string>
-    <string name="carplay_box_description">ხსნის მიერთებულ CarPlay ბოქსს. დატოვეთ ეს აპი ღია. iPhone-ზე გამოცდილი არ არის.</string>
+    <string name="carplay_box_description">ხსნის მიერთებულ CarPlay ბოქსს. დატოვეთ ეს აპი ღია.</string>
     <string name="carplay_native_header">ნატიური CarPlay (ექსპერიმენტული)</string>
-    <string name="carplay_native_title">ნატიური CarPlay USB-ით</string>
-    <string name="carplay_native_description">ექსპერიმენტული. iOS 17 და თქვენი Apple-ის იდენტობა. იყენებს VPN-ის სლოტს.</string>
+    <string name="carplay_native_title">ნატიური CarPlay</string>
+    <string name="carplay_native_description">ექსპერიმენტული. iOS 17 და MFi ჩიპი ან თქვენი Apple-ის იდენტობა.</string>
     <string name="carplay_native_unavailable_api">საჭიროა Android 5.0 ან უფრო ახალი</string>
     <string name="carplay_native_unavailable_floor">საჭიროა Android 4.2 ან უფრო ახალი</string>
     <string name="carplay_wireless_link">უსადენო CarPlay ქსელი</string>
@@ -929,18 +933,18 @@
     <string name="carplay_network_ssid_message">ჰოტსპოტის ან WiFi ქსელის სახელი, რომელზეც მთავარი ბლოკია დაკავშირებული. დატოვეთ ცარიელი, რომ გამოიყენოს ბლოკის მიმდინარე ქსელი.</string>
     <string name="carplay_network_password">ქსელის პაროლი</string>
     <string name="carplay_network_password_message">ამ ქსელის პაროლი. მთავარი ბლოკი მას iPhone-ს Bluetooth-ით უგზავნის. ის პარამეტრების ექსპორტში არ შედის.</string>
-    <string name="carplay_native_unavailable_tunnel">ამ ვერსიას CarPlay-სთვის VPN გვირაბი არ აქვს</string>
-    <string name="carplay_native_unavailable_signer">ჯერ შემოიტანეთ თქვენი საკუთარი Apple-ის იდენტობა</string>
-    <string name="carplay_native_consent_denied">VPN-ის ნებართვა უარყოფილია. ნატიური CarPlay გამორთული რჩება.</string>
-    <string name="carplay_native_tunnel_checking">VPN გვირაბის შემოწმება...</string>
+    <string name="carplay_native_unavailable_signer">საჭიროა MFi ჩიპი ან თქვენი საკუთარი Apple-ის იდენტობა</string>
     <string name="carplay_native_status">Apple-ის ხელმომწერი</string>
     <string name="carplay_native_checking">ამ მოწყობილობის შემოწმება...</string>
     <string name="carplay_native_signer_chip">ხელმომწერი: MFi ჩიპი</string>
     <string name="carplay_native_signer_file">ხელმომწერი: იმპორტირებული ფაილი</string>
     <string name="carplay_native_signer_link">ხელმომწერი: LIVI Link</string>
     <string name="carplay_native_signer_none">ხელმომწერი: არცერთი</string>
-    <string name="carplay_native_chip_candidate">ნაპოვნია MFi გზა (%1$s), ჩიპი უცნობია</string>
-    <string name="carplay_native_chip_none">MFi გზა არ არის (%1$s)</string>
+    <string name="carplay_native_chip_none">MFi ჩიპი არ არის</string>
+    <string name="carplay_native_chip_search">შეეხეთ MFi ჩიპის მოსაძებნად</string>
+    <string name="carplay_native_chip_found">MFi ჩიპი ნაპოვნია</string>
+    <string name="carplay_native_chip_needs_root">MFi ჩიპის შემოწმება ვერ ხერხდება: საჭიროა root წვდომა</string>
+    <string name="carplay_native_chip_unread">MFi ჩიპის შემოწმება ვერ ხერხდება. შეეხეთ ხელახლა საცდელად</string>
     <string name="carplay_native_import">სერტიფიკატისა და გასაღების იმპორტი</string>
     <string name="carplay_native_import_hint">აირჩიეთ ერთი PEM ფაილი თქვენი სერტიფიკატითა და გასაღებით, ან აირჩიეთ სერტიფიკატის ფაილი და გასაღების ფაილი ერთად.</string>
     <string name="carplay_native_import_ok">სერტიფიკატი და გასაღები იმპორტირებულია</string>
@@ -1636,6 +1640,7 @@
     <string name="aa_exit_action_oem_launcher">სისტემურ ლაუნჩერზე დაბრუნება (ჩაკეცვა)</string>
     <string name="aa_exit_action_app_home">აპლიკაციის მთავარზე დაბრუნება</string>
     <string name="aa_exit_action_disconnect">სესიის კავშირის გაწყვეტა</string>
+    <string name="aa_exit_action_dialog">გასვლის დიალოგის ჩვენება</string>
     <string name="logs_copied_to_clipboard">ჟურნალი დაკოპირდა ბუფერში. თუ ის ~250 KB-ზე დიდი იყო, Android-ის ბუფერის ლიმიტის გამო დაკოპირდა მხოლოდ დასაწყისი და დასასრული. სრული ჟურნალი შენახულია აქ:\n%s</string>
     <string name="logs_copy_to_clipboard_failed">ჟურნალის ბუფერში კოპირება ვერ მოხერხდა</string>
     <string name="connecting_driver">Android Auto-ს გაშვება %s-ით</string>
@@ -2070,8 +2075,9 @@
     <string name="onb_platform_title">რომელ ტელეფონებს იყენებთ?</string>
     <string name="onb_platform_help">აირჩიეთ Android Auto, Apple CarPlay ან ორივე. პარამეტრები და ნაბიჯები შესაბამისად მოერგება.</string>
     <string name="onb_carplay_title">Apple CarPlay</string>
-    <string name="onb_carplay_help">აირჩიეთ iPhone-ის დაკავშირების გზა. USB CarPlay ადაპტერები სერტიფიკატის გარეშე მუშაობს; ნატიური CarPlay ითხოვს საკუთარ MFi იდენტობას.</string>
+    <string name="onb_carplay_help">აირჩიეთ iPhone-ის დაკავშირების გზა. USB CarPlay ადაპტერები სერტიფიკატის გარეშე მუშაობს; ნატიური CarPlay ითხოვს MFi ჩიპს ამ მოწყობილობაში ან საკუთარ MFi იდენტობას.</string>
     <string name="onb_carplay_hint">რჩევა: ჩართეთ Siri iPhone-ზე. უსადენო CarPlay-სთვის Android 9+-ზე მიუთითეთ Bluetooth მისამართი პარამეტრებში.</string>
+    <string name="onb_carplay_chip_search">MFi ჩიპის ძიება</string>
     <string name="onb_carplay_identity_loaded">MFi იდენტობა იმპორტირებულია და მზადაა.</string>
     <string name="onb_carplay_identity_missing">MFi იდენტობა ჯერ არ არის იმპორტირებული (არასავალდებულოა USB CarPlay ადაპტერისთვის).</string>
     <string name="home_title_carplay_ready">დააკავშირეთ iPhone</string>
@@ -2091,4 +2097,5 @@
     <string name="mic_device_type_usb">USB</string>
     <string name="mic_device_type_wired">სადენიანი ყურსასმენი</string>
     <string name="mic_device_type_builtin">ჩაშენებული</string>
+    <string name="native_aa_wake_stuck_hint">ტელეფონი ვერ უკავშირდება და Android-ის ეს ვერსია აპს არ აძლევს უფლებას Bluetooth თავად გადატვირთოს. ტელეფონის გასაღვიძებლად გამორთეთ და ისევ ჩართეთ ტელეფონის Bluetooth, ან გადატვირთეთ Open Headunit.</string>
 </resources>

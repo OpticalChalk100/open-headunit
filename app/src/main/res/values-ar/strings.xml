@@ -679,7 +679,11 @@
     <string name="performance_overlay_no_lines">بدون أسطر</string>
     <string name="show_performance_overlay">إظهار لوحة الأداء</string>
     <string name="overlay_position">موضع لوحة الأداء</string>
-    <string name="overlay_position_help">يضع مربع القراءات في الزاوية العلوية اليسرى أو العلوية اليمنى من الصورة. انقله إذا كان شريط على شاشة هذه الوحدة يغطي تلك الزاوية.</string>
+    <string name="overlay_position_help">يضع مربع القراءات على الصورة: أعلى اليسار أو أعلى اليمين أو في مكان تختاره من خلال \"مخصص\". انقله إذا كان شريط على شاشة هذه الوحدة يغطيه. يمكنك سحب المربع في المعاينة.</string>
+    <string name="overlay_position_custom">مخصص</string>
+    <string name="overlay_position_custom_value">مخصص (X %1$d%%, Y %2$d%%)</string>
+    <string name="overlay_position_x">الموضع الأفقي</string>
+    <string name="overlay_position_y">الموضع الرأسي</string>
     <string name="show_performance_overlay_description">عرض معدل الإطارات واستخدام المعالج ودرجة الحرارة وعمر الإطار فوق العرض.</string>
     <string name="show_performance_overlay_help">يعرض مربعًا صغيرًا من القراءات المباشرة فوق صورة Android Auto، مثل معدل الإطارات وحمل المعالج ودرجة الحرارة. استخدمه لمعرفة سبب بطء الصورة. اختر القراءات في الصفوف التالية. يظهر المربع على هذه الوحدة فقط، وليس على الهاتف.</string>
     <string name="overlay_permission_required">يتطلب التشغيل التلقائي إذن \'إظهار فوق التطبيقات الأخرى\'</string>
@@ -887,10 +891,10 @@
     <string name="carplay_box_title">صندوق CarPlay (تجريبي)</string>
     <string name="carplay_box_plug_phone">وصّل iPhone بصندوق CarPlay</string>
     <string name="carplay_box_bt_name">أو اقرن هاتفك عبر Bluetooth بـ %1$s</string>
-    <string name="carplay_box_description">يفتح صندوق CarPlay الموصول. أبقِ هذا التطبيق مفتوحًا. لم يُختبر مع iPhone.</string>
+    <string name="carplay_box_description">يفتح صندوق CarPlay الموصول. أبقِ هذا التطبيق مفتوحًا.</string>
     <string name="carplay_native_header">CarPlay الأصلي (تجريبي)</string>
-    <string name="carplay_native_title">CarPlay الأصلي عبر USB</string>
-    <string name="carplay_native_description">تجريبي. يتطلب iOS 17 وهوية Apple الخاصة بك. يستخدم خانة VPN.</string>
+    <string name="carplay_native_title">CarPlay الأصلي</string>
+    <string name="carplay_native_description">تجريبي. iOS 17 وشريحة MFi أو هوية Apple الخاصة بك.</string>
     <string name="carplay_native_unavailable_api">يتطلب Android 5.0 أو إصدارًا أحدث</string>
     <string name="carplay_native_unavailable_floor">يتطلب Android 4.2 أو إصدارًا أحدث</string>
     <string name="carplay_wireless_link">شبكة CarPlay اللاسلكية</string>
@@ -901,18 +905,18 @@
     <string name="carplay_network_ssid_message">اسم نقطة الاتصال أو شبكة WiFi المتصلة بها الوحدة الرئيسية. اتركه فارغًا لاستخدام الشبكة المتصلة بها الوحدة حاليًا.</string>
     <string name="carplay_network_password">كلمة مرور الشبكة</string>
     <string name="carplay_network_password_message">كلمة مرور تلك الشبكة. ترسلها الوحدة الرئيسية إلى iPhone عبر Bluetooth. وهي ليست جزءًا من تصدير الإعدادات.</string>
-    <string name="carplay_native_unavailable_tunnel">لا يحتوي هذا الإصدار على نفق VPN لـ CarPlay</string>
-    <string name="carplay_native_unavailable_signer">استورد هوية Apple الخاصة بك أولاً</string>
-    <string name="carplay_native_consent_denied">تم رفض إذن VPN. يبقى CarPlay الأصلي متوقفًا.</string>
-    <string name="carplay_native_tunnel_checking">جارٍ فحص نفق VPN...</string>
+    <string name="carplay_native_unavailable_signer">يتطلب شريحة MFi أو هوية Apple الخاصة بك</string>
     <string name="carplay_native_status">موقّع Apple</string>
     <string name="carplay_native_checking">جارٍ فحص هذه الوحدة...</string>
     <string name="carplay_native_signer_chip">الموقّع: شريحة MFi</string>
     <string name="carplay_native_signer_file">الموقّع: ملف مستورد</string>
     <string name="carplay_native_signer_link">الموقّع: LIVI Link</string>
     <string name="carplay_native_signer_none">الموقّع: لا يوجد</string>
-    <string name="carplay_native_chip_candidate">تم العثور على مسار MFi (%1$s)، الشريحة غير معروفة</string>
-    <string name="carplay_native_chip_none">لا يوجد مسار MFi (%1$s)</string>
+    <string name="carplay_native_chip_none">لا توجد شريحة MFi</string>
+    <string name="carplay_native_chip_search">انقر للبحث عن شريحة MFi</string>
+    <string name="carplay_native_chip_found">تم العثور على شريحة MFi</string>
+    <string name="carplay_native_chip_needs_root">يتعذّر التحقّق من وجود شريحة MFi: يلزم الوصول إلى الجذر (root)</string>
+    <string name="carplay_native_chip_unread">يتعذّر التحقّق من وجود شريحة MFi. انقر لإعادة المحاولة</string>
     <string name="carplay_native_import">استيراد الشهادة والمفتاح</string>
     <string name="carplay_native_import_hint">اختر ملف PEM واحدًا يحتوي على شهادتك ومفتاحك، أو اختر ملف الشهادة وملف المفتاح معًا.</string>
     <string name="carplay_native_import_ok">تم استيراد الشهادة والمفتاح</string>
@@ -1653,6 +1657,7 @@
     <string name="aa_exit_action_oem_launcher">العودة إلى المشغل الأصلي (تصغير)</string>
     <string name="aa_exit_action_app_home">العودة إلى الصفحة الرئيسية للتطبيق</string>
     <string name="aa_exit_action_disconnect">قطع الاتصال</string>
+    <string name="aa_exit_action_dialog">إظهار نافذة الخروج</string>
     <string name="logs_copied_to_clipboard">تم نسخ السجلات إلى الحافظة. إذا كان السجل أكبر من 250 كيلوبايت، تم نسخ البداية والنهاية فقط لتجنب تجاوز حد أندرويد؛ السجل الكامل محفوظ في:
 %s</string>
     <string name="logs_copy_to_clipboard_failed">فشل نسخ السجلات إلى الحافظة</string>
@@ -2090,8 +2095,9 @@
     <string name="onb_platform_title">ما الهواتف التي تستخدمها؟</string>
     <string name="onb_platform_help">اختر Android Auto أو Apple CarPlay أو كليهما. سنكيّف خطوات الإعداد والإعدادات تلقائياً.</string>
     <string name="onb_carplay_title">Apple CarPlay</string>
-    <string name="onb_carplay_help">اختر طريقة توصيل iPhone. تعمل محولات USB CarPlay بدون شهادة؛ يتطلب CarPlay الأصلي هوية MFi الخاصة بك.</string>
+    <string name="onb_carplay_help">اختر طريقة توصيل iPhone. تعمل محولات USB CarPlay بدون شهادة؛ يتطلب CarPlay الأصلي شريحة MFi في هذه الوحدة أو هوية MFi الخاصة بك.</string>
     <string name="onb_carplay_hint">نصيحة: تأكد من تفعيل Siri على iPhone. للاتصال اللاسلكي على Android 9+، أدخل عنوان Bluetooth في الإعدادات إذا أخفاه النظام.</string>
+    <string name="onb_carplay_chip_search">البحث عن شريحة MFi</string>
     <string name="onb_carplay_identity_loaded">تم استيراد هوية MFi وهي جاهزة.</string>
     <string name="onb_carplay_identity_missing">لم يتم استيراد هوية MFi بعد (اختياري لمحولات USB CarPlay).</string>
     <string name="home_title_carplay_ready">وصّل جهاز iPhone</string>
@@ -2111,4 +2117,5 @@
     <string name="mic_device_type_usb">USB</string>
     <string name="mic_device_type_wired">سماعة سلكية</string>
     <string name="mic_device_type_builtin">مدمج</string>
+    <string name="native_aa_wake_stuck_hint">لا يمكن للهاتف الاتصال، وهذا الإصدار من Android لا يسمح للتطبيق بإعادة تشغيل البلوتوث تلقائيًا. لإيقاظ الهاتف، أوقف تشغيل البلوتوث على الهاتف ثم أعد تشغيله، أو أعد تشغيل Open Headunit.</string>
 </resources>

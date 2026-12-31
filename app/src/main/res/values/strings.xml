@@ -896,6 +896,7 @@
     <string name="aa_exit_action_oem_launcher">Return to OEM Launcher (Minimize)</string>
     <string name="aa_exit_action_app_home">Return to App Home</string>
     <string name="aa_exit_action_disconnect">Disconnect Session</string>
+    <string name="aa_exit_action_dialog">Show Exit Dialog</string>
     <string name="forced_scale">Forced Scale (Legacy Fix)</string>
     <string name="forced_scale_description">Corrects scaling issues on some older devices using SurfaceView. Only use if the image looks distorted or shifted.</string>
     <string name="forced_scale_summary">Fix scaling on older devices that use SurfaceView.</string>
@@ -1373,7 +1374,11 @@
     <string name="performance_overlay_no_lines">No lines</string>
     <string name="show_performance_overlay">Show Performance Overlay</string>
     <string name="overlay_position">Performance overlay position</string>
-    <string name="overlay_position_help">Puts the readings box in the top left or top right corner of the picture. Move it if a bar on this unit\'s screen covers that corner.</string>
+    <string name="overlay_position_help">Puts the readings box on the picture: top left, top right, or a place you choose with Custom. Move it if a bar on this unit\'s screen covers it. You can drag the box in the preview.</string>
+    <string name="overlay_position_custom">Custom</string>
+    <string name="overlay_position_custom_value">Custom (X %1$d%%, Y %2$d%%)</string>
+    <string name="overlay_position_x">Horizontal position</string>
+    <string name="overlay_position_y">Vertical position</string>
     <!-- Debug-only: deliberately corrupts the projected video stream so the reassembler's
          failure paths can be exercised on a unit that is working correctly. Not translated on
          purpose - it is a developer tool and the terms are protocol terms. -->
@@ -1725,6 +1730,7 @@
     <string name="preflight_later">Later</string>
     <string name="preflight_invalid_bssid">That is not a WiFi address. Enter six pairs of hex digits, like 02:1A:11:FF:3C:4D.</string>
     <string name="native_aa_wake_remeasure">Re-measure the Bluetooth wake</string>
+    <string name="native_aa_wake_stuck_hint">The phone will not connect, and this Android version will not let the app restart Bluetooth on its own. To wake the phone, switch the phone Bluetooth off and on again, or restart Open Headunit.</string>
     <string name="native_aa_wake_remeasure_help">To start wireless, the app can break this unit\'s hands-free link to the phone. The app tests once if the link comes back. If it does not, the app stops doing this and the row says Held back. Tap to clear the result, so the app tests again at the next connection. Hands-free can drop for a moment during the test.</string>
     <string name="native_aa_wake_verdict_unmeasured">Not measured yet</string>
     <string name="native_aa_wake_verdict_safe">Safe on this unit</string>
@@ -1780,10 +1786,10 @@
     <string name="carplay_box_title">CarPlay box (experimental)</string>
     <string name="carplay_box_plug_phone">Plug your iPhone into the CarPlay box</string>
     <string name="carplay_box_bt_name">Or pair your phone over Bluetooth with %1$s</string>
-    <string name="carplay_box_description">Opens a plugged-in CarPlay box. Keep this app open. Untested with an iPhone.</string>
+    <string name="carplay_box_description">Opens a plugged-in CarPlay box. Keep this app open.</string>
     <string name="carplay_native_header">Native CarPlay (experimental)</string>
-    <string name="carplay_native_title">Native CarPlay over USB</string>
-    <string name="carplay_native_description">Experimental. iOS 17 and your own Apple identity. Takes the VPN slot.</string>
+    <string name="carplay_native_title">Native CarPlay</string>
+    <string name="carplay_native_description">Experimental. iOS 17 and an MFi chip or your Apple identity.</string>
     <string name="carplay_native_unavailable_api">Needs Android 5.0 or later</string>
     <string name="carplay_native_unavailable_floor">Needs Android 4.2 or later</string>
     <string name="carplay_wireless_link">Wireless CarPlay network</string>
@@ -1794,18 +1800,18 @@
     <string name="carplay_network_ssid_message">The name of the hotspot or WiFi network the head unit is on. Leave it empty to use the network the head unit has joined.</string>
     <string name="carplay_network_password">Network password</string>
     <string name="carplay_network_password_message">The password of that network. The head unit sends it to the iPhone over Bluetooth. It is not part of a settings export.</string>
-    <string name="carplay_native_unavailable_tunnel">This build has no VPN tunnel for CarPlay</string>
-    <string name="carplay_native_unavailable_signer">Import your own Apple identity first</string>
-    <string name="carplay_native_consent_denied">VPN permission denied. Native CarPlay stays off.</string>
-    <string name="carplay_native_tunnel_checking">Checking the VPN tunnel...</string>
+    <string name="carplay_native_unavailable_signer">Needs an MFi chip or your own Apple identity</string>
     <string name="carplay_native_status">Apple signer</string>
     <string name="carplay_native_checking">Checking this unit...</string>
     <string name="carplay_native_signer_chip">Signer: MFi chip</string>
     <string name="carplay_native_signer_file">Signer: imported file</string>
     <string name="carplay_native_signer_link">Signer: LIVI Link</string>
     <string name="carplay_native_signer_none">Signer: none</string>
-    <string name="carplay_native_chip_candidate">MFi path found (%1$s), chip unknown</string>
-    <string name="carplay_native_chip_none">No MFi path (%1$s)</string>
+    <string name="carplay_native_chip_none">No MFi chip</string>
+    <string name="carplay_native_chip_search">Tap to search for an MFi chip</string>
+    <string name="carplay_native_chip_found">MFi chip found</string>
+    <string name="carplay_native_chip_needs_root">Cannot check for an MFi chip: needs root access</string>
+    <string name="carplay_native_chip_unread">Cannot check for an MFi chip. Tap to try again</string>
     <string name="carplay_native_wireless_listening">Wireless: listening</string>
     <string name="carplay_native_wireless_connected">Wireless: connected</string>
     <string name="carplay_native_wireless_bt_mac_hint">Wireless: Bluetooth MAC hidden by Android — set Bluetooth Address under Wireless Connection</string>
@@ -1818,8 +1824,9 @@
     <string name="onb_platform_title">Which phones do you use?</string>
     <string name="onb_platform_help">Choose Android Auto, Apple CarPlay, or both. We will tailor the setup steps and settings to match.</string>
     <string name="onb_carplay_title">Apple CarPlay</string>
-    <string name="onb_carplay_help">Choose how you want to connect your iPhone. USB CarPlay dongles work without a certificate; Native CarPlay requires your own MFi identity.</string>
+    <string name="onb_carplay_help">Choose how you want to connect your iPhone. USB CarPlay dongles work without a certificate; Native CarPlay needs an MFi chip in this unit or your own MFi identity.</string>
     <string name="onb_carplay_hint">Tip: Make sure Siri is enabled on your iPhone. For Wireless CarPlay on Android 9+, set your headunit\'s Bluetooth Address in Settings if Android hides it.</string>
+    <string name="onb_carplay_chip_search">Search for an MFi chip</string>
     <string name="onb_carplay_identity_loaded">MFi identity imported and ready.</string>
     <string name="onb_carplay_identity_missing">No MFi identity imported yet (optional for USB CarPlay dongles).</string>
     <string name="home_title_carplay_ready">Connect your iPhone</string>

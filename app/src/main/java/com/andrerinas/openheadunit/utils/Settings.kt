@@ -221,7 +221,8 @@ class Settings(private val context: Context) {
     enum class ExitAction(val value: Int) {
         OEM_LAUNCHER(0),
         APP_HOME(1),
-        DISCONNECT(2);
+        DISCONNECT(2),
+        EXIT_DIALOG(3);
 
         companion object {
             private val map = values().associateBy(ExitAction::value)
@@ -1274,17 +1275,6 @@ class Settings(private val context: Context) {
         }
 
     /** The WiFi Direct group an endpoint last went out on, kept apart from the identity retirement clears. */
-    /**
-     * The channel a phone once answered `NO_SUPPORTED_WIFI_CHANNELS(-8)` to, or 0 for none.
-     *
-     * No endpoint is advertised for that channel again until the group is measured on a different
-     * one. Kept as a frequency rather than a flag so a group that genuinely moves is advertised
-     * again without anyone clearing it, and so the record cannot outlive the wall it describes.
-     */
-    var wppRefusedChannelMhz: Int
-        get() = prefs.getInt("wpp-refused-channel-mhz", 0)
-        set(value) { prefs.edit().putInt("wpp-refused-channel-mhz", value).apply() }
-
     var wifiDirectAdvertisedEndpoint: SoftApAdvertisedEndpoint?
         get() {
             val ssid = prefs.getString("wifi-direct-advertised-endpoint-ssid", null) ?: return null
@@ -2494,7 +2484,7 @@ class Settings(private val context: Context) {
             prefs.edit().putBoolean("show-fps-counter", value).apply()
         }
 
-    // Which top corner the performance overlay sits in, for a panel whose OEM bar covers the other.
+    // A top corner or a custom place for the performance overlay, for a panel whose OEM bar covers part of it.
     var overlayPosition: OverlayPosition
         get() {
             val value = prefs.getInt("overlay-position", 0)
@@ -2503,6 +2493,18 @@ class Settings(private val context: Context) {
         set(value) {
             prefs.edit().putInt("overlay-position", value.value).apply()
         }
+
+    // Used by OverlayPosition.CUSTOM only: the share of the free room left of and above the box.
+    var overlayXPercent: Int
+        get() = prefs.getInt("overlay-x-percent", 0).coerceIn(0, 100)
+        set(value) { prefs.edit().putInt("overlay-x-percent", value.coerceIn(0, 100)).apply() }
+
+    var overlayYPercent: Int
+        get() = prefs.getInt("overlay-y-percent", 0).coerceIn(0, 100)
+        set(value) { prefs.edit().putInt("overlay-y-percent", value.coerceIn(0, 100)).apply() }
+
+    val hasOverlayXPercent: Boolean
+        get() = prefs.contains("overlay-x-percent")
 
     // One bit per overlay line; the default keeps all four.
     var overlayFields: Set<PerformanceOverlayField>
@@ -2986,7 +2988,8 @@ class Settings(private val context: Context) {
 
     enum class OverlayPosition(val value: Int) {
         LEFT(0),
-        RIGHT(1);
+        RIGHT(1),
+        CUSTOM(2);
 
         companion object {
             private val map = values().associateBy(OverlayPosition::value)

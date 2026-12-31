@@ -819,6 +819,7 @@
     <string name="aa_exit_action_oem_launcher">Kembali ke Peluncur OEM (Minimalkan)</string>
     <string name="aa_exit_action_app_home">Kembali ke Beranda Aplikasi</string>
     <string name="aa_exit_action_disconnect">Putuskan Sesi</string>
+    <string name="aa_exit_action_dialog">Tampilkan Dialog Keluar</string>
     <string name="forced_scale">Skala Paksa (Perbaikan untuk Perangkat Lama)</string>
     <string name="forced_scale_description">Memperbaiki masalah penskalaan pada beberapa perangkat lama yang menggunakan SurfaceView. Gunakan hanya jika gambar terlihat terdistorsi atau bergeser.</string>
     <string name="forced_scale_summary">Memperbaiki penskalaan di perangkat lama yang memakai SurfaceView.</string>
@@ -1224,7 +1225,11 @@
     <string name="performance_overlay_no_lines">Tanpa baris</string>
     <string name="show_performance_overlay">Tampilkan Overlay Performa</string>
     <string name="overlay_position">Posisi overlay performa</string>
-    <string name="overlay_position_help">Menaruh kotak pembacaan di pojok kiri atas atau kanan atas gambar. Pindahkan jika ada bilah di layar unit ini yang menutupi pojok itu.</string>
+    <string name="overlay_position_help">Menaruh kotak pembacaan di atas gambar: kiri atas, kanan atas, atau tempat yang Anda pilih dengan Kustom. Pindahkan jika tertutup bilah di layar unit ini. Anda dapat menyeret kotak di pratinjau.</string>
+    <string name="overlay_position_custom">Kustom</string>
+    <string name="overlay_position_custom_value">Kustom (X %1$d%%, Y %2$d%%)</string>
+    <string name="overlay_position_x">Posisi horizontal</string>
+    <string name="overlay_position_y">Posisi vertikal</string>
     <string name="five_ghz_channel">Saluran 5 GHz</string>
     <string name="five_ghz_channel_auto">Otomatis</string>
     <string name="five_ghz_channel_option">Saluran %1$d (%2$d MHz)</string>
@@ -1603,10 +1608,10 @@
     <string name="carplay_box_title">Kotak CarPlay (eksperimental)</string>
     <string name="carplay_box_plug_phone">Colokkan iPhone Anda ke kotak CarPlay</string>
     <string name="carplay_box_bt_name">Atau pasangkan ponsel Anda dengan %1$s melalui Bluetooth</string>
-    <string name="carplay_box_description">Membuka kotak CarPlay yang terpasang. Biarkan aplikasi ini tetap terbuka. Belum diuji dengan iPhone.</string>
+    <string name="carplay_box_description">Membuka kotak CarPlay yang terpasang. Biarkan aplikasi ini tetap terbuka.</string>
     <string name="carplay_native_header">CarPlay native (eksperimental)</string>
-    <string name="carplay_native_title">CarPlay native lewat USB</string>
-    <string name="carplay_native_description">Eksperimental. iOS 17 dan identitas Apple milik Anda. Memakai slot VPN.</string>
+    <string name="carplay_native_title">CarPlay native</string>
+    <string name="carplay_native_description">Eksperimental. iOS 17 dan chip MFi atau identitas Apple Anda.</string>
     <string name="carplay_native_unavailable_api">Memerlukan Android 5.0 atau lebih baru</string>
     <string name="carplay_native_unavailable_floor">Memerlukan Android 4.2 atau lebih baru</string>
     <string name="carplay_wireless_link">Jaringan CarPlay nirkabel</string>
@@ -1617,18 +1622,18 @@
     <string name="carplay_network_ssid_message">Nama hotspot atau jaringan WiFi yang dipakai head unit. Kosongkan untuk memakai jaringan yang sedang terhubung dengan head unit.</string>
     <string name="carplay_network_password">Kata sandi jaringan</string>
     <string name="carplay_network_password_message">Kata sandi jaringan tersebut. Head unit mengirimkannya ke iPhone melalui Bluetooth. Kata sandi ini tidak ikut dalam ekspor pengaturan.</string>
-    <string name="carplay_native_unavailable_tunnel">Build ini tidak memiliki tunnel VPN untuk CarPlay</string>
-    <string name="carplay_native_unavailable_signer">Impor identitas Apple Anda terlebih dahulu</string>
-    <string name="carplay_native_consent_denied">Izin VPN ditolak. CarPlay native tetap nonaktif.</string>
-    <string name="carplay_native_tunnel_checking">Memeriksa tunnel VPN...</string>
+    <string name="carplay_native_unavailable_signer">Perlu chip MFi atau identitas Apple Anda sendiri</string>
     <string name="carplay_native_status">Penanda tangan Apple</string>
     <string name="carplay_native_checking">Memeriksa unit ini...</string>
     <string name="carplay_native_signer_chip">Penanda tangan: chip MFi</string>
     <string name="carplay_native_signer_file">Penanda tangan: file yang diimpor</string>
     <string name="carplay_native_signer_link">Penanda tangan: LIVI Link</string>
     <string name="carplay_native_signer_none">Penanda tangan: tidak ada</string>
-    <string name="carplay_native_chip_candidate">Jalur MFi ditemukan (%1$s), chip tidak diketahui</string>
-    <string name="carplay_native_chip_none">Tidak ada jalur MFi (%1$s)</string>
+    <string name="carplay_native_chip_none">Tidak ada chip MFi</string>
+    <string name="carplay_native_chip_search">Ketuk untuk mencari chip MFi</string>
+    <string name="carplay_native_chip_found">Chip MFi ditemukan</string>
+    <string name="carplay_native_chip_needs_root">Tidak dapat memeriksa chip MFi: perlu akses root</string>
+    <string name="carplay_native_chip_unread">Tidak dapat memeriksa chip MFi. Ketuk untuk mencoba lagi</string>
     <string name="carplay_native_import">Impor sertifikat dan kunci</string>
     <string name="carplay_native_import_hint">Pilih satu file PEM berisi sertifikat dan kunci Anda sendiri, atau pilih file sertifikat dan file kunci sekaligus.</string>
     <string name="carplay_native_import_ok">Sertifikat dan kunci diimpor</string>
@@ -2136,8 +2141,9 @@
     <string name="onb_platform_title">Ponsel apa yang Anda gunakan?</string>
     <string name="onb_platform_help">Pilih Android Auto, Apple CarPlay, atau keduanya. Langkah penyiapan dan pengaturan akan disesuaikan.</string>
     <string name="onb_carplay_title">Apple CarPlay</string>
-    <string name="onb_carplay_help">Pilih cara menghubungkan iPhone Anda. Dongle USB CarPlay bekerja tanpa sertifikat; CarPlay asli memerlukan identitas MFi Anda sendiri.</string>
+    <string name="onb_carplay_help">Pilih cara menghubungkan iPhone Anda. Dongle USB CarPlay bekerja tanpa sertifikat; CarPlay asli memerlukan chip MFi di unit ini atau identitas MFi Anda sendiri.</string>
     <string name="onb_carplay_hint">Tips: pastikan Siri aktif di iPhone Anda. Untuk CarPlay nirkabel di Android 9+, atur Alamat Bluetooth di Pengaturan jika disembunyikan Android.</string>
+    <string name="onb_carplay_chip_search">Cari chip MFi</string>
     <string name="onb_carplay_identity_loaded">Identitas MFi telah diimpor dan siap.</string>
     <string name="onb_carplay_identity_missing">Belum ada identitas MFi yang diimpor (opsional untuk dongle USB CarPlay).</string>
     <string name="home_title_carplay_ready">Hubungkan iPhone Anda</string>
@@ -2157,4 +2163,5 @@
     <string name="mic_device_type_usb">USB</string>
     <string name="mic_device_type_wired">Headset Kabel</string>
     <string name="mic_device_type_builtin">Bawaan</string>
+    <string name="native_aa_wake_stuck_hint">Ponsel tidak mau terhubung, dan versi Android ini tidak mengizinkan aplikasi memulai ulang Bluetooth sendiri. Untuk membangunkan ponsel, matikan lalu nyalakan lagi Bluetooth ponsel, atau mulai ulang Open Headunit.</string>
 </resources>

@@ -2699,13 +2699,34 @@ class NativeAaHandshakeManager(
                 // of this policy never firing at all.
                 if (deadLinkBlockedLoggedFor != device.address) {
                     deadLinkBlockedLoggedFor = device.address
-                    AppLog.i(
-                        "NativeAA: ${deadLinkFailures[device.address] ?: 0} failed pokes at " +
-                            "${device.name ?: "unnamed"} (${device.address}) over " +
-                            "${(now - firstFailure) / 1000}s earn a radio cycle, but " +
-                            "${radioCycleBlocker(device, decision.reason, firstFailure, now)} " +
-                            "refuses it."
-                    )
+                    val gate = radioCycleBlocker(device, decision.reason, firstFailure, now)
+                    if (gate == BluetoothRadioCyclePolicy.Blocker.SDK_TOO_NEW) {
+                        // From Android 13 up the app may not switch the unit's Bluetooth off, so
+                        // the cure this streak earned is unreachable and the "waking" pill has no
+                        // in-app way off. A warning, not an info: it is the one refusal a user can
+                        // act on, and exports reach the log at the default level.
+                        AppLog.w(
+                            "NativeAA: ${deadLinkFailures[device.address] ?: 0} failed pokes at " +
+                                "${device.name ?: "unnamed"} (${device.address}) over " +
+                                "${(now - firstFailure) / 1000}s earn a radio cycle, but this " +
+                                "Android version will not let the app cycle the unit's Bluetooth, " +
+                                "so the wake needs a hand: toggle the phone's or the unit's " +
+                                "Bluetooth off and on, or restart Open Headunit."
+                        )
+                        ToastUtils.showToast(
+                            context,
+                            R.string.native_aa_wake_stuck_hint,
+                            Toast.LENGTH_LONG,
+                            force = true
+                        )
+                    } else {
+                        AppLog.i(
+                            "NativeAA: ${deadLinkFailures[device.address] ?: 0} failed pokes at " +
+                                "${device.name ?: "unnamed"} (${device.address}) over " +
+                                "${(now - firstFailure) / 1000}s earn a radio cycle, but " +
+                                "$gate refuses it."
+                        )
+                    }
                 }
             }
         }
@@ -4170,6 +4191,7 @@ class NativeAaHandshakeManager(
             }
             val peerName = link.peerName
             val peerAddress = link.peerAddress
+            com.andrerinas.openheadunit.connection.ConnectionStageTracker.reportPeerName(peerName)
             AppLog.i("NativeAA: Handling handshake for $peerName ($peerAddress) on local radio [${link.radioLabel ?: "?"}]")
 
             if (commManager.isConnected ||
@@ -4993,8 +5015,7 @@ class NativeAaHandshakeManager(
         alreadyAdvertised: NativeNetworkCredentials?,
     ): NativeNetworkCredentials? {
         val snapshot = credentials
-        // Resolved once: the endpoint below and the channel list further down describe the same
-        // group, and an endpoint is only advertised for a channel the phone can match.
+        // The channel only fills the channel list below. It never gates the endpoint.
         val sessionChannel = WppSessionChannelPolicy.resolve(
             groupFrequencyMhz = WifiBandCapability.sessionFrequencyMhz(),
             stationFrequencyMhz = WifiBandCapability.stationFrequencyMhz(context),
@@ -5004,8 +5025,6 @@ class NativeAaHandshakeManager(
             transport,
             wppTcpServer?.listeningPort,
             snapshot?.identity ?: GroupIdentityStability.UNPROVEN,
-            sessionChannel,
-            settings.wppRefusedChannelMhz,
         )
         // A repeat after the network changed: the phone may already hold the first endpoint, so
         // this one must not quietly become the exchange's new baseline. The check before Type 1
@@ -5029,10 +5048,9 @@ class NativeAaHandshakeManager(
             else -> null
         }
         val channelType = WppChannelTypePolicy.forHeadUnit(WifiBandCapability.supports5Ghz(context))
-        // The endpoint gate above still sees Unavailable and withholds WPP. For the Bluetooth
-        // handoff, this 2.4-GHz-only unit can truthfully advertise its supported capability list
-        // even though the legacy API cannot report the current group's one channel. Keep this list
-        // separate from endpoint policy: it is not a claim about the group frequency.
+        // For the Bluetooth handoff, a 2.4-GHz-only unit advertises its supported capability list
+        // even when the legacy API cannot report the group's channel. It is not a claim about the
+        // group frequency.
         val channels = WppBluetoothCapabilityPolicy.channelsFor(
             sessionChannel,
             WifiBandCapability.supports5Ghz(context),

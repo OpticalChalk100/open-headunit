@@ -172,7 +172,7 @@ class Service {
     var isDestroying=false; var userExitedAA=false; var userExitCooldownUntil=0L
     val USER_EXIT_COOLDOWN_MS=5000L
     val usbLauncherManager=UnitManager(); val nightModeManager: UnitManager?=UnitManager(); val carKeysManager=UnitManager()
-    var autoResumePlaybackJob: Job?=null; var mediaMetadataDecodeJob: Job?=null
+    var autoResumePlaybackJob: Job?=null; var carModeEnableJob: Job?=null; var mediaMetadataDecodeJob: Job?=null
     var lastAaMediaMetadata: Any?=null; var lastAaPlaybackPositionMs=0L; var lastAaPlaybackIsPlaying: Boolean?=null; var lastAaPlaybackPaused=false
     var cachedAaAlbumArtBitmap: Any?=null
     val reconnectPlayback=ReconnectPlayback(); val mediaNotification=MediaNotification()
@@ -191,6 +191,9 @@ class Service {
     var wirelessPausedForSettings=false
     fun initWifiModeWithOptionalWait() {}
     fun rearmWirelessAfterWiredSession(quiesced: Boolean, standDownPending: Boolean=false)=false
+    // Launcher stops seen by each ask: an ask before the teardown could reuse a group that it removes.
+    val owedAsks=mutableListOf<Int>()
+    fun askOwedCarPlayWireless(state: CommManager.ConnectionState.Disconnected) { owedAsks.add(wifiLauncherManager.stops) }
     fun notifyEnd(state: CommManager.ConnectionState.Disconnected) { onDisconnected(state) }
     // CALLBACK
 }
@@ -229,7 +232,10 @@ fun main() {
         val ended=CommManager.ConnectionState.Disconnected()
         commManager.connectionState.value=ended
         exitTeardownState=ended; exitTeardownDone=CompletableDeferred()
-        notifyEnd(ended); commManager.gate.complete(Unit); main.drain()
+        notifyEnd(ended); main.drain()
+        check(owedAsks.isEmpty()) { "wireless CarPlay asked before the teardown" }
+        commManager.gate.complete(Unit); main.drain()
+        check(owedAsks==listOf(1)) { "wireless CarPlay must be asked once, after the launcher stop: $owedAsks" }
         check(wifiLauncherManager.stops==1 && gpsStops==1 && userExitedAA && hctParks==1)
         check(exitTeardownDone!!.isCompleted)
         serviceScope.cancel()
@@ -248,6 +254,7 @@ fun main() {
         check(!exitTeardownDone!!.isCompleted)
         commManager.gate.complete(Unit); main.drain()
         check(!exitTeardownDone!!.isCompleted && wifiLauncherManager.stops==0 && videoDecoder.stops==0)
+        check(owedAsks.size==1) { "a superseded end must ask for wireless CarPlay once: $owedAsks" }
         serviceScope.cancel()
     }
     // Self is admitted while an earlier attempt is still Connecting (isConnected is false). That
@@ -380,6 +387,19 @@ fun main() {
     }
     ConnectionArbiter.usbHasIt=false
     println("PASS actual Save restart: a saved server is dialled once after the wait, a change in the wait stops it, other routes do not wait")
+    // A pending deferred Car Mode enable job must be cancelled immediately when the session ends.
+    Service().apply {
+        val pendingCarMode = serviceScope.launch { CompletableDeferred<Unit>().await() }
+        main.drain()
+        check(pendingCarMode.isActive)
+        carModeEnableJob = pendingCarMode
+        val ended = commManager.connectionState.value as CommManager.ConnectionState.Disconnected
+        notifyEnd(ended); commManager.gate.complete(Unit); main.drain()
+        check(pendingCarMode.isCancelled && carModeEnableJob == null) {
+            "onDisconnected left carModeEnableJob running"
+        }
+        serviceScope.cancel()
+    }
     println("PASS actual disconnect callback: stale policy vs session resources, rearm across await, separate terminal and captured Stop waiter")
-    println("PASS actual disconnect callback: Connecting attempt older than Self arm, superseded resource release, Bluetooth stand-down ownership")
+    println("PASS actual disconnect callback: Connecting attempt older than Self arm, superseded resource release, Bluetooth stand-down ownership, carModeEnableJob cancel")
 }

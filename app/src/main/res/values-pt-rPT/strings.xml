@@ -820,6 +820,7 @@
     <string name="aa_exit_action_oem_launcher">Regressar ao lançador de fábrica (Minimizar)</string>
     <string name="aa_exit_action_app_home">Regressar ao ecrã inicial da aplicação</string>
     <string name="aa_exit_action_disconnect">Desligar sessão</string>
+    <string name="aa_exit_action_dialog">Mostrar diálogo de saída</string>
     <string name="forced_scale">Escala forçada (Correção legada)</string>
     <string name="forced_scale_description">Corrige problemas de escala em alguns dispositivos mais antigos que utilizam SurfaceView. Utilize apenas se a imagem parecer distorcida ou deslocada.</string>
     <string name="forced_scale_summary">Corrige o dimensionamento em dispositivos antigos que usam SurfaceView.</string>
@@ -1224,7 +1225,11 @@
     <string name="performance_overlay_no_lines">Sem linhas</string>
     <string name="show_performance_overlay">Apresentar sobreposição de desempenho</string>
     <string name="overlay_position">Posição da sobreposição de desempenho</string>
-    <string name="overlay_position_help">Coloca a caixa de leituras no canto superior esquerdo ou superior direito da imagem. Mova-a se uma barra no ecrã desta unidade tapar esse canto.</string>
+    <string name="overlay_position_help">Coloca a caixa de leituras sobre a imagem: no canto superior esquerdo, no superior direito ou num local à sua escolha com Personalizada. Mova-a se uma barra no ecrã desta unidade a tapar. Pode arrastar a caixa na pré-visualização.</string>
+    <string name="overlay_position_custom">Personalizada</string>
+    <string name="overlay_position_custom_value">Personalizada (X %1$d%%, Y %2$d%%)</string>
+    <string name="overlay_position_x">Posição horizontal</string>
+    <string name="overlay_position_y">Posição vertical</string>
     <string name="five_ghz_channel">Canal de 5 GHz</string>
     <string name="five_ghz_channel_auto">Automático</string>
     <string name="five_ghz_channel_option">Canal %1$d (%2$d MHz)</string>
@@ -1603,10 +1608,10 @@
     <string name="carplay_box_title">Caixa CarPlay (experimental)</string>
     <string name="carplay_box_plug_phone">Ligue o iPhone à caixa CarPlay</string>
     <string name="carplay_box_bt_name">Ou emparelhe o telemóvel por Bluetooth com %1$s</string>
-    <string name="carplay_box_description">Abre uma caixa CarPlay ligada. Mantenha esta aplicação aberta. Não testado com um iPhone.</string>
+    <string name="carplay_box_description">Abre uma caixa CarPlay ligada. Mantenha esta aplicação aberta.</string>
     <string name="carplay_native_header">CarPlay nativo (experimental)</string>
-    <string name="carplay_native_title">CarPlay nativo por USB</string>
-    <string name="carplay_native_description">Experimental. iOS 17 e a sua própria identidade Apple. Ocupa o lugar da VPN.</string>
+    <string name="carplay_native_title">CarPlay nativo</string>
+    <string name="carplay_native_description">Experimental. iOS 17 e chip MFi ou a sua identidade Apple.</string>
     <string name="carplay_native_unavailable_api">Requer Android 5.0 ou posterior</string>
     <string name="carplay_native_unavailable_floor">Requer Android 4.2 ou posterior</string>
     <string name="carplay_wireless_link">Rede sem fios do CarPlay</string>
@@ -1617,18 +1622,18 @@
     <string name="carplay_network_ssid_message">O nome do ponto de acesso ou da rede WiFi à qual o auto-rádio está ligado. Deixe vazio para utilizar a rede à qual o auto-rádio já está ligado.</string>
     <string name="carplay_network_password">Palavra-passe da rede</string>
     <string name="carplay_network_password_message">A palavra-passe dessa rede. O auto-rádio envia-a ao iPhone por Bluetooth. Não faz parte da exportação das definições.</string>
-    <string name="carplay_native_unavailable_tunnel">Esta versão não tem um túnel VPN para o CarPlay</string>
-    <string name="carplay_native_unavailable_signer">Importe primeiro a sua própria identidade Apple</string>
-    <string name="carplay_native_consent_denied">Permissão de VPN recusada. O CarPlay nativo permanece desativado.</string>
-    <string name="carplay_native_tunnel_checking">A verificar o túnel VPN...</string>
+    <string name="carplay_native_unavailable_signer">Requer um chip MFi ou a sua própria identidade Apple</string>
     <string name="carplay_native_status">Assinante da Apple</string>
     <string name="carplay_native_checking">A verificar esta unidade...</string>
     <string name="carplay_native_signer_chip">Assinante: chip MFi</string>
     <string name="carplay_native_signer_file">Assinante: ficheiro importado</string>
     <string name="carplay_native_signer_link">Assinante: LIVI Link</string>
     <string name="carplay_native_signer_none">Assinante: nenhum</string>
-    <string name="carplay_native_chip_candidate">Caminho MFi encontrado (%1$s), chip desconhecido</string>
-    <string name="carplay_native_chip_none">Nenhum caminho MFi (%1$s)</string>
+    <string name="carplay_native_chip_none">Nenhum chip MFi</string>
+    <string name="carplay_native_chip_search">Toque para procurar um chip MFi</string>
+    <string name="carplay_native_chip_found">Chip MFi encontrado</string>
+    <string name="carplay_native_chip_needs_root">Não é possível verificar se existe um chip MFi: requer acesso root</string>
+    <string name="carplay_native_chip_unread">Não é possível verificar se existe um chip MFi. Toque para tentar novamente</string>
     <string name="carplay_native_import">Importar certificado e chave</string>
     <string name="carplay_native_import_hint">Escolha um ficheiro PEM com o seu próprio certificado e chave, ou escolha em conjunto o ficheiro do certificado e o da chave.</string>
     <string name="carplay_native_import_ok">Certificado e chave importados</string>
@@ -2137,8 +2142,9 @@
     <string name="onb_platform_title">Que telemóveis utiliza?</string>
     <string name="onb_platform_help">Escolha Android Auto, Apple CarPlay ou ambos. Adaptaremos o assistente e as definições em conformidade.</string>
     <string name="onb_carplay_title">Apple CarPlay</string>
-    <string name="onb_carplay_help">Escolha como ligar o iPhone. Os adaptadores USB CarPlay funcionam sem certificado; o CarPlay nativo requer a sua própria identidade MFi.</string>
+    <string name="onb_carplay_help">Escolha como ligar o iPhone. Os adaptadores USB CarPlay funcionam sem certificado; o CarPlay nativo requer um chip MFi nesta unidade ou a sua própria identidade MFi.</string>
     <string name="onb_carplay_hint">Dica: certifique-se de que a Siri está ativa no iPhone. Para CarPlay sem fios no Android 9+, defina o Endereço Bluetooth nas Definições.</string>
+    <string name="onb_carplay_chip_search">Procurar um chip MFi</string>
     <string name="onb_carplay_identity_loaded">Identidade MFi importada e pronta.</string>
     <string name="onb_carplay_identity_missing">Ainda não foi importada nenhuma identidade MFi (opcional para adaptadores USB CarPlay).</string>
     <string name="home_title_carplay_ready">Ligue o seu iPhone</string>
@@ -2158,4 +2164,5 @@
     <string name="mic_device_type_usb">USB</string>
     <string name="mic_device_type_wired">Auricular com fio</string>
     <string name="mic_device_type_builtin">Integrado</string>
+    <string name="native_aa_wake_stuck_hint">O telemóvel não estabelece ligação e esta versão do Android não permite que a aplicação reinicie o Bluetooth sozinha. Para acordar o telemóvel, desligue e volte a ligar o Bluetooth do telemóvel ou reinicie o Open Headunit.</string>
 </resources>

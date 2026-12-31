@@ -676,7 +676,11 @@
     <string name="performance_overlay_no_lines">Geen regels</string>
     <string name="show_performance_overlay">Prestatie-overlay tonen</string>
     <string name="overlay_position">Positie van prestatie-overlay</string>
-    <string name="overlay_position_help">Zet het vak met meetwaarden in de linker- of rechterbovenhoek van het beeld. Verplaats het als een balk op het scherm van deze unit die hoek bedekt.</string>
+    <string name="overlay_position_help">Zet het vak met meetwaarden op het beeld: linksboven, rechtsboven of op een plek die je kiest met Aangepast. Verplaats het als een balk op het scherm van deze unit het bedekt. Je kunt het vak in het voorbeeld verslepen.</string>
+    <string name="overlay_position_custom">Aangepast</string>
+    <string name="overlay_position_custom_value">Aangepast (X %1$d%%, Y %2$d%%)</string>
+    <string name="overlay_position_x">Horizontale positie</string>
+    <string name="overlay_position_y">Verticale positie</string>
     <string name="overlay_permission_required">Automatisch starten vereist de machtiging \'Weergeven vóór andere apps\'</string>
     <string name="usb_access_needed">Open Headunit heeft geen toegang tot dit USB-apparaat. Druk op USB om toegang toe te staan. Als er een andere app voor opent, wis dan de USB-standaard van die app in de Android-instellingen.</string>
     <string name="usb_permission_denied">USB-machtiging geweigerd. Sta USB-toegang toe om automatisch te verbinden.</string>
@@ -887,10 +891,10 @@
     <string name="carplay_box_title">CarPlay-box (experimenteel)</string>
     <string name="carplay_box_plug_phone">Sluit je iPhone aan op de CarPlay-box</string>
     <string name="carplay_box_bt_name">Of koppel je telefoon via Bluetooth met %1$s</string>
-    <string name="carplay_box_description">Opent een aangesloten CarPlay-box. Houd deze app open. Niet getest met een iPhone.</string>
+    <string name="carplay_box_description">Opent een aangesloten CarPlay-box. Houd deze app open.</string>
     <string name="carplay_native_header">Native CarPlay (experimenteel)</string>
-    <string name="carplay_native_title">Native CarPlay via USB</string>
-    <string name="carplay_native_description">Experimenteel. iOS 17 en je eigen Apple-identiteit. Gebruikt de VPN-plek.</string>
+    <string name="carplay_native_title">Native CarPlay</string>
+    <string name="carplay_native_description">Experimenteel. iOS 17 en MFi-chip of eigen Apple-identiteit.</string>
     <string name="carplay_native_unavailable_api">Vereist Android 5.0 of hoger</string>
     <string name="carplay_native_unavailable_floor">Vereist Android 4.2 of hoger</string>
     <string name="carplay_wireless_link">Draadloos CarPlay-netwerk</string>
@@ -901,18 +905,18 @@
     <string name="carplay_network_ssid_message">De naam van de hotspot of het wifinetwerk waarop de head unit zit. Laat leeg om het netwerk te gebruiken waarmee de head unit verbonden is.</string>
     <string name="carplay_network_password">Netwerkwachtwoord</string>
     <string name="carplay_network_password_message">Het wachtwoord van dat netwerk. De head unit stuurt het via Bluetooth naar de iPhone. Het zit niet in een export van de instellingen.</string>
-    <string name="carplay_native_unavailable_tunnel">Deze versie heeft geen VPN-tunnel voor CarPlay</string>
-    <string name="carplay_native_unavailable_signer">Importeer eerst je eigen Apple-identiteit</string>
-    <string name="carplay_native_consent_denied">VPN-toestemming geweigerd. Native CarPlay blijft uit.</string>
-    <string name="carplay_native_tunnel_checking">VPN-tunnel controleren...</string>
+    <string name="carplay_native_unavailable_signer">Vereist een MFi-chip of je eigen Apple-identiteit</string>
     <string name="carplay_native_status">Apple-ondertekenaar</string>
     <string name="carplay_native_checking">Dit apparaat controleren...</string>
     <string name="carplay_native_signer_chip">Ondertekenaar: MFi-chip</string>
     <string name="carplay_native_signer_file">Ondertekenaar: geïmporteerd bestand</string>
     <string name="carplay_native_signer_link">Ondertekenaar: LIVI Link</string>
     <string name="carplay_native_signer_none">Ondertekenaar: geen</string>
-    <string name="carplay_native_chip_candidate">MFi-pad gevonden (%1$s), chip onbekend</string>
-    <string name="carplay_native_chip_none">Geen MFi-pad (%1$s)</string>
+    <string name="carplay_native_chip_none">Geen MFi-chip</string>
+    <string name="carplay_native_chip_search">Tik om een MFi-chip te zoeken</string>
+    <string name="carplay_native_chip_found">MFi-chip gevonden</string>
+    <string name="carplay_native_chip_needs_root">Kan niet controleren op een MFi-chip: roottoegang nodig</string>
+    <string name="carplay_native_chip_unread">Kan niet controleren op een MFi-chip. Tik om het opnieuw te proberen</string>
     <string name="carplay_native_import">Certificaat en sleutel importeren</string>
     <string name="carplay_native_import_hint">Kies één PEM-bestand met je eigen certificaat en sleutel, of kies het certificaatbestand en het sleutelbestand samen.</string>
     <string name="carplay_native_import_ok">Certificaat en sleutel geïmporteerd</string>
@@ -1655,6 +1659,7 @@
     <string name="aa_exit_action_oem_launcher">Terug naar OEM-launcher (minimaliseren)</string>
     <string name="aa_exit_action_app_home">Terug naar startscherm van de app</string>
     <string name="aa_exit_action_disconnect">Verbinding verbreken</string>
+    <string name="aa_exit_action_dialog">Afsluitdialoog tonen</string>
     <string name="logs_copied_to_clipboard">Logs gekopieerd naar het klembord. Was de log groter dan ~250 KB, dan zijn alleen het begin en het einde gekopieerd om binnen de klembordlimiet van Android te blijven. De volledige log staat in:\n%s</string>
     <string name="logs_copy_to_clipboard_failed">Kopiëren van logs naar klembord mislukt</string>
     <string name="connecting_driver">Android Auto starten met %s</string>
@@ -2089,8 +2094,9 @@
     <string name="onb_platform_title">Welke telefoons gebruik je?</string>
     <string name="onb_platform_help">Kies Android Auto, Apple CarPlay of beide. We passen de installatiestappen en instellingen hierop aan.</string>
     <string name="onb_carplay_title">Apple CarPlay</string>
-    <string name="onb_carplay_help">Kies hoe je je iPhone wilt verbinden. USB CarPlay-dongles werken zonder certificaat; native CarPlay vereist een eigen MFi-identiteit.</string>
+    <string name="onb_carplay_help">Kies hoe je je iPhone wilt verbinden. USB CarPlay-dongles werken zonder certificaat; native CarPlay vereist een MFi-chip in deze unit of een eigen MFi-identiteit.</string>
     <string name="onb_carplay_hint">Tip: zorg dat Siri is ingeschakeld op je iPhone. Voor draadloze CarPlay op Android 9+ stel je het Bluetooth-adres in als Android dit verbergt.</string>
+    <string name="onb_carplay_chip_search">Een MFi-chip zoeken</string>
     <string name="onb_carplay_identity_loaded">MFi-identiteit geïmporteerd en gereed.</string>
     <string name="onb_carplay_identity_missing">Nog geen MFi-identiteit geïmporteerd (optioneel voor USB CarPlay-dongles).</string>
     <string name="home_title_carplay_ready">Verbind je iPhone</string>
@@ -2110,4 +2116,5 @@
     <string name="mic_device_type_usb">USB</string>
     <string name="mic_device_type_wired">Bedrade headset</string>
     <string name="mic_device_type_builtin">Ingebouwd</string>
+    <string name="native_aa_wake_stuck_hint">De telefoon maakt geen verbinding en deze Android-versie staat niet toe dat de app Bluetooth zelf herstart. Schakel Bluetooth op de telefoon even uit en weer in, of herstart Open Headunit om de telefoon te wekken.</string>
 </resources>

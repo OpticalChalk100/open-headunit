@@ -163,13 +163,17 @@ abstract class CarPlayScreenActivity : SurfaceActivity(), IProjectionView.Callba
                 endSession()
                 finish()
             }
+            Settings.ExitAction.EXIT_DIALOG -> {
+                AppLog.i("$name: OEM return -> opening exit dialog")
+                runOnUiThread { onBackPressedDispatcher.onBackPressed() }
+            }
         }
     }
 
     override fun onSurfaceCreated(surface: Surface) = Unit
 
     override fun onSurfaceChanged(surface: Surface, width: Int, height: Int, kind: VideoSurfaceKind) {
-        videoDecoder.setSurface(surface)
+        videoDecoder.setSurface(surface, kind)
         ownedSurface = surface
         onSurfaceReady(width, height)
     }

@@ -1260,8 +1260,11 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
 
         setContentView(R.layout.activity_headunit)
 
-        // This screen is not a BaseActivity, so a change of the app theme does not reach it as a
-        // recreate. The own bar color of the theme is applied again right away instead.
+        findViewById<View>(R.id.edge_back_button)?.setOnClickListener {
+            AppLog.i("AapProjectionActivity: edge back button tapped")
+            if (LockedInputPolicy.engaged) requestUnlock() else showExitDialog()
+        }
+
         val appliedThemeVersion = AppThemeManager.themeVersion.value
         AppThemeManager.themeVersion.observe(this) { version ->
             if (version != appliedThemeVersion) window.decorView.post { refreshBarColors() }
@@ -1606,6 +1609,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
     override fun onResume() {
         super.onResume()
         ProjectionRaiseGate.noteOurScreenInFront()
+        activeActivity = java.lang.ref.WeakReference(this)
         isForeground = true
         userLeftDeliberately = false
         userMovedToHome = false
@@ -3362,6 +3366,21 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
 
         /** Set when projection stopped behind a foreign app (e.g. OEM NTG / radio), not our own Home. */
         @Volatile var coveredByOtherApp: Boolean = false
+
+        @Volatile private var activeActivity: java.lang.ref.WeakReference<AapProjectionActivity>? = null
+
+        fun requestExitDialog(context: Context) {
+            val activity = activeActivity?.get()
+            if (activity != null && !ActivityState.isGone(activity)) {
+                activity.runOnUiThread {
+                    if (!ActivityState.isGone(activity)) {
+                        activity.showExitDialog()
+                    }
+                }
+            } else {
+                returnToAppHome(context)
+            }
+        }
 
         fun intent(context: Context): Intent {
             val aapIntent = Intent(context, AapProjectionActivity::class.java)

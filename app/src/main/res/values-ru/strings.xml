@@ -714,7 +714,11 @@ Open Headunit предоставляется «как есть» без каки
     <string name="performance_overlay_no_lines">Нет строк</string>
     <string name="show_performance_overlay">Показывать панель производительности</string>
     <string name="overlay_position">Положение панели производительности</string>
-    <string name="overlay_position_help">Помещает блок показаний в левый или правый верхний угол изображения. Переместите его, если панель на экране устройства закрывает этот угол.</string>
+    <string name="overlay_position_help">Помещает блок показаний на изображение: слева вверху, справа вверху или в выбранном месте (вариант «Своё»). Переместите его, если его закрывает панель на экране устройства. Блок можно перетащить в окне предпросмотра.</string>
+    <string name="overlay_position_custom">Своё</string>
+    <string name="overlay_position_custom_value">Своё (X %1$d%%, Y %2$d%%)</string>
+    <string name="overlay_position_x">Горизонтальное положение</string>
+    <string name="overlay_position_y">Вертикальное положение</string>
     <string name="show_performance_overlay_description">Показывает FPS, загрузку процессора, температуру и возраст кадра поверх проекции.</string>
     <string name="show_performance_overlay_help">Показывает небольшой блок с текущими показаниями поверх изображения Android Auto, например частоту кадров, загрузку процессора и температуру. Используйте его, чтобы выяснить, почему изображение тормозит. Показания выбираются в строках ниже. Блок показывается только на этом устройстве, не на телефоне.</string>
     <string name="overlay_permission_required">Для автозапуска нужно разрешение «Поверх других приложений»</string>
@@ -917,10 +921,10 @@ Open Headunit предоставляется «как есть» без каки
     <string name="carplay_box_title">Блок CarPlay (экспериментально)</string>
     <string name="carplay_box_plug_phone">Подключите iPhone к блоку CarPlay</string>
     <string name="carplay_box_bt_name">Или подключите телефон по Bluetooth к %1$s</string>
-    <string name="carplay_box_description">Открывает подключённый блок CarPlay. Не закрывайте это приложение. Не проверено с iPhone.</string>
+    <string name="carplay_box_description">Открывает подключённый блок CarPlay. Не закрывайте это приложение.</string>
     <string name="carplay_native_header">Нативный CarPlay (экспериментально)</string>
-    <string name="carplay_native_title">Нативный CarPlay через USB</string>
-    <string name="carplay_native_description">Экспериментально. iOS 17 и ваш идентификатор Apple. Занимает слот VPN.</string>
+    <string name="carplay_native_title">Нативный CarPlay</string>
+    <string name="carplay_native_description">Экспериментально. iOS 17 и чип MFi или ваш идентификатор Apple.</string>
     <string name="carplay_native_unavailable_api">Требуется Android 5.0 или новее</string>
     <string name="carplay_native_unavailable_floor">Требуется Android 4.2 или новее</string>
     <string name="carplay_wireless_link">Беспроводная сеть CarPlay</string>
@@ -931,18 +935,18 @@ Open Headunit предоставляется «как есть» без каки
     <string name="carplay_network_ssid_message">Имя точки доступа или сети WiFi, к которой подключена магнитола. Оставьте поле пустым, чтобы использовать сеть, к которой магнитола подключена сейчас.</string>
     <string name="carplay_network_password">Пароль сети</string>
     <string name="carplay_network_password_message">Пароль этой сети. Магнитола отправляет его на iPhone по Bluetooth. Он не входит в экспорт настроек.</string>
-    <string name="carplay_native_unavailable_tunnel">В этой сборке нет туннеля VPN для CarPlay</string>
-    <string name="carplay_native_unavailable_signer">Сначала импортируйте собственный идентификатор Apple</string>
-    <string name="carplay_native_consent_denied">Доступ к VPN запрещён. Нативный CarPlay остаётся выключенным.</string>
-    <string name="carplay_native_tunnel_checking">Проверка туннеля VPN...</string>
+    <string name="carplay_native_unavailable_signer">Нужен чип MFi или собственный идентификатор Apple</string>
     <string name="carplay_native_status">Подпись Apple</string>
     <string name="carplay_native_checking">Проверка этого устройства...</string>
     <string name="carplay_native_signer_chip">Подпись: чип MFi</string>
     <string name="carplay_native_signer_file">Подпись: импортированный файл</string>
     <string name="carplay_native_signer_link">Подпись: LIVI Link</string>
     <string name="carplay_native_signer_none">Подпись: нет</string>
-    <string name="carplay_native_chip_candidate">Найден путь MFi (%1$s), чип неизвестен</string>
-    <string name="carplay_native_chip_none">Нет пути MFi (%1$s)</string>
+    <string name="carplay_native_chip_none">Чип MFi отсутствует</string>
+    <string name="carplay_native_chip_search">Нажмите, чтобы найти чип MFi</string>
+    <string name="carplay_native_chip_found">Чип MFi найден</string>
+    <string name="carplay_native_chip_needs_root">Не удаётся проверить наличие чипа MFi: нужен root-доступ</string>
+    <string name="carplay_native_chip_unread">Не удаётся проверить наличие чипа MFi. Нажмите, чтобы повторить попытку</string>
     <string name="carplay_native_import">Импортировать сертификат и ключ</string>
     <string name="carplay_native_import_hint">Выберите один файл PEM со своим сертификатом и ключом или выберите вместе файл сертификата и файл ключа.</string>
     <string name="carplay_native_import_ok">Сертификат и ключ импортированы</string>
@@ -1690,6 +1694,7 @@ Open Headunit предоставляется «как есть» без каки
     <string name="aa_exit_action_oem_launcher">Возврат к штатному лаунчеру (Свернуть)</string>
     <string name="aa_exit_action_app_home">Возврат на главный экран приложения</string>
     <string name="aa_exit_action_disconnect">Отключить сеанс</string>
+    <string name="aa_exit_action_dialog">Показать диалог выхода</string>
     <string name="logs_copied_to_clipboard">Логи скопированы в буфер обмена. Если файл превышал ~250 КБ, скопированы только начало и конец, чтобы не превысить лимит буфера обмена Android. Полный лог сохранён в:\n%s</string>
     <string name="logs_copy_to_clipboard_failed">Не удалось скопировать логи в буфер обмена</string>
     <string name="connecting_driver">Запуск Android Auto с %s</string>
@@ -2130,8 +2135,9 @@ Open Headunit предоставляется «как есть» без каки
     <string name="onb_platform_title">Какие смартфоны вы используете?</string>
     <string name="onb_platform_help">Выберите Android Auto, Apple CarPlay или обе платформы. Мастер настройки и меню подстроятся под ваш выбор.</string>
     <string name="onb_carplay_title">Apple CarPlay</string>
-    <string name="onb_carplay_help">Выберите способ подключения iPhone. USB-адаптеры CarPlay работают без сертификата; для нативного CarPlay требуется собственный MFi-ключ.</string>
+    <string name="onb_carplay_help">Выберите способ подключения iPhone. USB-адаптеры CarPlay работают без сертификата; для нативного CarPlay требуется чип MFi в этом устройстве или собственный MFi-ключ.</string>
     <string name="onb_carplay_hint">Совет: убедитесь, что на iPhone включена Siri. Для беспроводного CarPlay на Android 9+ укажите адрес Bluetooth в настройках.</string>
+    <string name="onb_carplay_chip_search">Найти чип MFi</string>
     <string name="onb_carplay_identity_loaded">MFi-идентификатор импортирован и готов.</string>
     <string name="onb_carplay_identity_missing">MFi-идентификатор ещё не импортирован (необязательно для USB-адаптеров CarPlay).</string>
     <string name="home_title_carplay_ready">Подключите iPhone</string>
@@ -2151,4 +2157,5 @@ Open Headunit предоставляется «как есть» без каки
     <string name="mic_device_type_usb">USB</string>
     <string name="mic_device_type_wired">Проводная гарнитура</string>
     <string name="mic_device_type_builtin">Встроенный</string>
+    <string name="native_aa_wake_stuck_hint">Телефон не подключается, а эта версия Android не позволяет приложению самостоятельно перезапустить Bluetooth. Чтобы разбудить телефон, выключите и снова включите Bluetooth на телефоне или перезапустите Open Headunit.</string>
 </resources>
