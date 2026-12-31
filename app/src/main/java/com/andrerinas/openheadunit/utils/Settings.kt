@@ -738,8 +738,8 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putInt("inset-bottom", value).apply() }
 
     var dockIconShiftLeft: Int
-        get() = prefs.getInt("dock-icon-shift-left", 28).coerceIn(0, 30)
-        set(value) { prefs.edit().putInt("dock-icon-shift-left", value.coerceIn(0, 30)).apply() }
+        get() = prefs.getInt("dock-icon-shift-left", 28).coerceIn(0, 28)
+        set(value) { prefs.edit().putInt("dock-icon-shift-left", value.coerceIn(0, 28)).apply() }
 
     // Cached Surface Dimensions (used to avoid mismatch flicker on next start)
     var cachedSurfaceWidth: Int

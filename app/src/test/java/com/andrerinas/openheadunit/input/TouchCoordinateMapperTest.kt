@@ -198,6 +198,17 @@ class TouchCoordinateMapperTest {
         // nx = 0.52 inside vacated center -> mapped to gap sample 0.78 -> 1560.
         assertEquals(1560, emptyCenterTap.x)
 
+        val oldSliverTap = TouchCoordinateMapper.map(
+            rawX = 830f, rawY = 930f,
+            inputSurfaceWidth = 2000f, inputSurfaceHeight = 1000f,
+            negotiatedWidth = 2000, negotiatedHeight = 1000,
+            marginWidth = 0f, marginHeight = 0f,
+            fitMode = Settings.VideoFitMode.FILL, hudMirroring = false,
+            dockShiftLeft = 0.28f
+        )
+        // nx = 0.415 (old WhatsApp left sliver) -> safely remapped to empty gap 0.78 -> 1560.
+        assertEquals(1560, oldSliverTap.x)
+
         val mapTap = TouchCoordinateMapper.map(
             rawX = 1040f, rawY = 400f,
             inputSurfaceWidth = 2000f, inputSurfaceHeight = 1000f,

@@ -2182,4 +2182,5 @@
     <string name="mic_device_type_wired">Fone com fio</string>
     <string name="mic_device_type_builtin">Integrado</string>
     <string name="native_aa_wake_stuck_hint">O telefone não está conectando e esta versão do Android não permite que o app reinicie o Bluetooth sozinho. Para acordar o telefone, desligue e ligue o Bluetooth do telefone novamente ou reinicie o Open Headunit.</string>
+    <string name="dock_icon_shift_left_help">Moves only the centered app icons on Android Auto\'s bottom dock leftwards in horizontal mode (uses GLES20 rendering). Set to 0% to restore default centered icons.</string>
 </resources>

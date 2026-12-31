@@ -1969,7 +1969,7 @@ class SettingsFragment : Fragment() {
             helpResId = R.string.dock_icon_shift_left_help,
             value = if (settings.dockIconShiftLeft == 0) getString(R.string.dock_icon_shift_off) else "${settings.dockIconShiftLeft}%",
             onClick = {
-                val values = intArrayOf(0, 15, 20, 25, 28, 30)
+                val values = intArrayOf(0, 15, 20, 25, 28)
                 val labels = values.map { if (it == 0) getString(R.string.dock_icon_shift_off) else "$it%" }.toTypedArray()
                 val checked = values.indexOf(settings.dockIconShiftLeft).coerceAtLeast(0)
                 MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)

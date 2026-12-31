@@ -2115,4 +2115,5 @@
     <string name="mic_device_type_wired">有線耳機</string>
     <string name="mic_device_type_builtin">內建</string>
     <string name="native_aa_wake_stuck_hint">手機無法連線，且此 Android 版本不允許應用程式自行重新啟動藍牙。若要喚醒手機，請將手機藍牙關閉後再重新開啟，或重新啟動 Open Headunit。</string>
+    <string name="dock_icon_shift_left_help">Moves only the centered app icons on Android Auto\'s bottom dock leftwards in horizontal mode (uses GLES20 rendering). Set to 0% to restore default centered icons.</string>
 </resources>

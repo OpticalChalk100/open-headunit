@@ -207,11 +207,11 @@ class GlProjectionView(context: Context) : GLSurfaceView(context), IProjectionVi
             void main() {
                 vec2 tc = vTextureCoord;
                 if (uDockShift > 0.001 && vRawCoord.y <= 0.155) {
-                    float dstL = 0.42 - uDockShift;
-                    float dstR = 0.63 - uDockShift;
+                    float dstL = 0.39 - uDockShift;
+                    float dstR = 0.65 - uDockShift;
                     if (vRawCoord.x >= dstL && vRawCoord.x <= dstR) {
                         tc = (uFragSTMatrix * vec4(vRawCoord.x + uDockShift, vRawCoord.y, 0.0, 1.0)).xy;
-                    } else if (vRawCoord.x >= 0.42 && vRawCoord.x <= 0.63) {
+                    } else if (vRawCoord.x >= 0.39 && vRawCoord.x <= 0.65) {
                         tc = (uFragSTMatrix * vec4(0.78, vRawCoord.y, 0.0, 1.0)).xy;
                     }
                 }
@@ -236,11 +236,11 @@ class GlProjectionView(context: Context) : GLSurfaceView(context), IProjectionVi
             void main() {
                 float sx = vTextureCoord.x;
                 if (uDockShift > 0.001 && (1.0 - vRawCoord.y) <= 0.155) {
-                    float dstL = 0.42 - uDockShift;
-                    float dstR = 0.63 - uDockShift;
+                    float dstL = 0.39 - uDockShift;
+                    float dstR = 0.65 - uDockShift;
                     if (vRawCoord.x >= dstL && vRawCoord.x <= dstR) {
                         sx = vRawCoord.x + uDockShift;
-                    } else if (vRawCoord.x >= 0.42 && vRawCoord.x <= 0.63) {
+                    } else if (vRawCoord.x >= 0.39 && vRawCoord.x <= 0.65) {
                         sx = 0.78;
                     }
                 }

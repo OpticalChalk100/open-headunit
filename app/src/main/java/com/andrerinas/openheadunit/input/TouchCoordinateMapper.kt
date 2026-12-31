@@ -10,8 +10,8 @@ data class TouchCoordinate(
 
 object TouchCoordinateMapper {
     const val DOCK_HEIGHT_FRAC = 0.155f
-    const val DOCK_ICON_LEFT_FRAC = 0.42f
-    const val DOCK_ICON_RIGHT_FRAC = 0.63f
+    const val DOCK_ICON_LEFT_FRAC = 0.39f
+    const val DOCK_ICON_RIGHT_FRAC = 0.65f
     const val DOCK_GAP_SAMPLE_X = 0.78f
 
     fun map(

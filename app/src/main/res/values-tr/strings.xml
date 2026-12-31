@@ -2112,4 +2112,5 @@
     <string name="mic_device_type_wired">Kablolu Kulaklık</string>
     <string name="mic_device_type_builtin">Dahili</string>
     <string name="native_aa_wake_stuck_hint">Telefon bağlanamıyor ve bu Android sürümü uygulamanın Bluetooth\'u kendi başına yeniden başlatmasına izin vermiyor. Telefonu uyandırmak için telefonun Bluetooth\'unu kapatıp yeniden açın veya Open Headunit\'i yeniden başlatın.</string>
+    <string name="dock_icon_shift_left_help">Moves only the centered app icons on Android Auto\'s bottom dock leftwards in horizontal mode (uses GLES20 rendering). Set to 0% to restore default centered icons.</string>
 </resources>

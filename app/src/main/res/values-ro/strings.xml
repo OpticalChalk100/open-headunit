@@ -2115,4 +2115,5 @@
     <string name="mic_device_type_wired">Căști cu fir</string>
     <string name="mic_device_type_builtin">Încorporat</string>
     <string name="native_aa_wake_stuck_hint">Telefonul nu se conectează, iar această versiune de Android nu permite aplicației să repornească singură Bluetooth. Pentru a trezi telefonul, oprește și repornește Bluetooth pe telefon sau repornește Open Headunit.</string>
+    <string name="dock_icon_shift_left_help">Moves only the centered app icons on Android Auto\'s bottom dock leftwards in horizontal mode (uses GLES20 rendering). Set to 0% to restore default centered icons.</string>
 </resources>

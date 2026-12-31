@@ -2165,4 +2165,5 @@
     <string name="mic_device_type_wired">Auricular com fio</string>
     <string name="mic_device_type_builtin">Integrado</string>
     <string name="native_aa_wake_stuck_hint">O telemóvel não estabelece ligação e esta versão do Android não permite que a aplicação reinicie o Bluetooth sozinha. Para acordar o telemóvel, desligue e volte a ligar o Bluetooth do telemóvel ou reinicie o Open Headunit.</string>
+    <string name="dock_icon_shift_left_help">Moves only the centered app icons on Android Auto\'s bottom dock leftwards in horizontal mode (uses GLES20 rendering). Set to 0% to restore default centered icons.</string>
 </resources>

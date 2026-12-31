@@ -2118,4 +2118,5 @@
     <string name="mic_device_type_wired">Zestaw przewodowy</string>
     <string name="mic_device_type_builtin">Wbudowany</string>
     <string name="native_aa_wake_stuck_hint">Telefon nie może się połączyć, a ta wersja Androida nie pozwala aplikacji samodzielnie zrestartować Bluetooth. Aby wybudzić telefon, wyłącz i ponownie włącz Bluetooth w telefonie lub uruchom ponownie Open Headunit.</string>
+    <string name="dock_icon_shift_left_help">Moves only the centered app icons on Android Auto\'s bottom dock leftwards in horizontal mode (uses GLES20 rendering). Set to 0% to restore default centered icons.</string>
 </resources>
