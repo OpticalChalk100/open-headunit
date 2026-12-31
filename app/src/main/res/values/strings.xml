@@ -782,6 +782,9 @@
     <string name="inset_bottom">Bottom</string>
     <string name="inset_left">Left</string>
     <string name="inset_right">Right</string>
+    <string name="dock_icon_shift_left">Bottom Dock Icons Shift Left</string>
+    <string name="dock_icon_shift_left_help">Moves only the centered app icons on Android Auto\'s bottom dock leftwards in horizontal mode (uses GLES20 rendering). Set to 0% to restore default centered icons.</string>
+    <string name="dock_icon_shift_off">0% (Off / Centered)</string>
     <string name="category_debug">Debug</string>
 
     <!-- Video Settings -->

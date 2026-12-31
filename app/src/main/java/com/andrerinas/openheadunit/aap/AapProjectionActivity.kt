@@ -777,6 +777,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
             updateDesaturation(com.andrerinas.openheadunit.utils.NightMode(settings, false).current)
 
             applyOverlaySettings()
+            (projectionView as? GlProjectionView)?.setDockIconShiftLeft(settings.dockIconShiftLeft / 100f)
         }
     }
 
@@ -1619,6 +1620,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
         callRaise.close("the projection is back in front")
         AppLog.i("AapProjectionActivity: onResume")
         applyOverlaySettings()
+        (projectionView as? GlProjectionView)?.setDockIconShiftLeft(settings.dockIconShiftLeft / 100f)
         // Coming back from the stock car screen on a Tengshi unit leaves the speakers on the car.
         // Sends nothing unless the Tengshi device profile turned the handback on.
         TsMainUiAudioChannel.restore(this, "projection resumed", settings.enableAudioSink)
@@ -3073,7 +3075,8 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
         marginWidth = g.marginW,
         marginHeight = g.marginH,
         fitMode = settings.videoFitMode,
-        hudMirroring = settings.hudMirroring
+        hudMirroring = settings.hudMirroring,
+        dockShiftLeft = if (projectionView is GlProjectionView && g.viewW > g.viewH) settings.dockIconShiftLeft / 100f else 0f
     )
 
     private fun sendRemote(sends: List<RemoteTouchPolicy.Send>, g: RemoteGeometry, ts: Long) {
@@ -3467,8 +3470,8 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
         val displayMetrics = resources.displayMetrics
 
         // forcedViewModeOverride is set by the display-stall recovery to pin SurfaceView for the
-        // rest of the session (issue #650); otherwise honor the user's chosen viewMode.
-        val mode = forcedViewModeOverride ?: settings.viewMode
+        // rest of the session (issue #650); otherwise use GLES when bottom dock icon shift is on.
+        val mode = forcedViewModeOverride ?: if (settings.dockIconShiftLeft > 0) Settings.ViewMode.GLES else settings.viewMode
         AppLog.i(
             "Projection backend: viewMode=$mode override=${forcedViewModeOverride != null} " +
                 "SoC=${Build.HARDWARE} board=${Build.BOARD} mfr=${Build.MANUFACTURER} " +
@@ -3487,6 +3490,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
         } else if (mode == Settings.ViewMode.GLES) {
             AppLog.i("Using GlProjectionView")
             val glView = GlProjectionView(this)
+            glView.setDockIconShiftLeft(settings.dockIconShiftLeft / 100f)
             glView.layoutParams = FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT

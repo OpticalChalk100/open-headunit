@@ -118,6 +118,11 @@ class GlProjectionView(context: Context) : GLSurfaceView(context), IProjectionVi
         renderer.setDesaturation(value)
     }
 
+    fun setDockIconShiftLeft(fraction: Float) {
+        renderer.setDockIconShiftLeft(fraction)
+        requestRender()
+    }
+
     override fun reserveFrameSequence(): Long = renderer.reserveFrameSequence()
 
     override fun renderYuv420Frame(
@@ -180,10 +185,12 @@ class GlProjectionView(context: Context) : GLSurfaceView(context), IProjectionVi
             attribute vec4 aPosition;
             attribute vec4 aTextureCoord;
             varying vec2 vTextureCoord;
+            varying vec2 vRawCoord;
             uniform mat4 uMVPMatrix;
             uniform mat4 uSTMatrix;
             void main() {
                 gl_Position = uMVPMatrix * aPosition;
+                vRawCoord = aTextureCoord.xy;
                 vTextureCoord = (uSTMatrix * aTextureCoord).xy;
             }
         """
@@ -192,10 +199,23 @@ class GlProjectionView(context: Context) : GLSurfaceView(context), IProjectionVi
             #extension GL_OES_EGL_image_external : require
             precision mediump float;
             varying vec2 vTextureCoord;
+            varying vec2 vRawCoord;
             uniform samplerExternalOES sTexture;
+            uniform mat4 uFragSTMatrix;
             uniform float uDesaturation;
+            uniform float uDockShift;
             void main() {
-                vec4 color = texture2D(sTexture, vTextureCoord);
+                vec2 tc = vTextureCoord;
+                if (uDockShift > 0.001 && vRawCoord.y <= 0.155) {
+                    float dstL = 0.42 - uDockShift;
+                    float dstR = 0.63 - uDockShift;
+                    if (vRawCoord.x >= dstL && vRawCoord.x <= dstR) {
+                        tc = (uFragSTMatrix * vec4(vRawCoord.x + uDockShift, vRawCoord.y, 0.0, 1.0)).xy;
+                    } else if (vRawCoord.x >= 0.42 && vRawCoord.x <= 0.63) {
+                        tc = (uFragSTMatrix * vec4(0.78, vRawCoord.y, 0.0, 1.0)).xy;
+                    }
+                }
+                vec4 color = texture2D(sTexture, tc);
                 float gray = dot(color.rgb, vec3(0.299, 0.587, 0.114));
                 gl_FragColor = vec4(mix(color.rgb, vec3(gray), uDesaturation), color.a);
             }
@@ -204,17 +224,29 @@ class GlProjectionView(context: Context) : GLSurfaceView(context), IProjectionVi
         private val yuvFragmentShaderCode = """
             precision mediump float;
             varying vec2 vTextureCoord;
+            varying vec2 vRawCoord;
             uniform sampler2D yTexture;
             uniform sampler2D uTexture;
             uniform sampler2D vTexture;
             uniform float uDesaturation;
+            uniform float uDockShift;
             uniform float yTextureScaleX;
             uniform float uTextureScaleX;
             uniform float vTextureScaleX;
             void main() {
-                float y = 1.164383 * (texture2D(yTexture, vec2(vTextureCoord.x * yTextureScaleX, vTextureCoord.y)).r - 0.0625);
-                float u = texture2D(uTexture, vec2(vTextureCoord.x * uTextureScaleX, vTextureCoord.y)).r - 0.5;
-                float v = texture2D(vTexture, vec2(vTextureCoord.x * vTextureScaleX, vTextureCoord.y)).r - 0.5;
+                float sx = vTextureCoord.x;
+                if (uDockShift > 0.001 && (1.0 - vRawCoord.y) <= 0.155) {
+                    float dstL = 0.42 - uDockShift;
+                    float dstR = 0.63 - uDockShift;
+                    if (vRawCoord.x >= dstL && vRawCoord.x <= dstR) {
+                        sx = vRawCoord.x + uDockShift;
+                    } else if (vRawCoord.x >= 0.42 && vRawCoord.x <= 0.63) {
+                        sx = 0.78;
+                    }
+                }
+                float y = 1.164383 * (texture2D(yTexture, vec2(sx * yTextureScaleX, vTextureCoord.y)).r - 0.0625);
+                float u = texture2D(uTexture, vec2(sx * uTextureScaleX, vTextureCoord.y)).r - 0.5;
+                float v = texture2D(vTexture, vec2(sx * vTextureScaleX, vTextureCoord.y)).r - 0.5;
                 vec3 rgb;
                 rgb.r = y + 1.792741 * v;
                 rgb.g = y - 0.213249 * u - 0.532909 * v;
@@ -252,12 +284,15 @@ class GlProjectionView(context: Context) : GLSurfaceView(context), IProjectionVi
         private var maTextureHandle = 0
         private var muMVPMatrixHandle = 0
         private var muSTMatrixHandle = 0
+        private var muFragSTMatrixHandle = 0
         private var muDesaturationHandle = 0
+        private var muDockShiftHandle = 0
         private var yuvPositionHandle = 0
         private var yuvTextureHandle = 0
         private var yuvMVPMatrixHandle = 0
         private var yuvSTMatrixHandle = 0
         private var yuvDesaturationHandle = 0
+        private var yuvDockShiftHandle = 0
         private var yTextureHandle = 0
         private var uTextureHandle = 0
         private var vTextureHandle = 0
@@ -267,6 +302,15 @@ class GlProjectionView(context: Context) : GLSurfaceView(context), IProjectionVi
 
         @Volatile
         private var desaturation = 0.0f
+
+        @Volatile
+        private var dockShiftLeft = 0.0f
+
+        @Volatile
+        private var viewportW = 0
+
+        @Volatile
+        private var viewportH = 0
 
         // elapsedRealtime() of the last frame the GL thread actually consumed and drew.
         // Read by the projection watchdog to detect a stalled GL consumer (issue #650).
@@ -315,6 +359,10 @@ class GlProjectionView(context: Context) : GLSurfaceView(context), IProjectionVi
 
         fun setDesaturation(value: Float) {
             desaturation = value.coerceIn(0f, 1f)
+        }
+
+        fun setDockIconShiftLeft(fraction: Float) {
+            dockShiftLeft = fraction.coerceIn(0f, 0.30f)
         }
 
         private var updateSurface = false
@@ -662,12 +710,15 @@ class GlProjectionView(context: Context) : GLSurfaceView(context), IProjectionVi
             maTextureHandle = GLES20.glGetAttribLocation(program, "aTextureCoord")
             muMVPMatrixHandle = GLES20.glGetUniformLocation(program, "uMVPMatrix")
             muSTMatrixHandle = GLES20.glGetUniformLocation(program, "uSTMatrix")
+            muFragSTMatrixHandle = GLES20.glGetUniformLocation(program, "uFragSTMatrix")
             muDesaturationHandle = GLES20.glGetUniformLocation(program, "uDesaturation")
+            muDockShiftHandle = GLES20.glGetUniformLocation(program, "uDockShift")
             yuvPositionHandle = GLES20.glGetAttribLocation(yuvProgram, "aPosition")
             yuvTextureHandle = GLES20.glGetAttribLocation(yuvProgram, "aTextureCoord")
             yuvMVPMatrixHandle = GLES20.glGetUniformLocation(yuvProgram, "uMVPMatrix")
             yuvSTMatrixHandle = GLES20.glGetUniformLocation(yuvProgram, "uSTMatrix")
             yuvDesaturationHandle = GLES20.glGetUniformLocation(yuvProgram, "uDesaturation")
+            yuvDockShiftHandle = GLES20.glGetUniformLocation(yuvProgram, "uDockShift")
             yTextureHandle = GLES20.glGetUniformLocation(yuvProgram, "yTexture")
             uTextureHandle = GLES20.glGetUniformLocation(yuvProgram, "uTexture")
             vTextureHandle = GLES20.glGetUniformLocation(yuvProgram, "vTexture")
@@ -721,6 +772,8 @@ class GlProjectionView(context: Context) : GLSurfaceView(context), IProjectionVi
 
         override fun onSurfaceChanged(gl: GL10?, width: Int, height: Int) {
             AppLog.i("GlProjectionView: onSurfaceChanged: ${width}x$height")
+            viewportW = width
+            viewportH = height
             GLES20.glViewport(0, 0, width, height)
             Handler(Looper.getMainLooper()).post {
                 callbacks.forEach { it.onSurfaceChanged(surface!!, width, height, videoSurfaceKind) }
@@ -764,7 +817,9 @@ class GlProjectionView(context: Context) : GLSurfaceView(context), IProjectionVi
             Matrix.scaleM(mVPMatrix, 0, mScaleX, mScaleY, 1f)
             GLES20.glUniformMatrix4fv(muMVPMatrixHandle, 1, false, mVPMatrix, 0)
             GLES20.glUniformMatrix4fv(muSTMatrixHandle, 1, false, sSTMatrix, 0)
+            GLES20.glUniformMatrix4fv(muFragSTMatrixHandle, 1, false, sSTMatrix, 0)
             GLES20.glUniform1f(muDesaturationHandle, desaturation)
+            GLES20.glUniform1f(muDockShiftHandle, if (viewportW > viewportH) dockShiftLeft else 0f)
 
             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
         }
@@ -817,6 +872,7 @@ class GlProjectionView(context: Context) : GLSurfaceView(context), IProjectionVi
             Matrix.setIdentityM(sSTMatrix, 0)
             GLES20.glUniformMatrix4fv(yuvSTMatrixHandle, 1, false, sSTMatrix, 0)
             GLES20.glUniform1f(yuvDesaturationHandle, desaturation)
+            GLES20.glUniform1f(yuvDockShiftHandle, if (viewportW > viewportH) dockShiftLeft else 0f)
             GLES20.glUniform1f(yTextureScaleHandle, yTextureScaleX)
             GLES20.glUniform1f(uTextureScaleHandle, uTextureScaleX)
             GLES20.glUniform1f(vTextureScaleHandle, vTextureScaleX)

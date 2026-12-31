@@ -1953,6 +1953,28 @@ class SettingsFragment : Fragment() {
         ))
 
         items.add(SettingItem.SettingEntry(
+            stableId = "dockIconShiftLeft",
+            nameResId = R.string.dock_icon_shift_left,
+            helpResId = R.string.dock_icon_shift_left_help,
+            value = if (settings.dockIconShiftLeft == 0) getString(R.string.dock_icon_shift_off) else "${settings.dockIconShiftLeft}%",
+            onClick = {
+                val values = intArrayOf(0, 15, 20, 25, 28, 30)
+                val labels = values.map { if (it == 0) getString(R.string.dock_icon_shift_off) else "$it%" }.toTypedArray()
+                val checked = values.indexOf(settings.dockIconShiftLeft).coerceAtLeast(0)
+                MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
+                    .setTitle(R.string.dock_icon_shift_left)
+                    .setSingleChoiceItems(labels, checked) { dialog, which ->
+                        settings.dockIconShiftLeft = values[which]
+                        settings.commit()
+                        dialog.dismiss()
+                        updateSettingsList()
+                    }
+                    .setNegativeButton(R.string.cancel, null)
+                    .show()
+            }
+        ))
+
+        items.add(SettingItem.SettingEntry(
             stableId = "pixelAspectRatioE4",
             nameResId = R.string.pixel_aspect_ratio,
             helpResId = R.string.pixel_aspect_ratio_help,

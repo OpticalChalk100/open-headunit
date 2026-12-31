@@ -161,4 +161,52 @@ class TouchCoordinateMapperTest {
         assertEquals(0, point.x)
         assertEquals(135, point.y)
     }
+
+    @Test
+    fun `dock icon shift left remaps shifted icons and ignores empty center in landscape`() {
+        val shifted = TouchCoordinateMapper.map(
+            rawX = 200f, rawY = 950f,
+            inputSurfaceWidth = 1000f, inputSurfaceHeight = 1000f,
+            negotiatedWidth = 1000, negotiatedHeight = 1000,
+            marginWidth = 0f, marginHeight = 0f,
+            fitMode = Settings.VideoFitMode.FILL, hudMirroring = false,
+            dockShiftLeft = 0.28f
+        )
+        // Square surface is not landscape: untouched.
+        assertEquals(200, shifted.x)
+
+        val whatsappTap = TouchCoordinateMapper.map(
+            rawX = 360f, rawY = 930f,
+            inputSurfaceWidth = 2000f, inputSurfaceHeight = 1000f,
+            negotiatedWidth = 2000, negotiatedHeight = 1000,
+            marginWidth = 0f, marginHeight = 0f,
+            fitMode = Settings.VideoFitMode.FILL, hudMirroring = false,
+            dockShiftLeft = 0.28f
+        )
+        // nx = 0.18 -> 0.18 + 0.28 = 0.46 -> 920.
+        assertEquals(920, whatsappTap.x)
+        assertEquals(930, whatsappTap.y)
+
+        val emptyCenterTap = TouchCoordinateMapper.map(
+            rawX = 1040f, rawY = 930f,
+            inputSurfaceWidth = 2000f, inputSurfaceHeight = 1000f,
+            negotiatedWidth = 2000, negotiatedHeight = 1000,
+            marginWidth = 0f, marginHeight = 0f,
+            fitMode = Settings.VideoFitMode.FILL, hudMirroring = false,
+            dockShiftLeft = 0.28f
+        )
+        // nx = 0.52 inside vacated center -> mapped to gap sample 0.78 -> 1560.
+        assertEquals(1560, emptyCenterTap.x)
+
+        val mapTap = TouchCoordinateMapper.map(
+            rawX = 1040f, rawY = 400f,
+            inputSurfaceWidth = 2000f, inputSurfaceHeight = 1000f,
+            negotiatedWidth = 2000, negotiatedHeight = 1000,
+            marginWidth = 0f, marginHeight = 0f,
+            fitMode = Settings.VideoFitMode.FILL, hudMirroring = false,
+            dockShiftLeft = 0.28f
+        )
+        assertEquals(1040, mapTap.x)
+        assertEquals(400, mapTap.y)
+    }
 }
